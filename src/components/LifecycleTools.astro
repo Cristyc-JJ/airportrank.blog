@@ -1,0 +1,306 @@
+---
+import { BRANDS } from '../data/brands';
+---
+
+<section class="rc-section" id="lifecycle-tools">
+  <div class="rc-container">
+    <div class="rc-section-head">
+      <div>
+        <h2 class="rc-section-title">购买与服务实用工具箱</h2>
+        <p class="rc-section-sub">纯本地前端计算与核对清单，绝不收集任何密码、订阅链接或支付账号</p>
+      </div>
+    </div>
+
+    <div class="rc-tools-grid">
+      <!-- 1. 购买前核对清单 -->
+      <article class="rc-card-soft rc-tool-card">
+        <span class="rc-tag rc-tag-purple">工具 01 · 购买前核对清单</span>
+        <h3>下单前 5 项必查</h3>
+        <label class="rc-chk"><input type="checkbox" /> 确认进入的是品牌官网或本站核验入口</label>
+        <label class="rc-chk"><input type="checkbox" /> 核对流量倍率（是否 1×）与设备数规则</label>
+        <label class="rc-chk"><input type="checkbox" /> 首单优先选月付试错，暂不买多年付</label>
+        <label class="rc-chk"><input type="checkbox" /> 核对收银台最终币种与通道手续费</label>
+        <label class="rc-chk"><input type="checkbox" /> 已阅读对应品牌的退款与“待核实”提示</label>
+      </article>
+
+      <!-- 2. 机场订单凭证整理清单 -->
+      <article class="rc-card-soft rc-tool-card">
+        <span class="rc-tag rc-tag-mint">工具 02 · 订单凭证清单</span>
+        <h3>付款后建议留存的 4 项记录</h3>
+        <label class="rc-chk"><input type="checkbox" /> 面板生成的订单编号（非密码）</label>
+        <label class="rc-chk"><input type="checkbox" /> 支付账单“商户单号”与精确付款时间</label>
+        <label class="rc-chk"><input type="checkbox" /> 购买的套餐名称与实付金额截图</label>
+        <label class="rc-chk"><input type="checkbox" /> 面板注册邮箱（便于日后对账找回）</label>
+      </article>
+
+      <!-- 3. 套餐到期日计算器 -->
+      <article class="rc-card-soft rc-tool-card">
+        <span class="rc-tag rc-tag-lemon">工具 03 · 套餐到期日计算器</span>
+        <h3>按固定天数推算参考到期日</h3>
+        <div class="rc-calc-form">
+          <label>
+            <span>购买 / 生效日期：</span>
+            <input type="date" id="rc-calc-start" />
+          </label>
+          <label>
+            <span>计费周期：</span>
+            <select id="rc-calc-days">
+              <option value="30">月付（按 30 天估算）</option>
+              <option value="90">季付（按 90 天估算）</option>
+              <option value="180">半年付（按 180 天估算）</option>
+              <option value="365">年付（按 365 天估算）</option>
+            </select>
+          </label>
+        </div>
+        <p class="rc-calc-out" id="rc-calc-out">请选择购买日期查看参考到期日</p>
+      </article>
+
+      <!-- 4. 续费规则检查清单 -->
+      <article class="rc-card-soft rc-tool-card">
+        <span class="rc-tag rc-tag-coral">工具 04 · 续费规则检查清单</span>
+        <h3>到期与自动续费确认项</h3>
+        <label class="rc-chk"><input type="checkbox" /> 确认面板“自动续费”开关是否关闭</label>
+        <label class="rc-chk"><input type="checkbox" /> 核查支付工具内有无免密/周期代扣协议</label>
+        <label class="rc-chk"><input type="checkbox" /> 确认提前续费是“顺延天数”还是“覆盖重置”</label>
+        <label class="rc-chk"><input type="checkbox" /> 降级套餐建议等到当前周期到期后再下单</label>
+      </article>
+
+      <!-- 5. 官方入口核验指南 -->
+      <article class="rc-card-soft rc-tool-card">
+        <span class="rc-tag rc-tag-purple">工具 05 · 官方入口核验指南</span>
+        <h3>识别正牌入口四步法</h3>
+        <ol class="rc-mini-ol">
+          <li>只从旧面板公告或本站集中入口访问，不轻信搜索广告。</li>
+          <li>用原注册邮箱直接登录，核对历史订单号是否完整。</li>
+          <li>TG 客服逐字母核对 `@username`，拒绝私聊转账。</li>
+          <li>遇到页面与群公告冲突，以站内书面工单为准。</li>
+        </ol>
+        <a href="/service-lifecycle/domain-change-verification/" class="rc-btn rc-btn-cream" style="margin-top:auto;">查看完整域名核验指南 →</a>
+      </article>
+
+      <!-- 6. 售后工单填写模板 -->
+      <article class="rc-card-soft rc-tool-card rc-tool-wide">
+        <span class="rc-tag rc-tag-mint">工具 06 · 售后工单填写模板</span>
+        <h3>结构化工单生成器（请勿填写密码或订阅链接）</h3>
+        <div class="rc-tpl-inputs">
+          <select id="rc-tpl-type" aria-label="选择问题类型">
+            <option value="付款成功未开通">付款成功但账号未开通</option>
+            <option value="重复扣款核对">疑似重复扣款对账</option>
+            <option value="申请退款核验">申请套餐退款</option>
+            <option value="更换绑定邮箱">申请更换绑定邮箱</option>
+          </select>
+          <input type="text" id="rc-tpl-order" placeholder="订单号（示例：ORD-20261212）" />
+          <input type="text" id="rc-tpl-time" placeholder="付款时间（示例：2026-12-12 14:30）" />
+        </div>
+        <textarea id="rc-tpl-out" rows="4" readonly></textarea>
+        <button type="button" class="rc-btn rc-btn-purple" id="rc-tpl-copy">复制工单模板</button>
+      </article>
+
+      <!-- 7. 品牌公告归档入口 -->
+      <article class="rc-card-soft rc-tool-card rc-tool-full">
+        <span class="rc-tag rc-tag-lemon">工具 07 · 品牌档案与公告核对入口</span>
+        <div class="rc-brand-archive-links">
+          {BRANDS.map((b) => (
+            <a href={`/brands/${b.slug}/`} class="rc-archive-pill">
+              <span>#{String(b.order).padStart(2, '0')} {b.zhName}</span>
+              {b.isFeatured && <strong>主推</strong>}
+            </a>
+          ))}
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rc-tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+
+  .rc-tool-card {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .rc-tool-card h3 {
+    margin: 0.1rem 0 0.2rem;
+    font-size: 1.05rem;
+  }
+
+  .rc-tool-wide {
+    grid-column: span 2;
+  }
+
+  .rc-tool-full {
+    grid-column: span 3;
+  }
+
+  .rc-chk {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.87rem;
+    color: #4a4257;
+    cursor: pointer;
+  }
+
+  .rc-chk input {
+    margin-top: 0.25rem;
+    accent-color: var(--rc-purple);
+  }
+
+  .rc-calc-form {
+    display: grid;
+    gap: 0.6rem;
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+
+  .rc-calc-form input,
+  .rc-calc-form select,
+  .rc-tpl-inputs select,
+  .rc-tpl-inputs input,
+  #rc-tpl-out {
+    width: 100%;
+    padding: 0.45rem 0.65rem;
+    border-radius: 10px;
+    border: 2px solid var(--rc-border);
+    background: var(--rc-cream);
+    font-family: inherit;
+    font-size: 0.86rem;
+    color: var(--rc-ink);
+  }
+
+  .rc-calc-out {
+    margin: 0.4rem 0 0;
+    padding: 0.65rem 0.8rem;
+    border-radius: 12px;
+    background: var(--rc-lemon-soft);
+    font-weight: 800;
+    font-size: 0.88rem;
+  }
+
+  .rc-mini-ol {
+    margin: 0;
+    padding-left: 1.15rem;
+    font-size: 0.86rem;
+    color: #4a4257;
+    display: grid;
+    gap: 0.32rem;
+  }
+
+  .rc-tpl-inputs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .rc-brand-archive-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .rc-archive-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.38rem 0.8rem;
+    border-radius: 999px;
+    background: var(--rc-cream);
+    border: 1.5px solid var(--rc-border);
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+
+  .rc-archive-pill:hover {
+    background: var(--rc-lavender);
+    color: var(--rc-purple);
+  }
+
+  .rc-archive-pill strong {
+    font-size: 0.72rem;
+    color: var(--rc-coral-deep);
+  }
+
+  @media (max-width: 960px) {
+    .rc-tools-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .rc-tool-wide,
+    .rc-tool-full {
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .rc-tools-grid,
+    .rc-tpl-inputs {
+      grid-template-columns: 1fr;
+    }
+    .rc-tool-wide,
+    .rc-tool-full {
+      grid-column: span 1;
+    }
+  }
+</style>
+
+<script>
+  // 到期日计算器
+  const startIn = document.getElementById('rc-calc-start') as HTMLInputElement | null;
+  const daysSel = document.getElementById('rc-calc-days') as HTMLSelectElement | null;
+  const calcOut = document.getElementById('rc-calc-out');
+
+  function updateCalc() {
+    if (!startIn?.value || !daysSel || !calcOut) return;
+    const d = new Date(startIn.value + 'T00:00:00');
+    const days = Number(daysSel.value);
+    d.setDate(d.getDate() + days);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    calcOut.textContent = `按 +${days} 天估算，参考到期日为：${y}-${m}-${day}（具体以官网面板为准）`;
+  }
+
+  if (startIn) {
+    startIn.value = new Date().toISOString().slice(0, 10);
+    updateCalc();
+  }
+  startIn?.addEventListener('change', updateCalc);
+  daysSel?.addEventListener('change', updateCalc);
+
+  // 工单模板生成器
+  const tplType = document.getElementById('rc-tpl-type') as HTMLSelectElement | null;
+  const tplOrder = document.getElementById('rc-tpl-order') as HTMLInputElement | null;
+  const tplTime = document.getElementById('rc-tpl-time') as HTMLInputElement | null;
+  const tplOut = document.getElementById('rc-tpl-out') as HTMLTextAreaElement | null;
+  const tplCopy = document.getElementById('rc-tpl-copy');
+
+  function updateTpl() {
+    if (!tplOut) return;
+    const t = tplType?.value ?? '付款成功未开通';
+    const o = tplOrder?.value.trim() || '[请填写面板订单号]';
+    const tm = tplTime?.value.trim() || '[请填写付款时间]';
+    tplOut.value = `【问题类型】${t}\n【面板订单号】${o}\n【付款时间】${tm}\n【问题描述】请协助核对上述订单状态并确认处理进度，附件为脱敏后的支付商户单号截图。（注：切勿附带密码或订阅链接）`;
+  }
+
+  updateTpl();
+  tplType?.addEventListener('change', updateTpl);
+  tplOrder?.addEventListener('input', updateTpl);
+  tplTime?.addEventListener('input', updateTpl);
+
+  tplCopy?.addEventListener('click', async () => {
+    if (!tplOut) return;
+    try {
+      await navigator.clipboard.writeText(tplOut.value);
+      tplCopy.textContent = '已复制模板 ✓';
+      setTimeout(() => (tplCopy.textContent = '复制工单模板'), 1800);
+    } catch {
+      tplOut.select();
+    }
+  });
+</script>

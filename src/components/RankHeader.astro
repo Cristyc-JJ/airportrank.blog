@@ -1,0 +1,362 @@
+---
+import { NAV_ITEMS, SITE } from '../data/site';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+---
+
+<header class="rc-header">
+  <div class="rc-container rc-header-inner">
+    <a href="/" class="rc-brand" aria-label={`${SITE.zhName} 首页`}>
+      <span class="rc-brand-mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+          <rect x="2" y="2" width="28" height="28" rx="9" fill="#7654A8" stroke="#393343" stroke-width="2" />
+          <path d="M9 22V15M16 22V10M23 22V17" stroke="#FFF9F0" stroke-width="2.8" stroke-linecap="round" />
+          <circle cx="16" cy="7" r="2.2" fill="#F5D875" />
+        </svg>
+      </span>
+      <span class="rc-brand-text">
+        <strong>{SITE.zhName}</strong>
+        <small>{SITE.enName}</small>
+      </span>
+    </a>
+
+    <nav class="rc-nav" aria-label="主导航">
+      {NAV_ITEMS.map((item) => {
+        const isActive =
+          item.href === '/'
+            ? currentPath === '/'
+            : currentPath.startsWith(item.href);
+        return (
+          <div class={`rc-nav-item ${item.children ? 'has-sub' : ''}`}>
+            <a href={item.href} class={`rc-nav-link ${isActive ? 'is-active' : ''}`}>
+              <span>{item.label}</span>
+              {item.children && <span aria-hidden="true">▾</span>}
+            </a>
+            {item.children && (
+              <div class="rc-dropdown">
+                {item.children.map((sub) => (
+                  <a href={sub.href} class="rc-drop-item">
+                    <span>{sub.label}</span>
+                    {sub.tag && <span class="rc-tag rc-tag-coral">{sub.tag}</span>}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </nav>
+
+    <div class="rc-header-ops">
+      <button type="button" class="rc-icon-pill" id="ar-open-search" aria-label="打开全站搜索">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+        </svg>
+        <span class="rc-hide-xs">搜索</span>
+      </button>
+      <button type="button" class="rc-drawer-btn" id="rc-drawer-btn" aria-expanded="false" aria-label="展开移动端菜单">
+        ☰
+      </button>
+    </div>
+  </div>
+
+  <!-- 移动端独立抽屉导航，支持二级展开 -->
+  <div class="rc-drawer" id="rc-drawer" hidden>
+    <div class="rc-container rc-drawer-list">
+      {NAV_ITEMS.map((item) =>
+        item.children ? (
+          <details class="rc-drawer-group">
+            <summary>{item.label}</summary>
+            <div class="rc-drawer-subs">
+              <a href={item.href}>进入{item.label}总览</a>
+              {item.children.map((sub) => (
+                <a href={sub.href}>{sub.label}</a>
+              ))}
+            </div>
+          </details>
+        ) : (
+          <a href={item.href} class="rc-drawer-link">{item.label}</a>
+        ),
+      )}
+    </div>
+  </div>
+</header>
+
+<style>
+  .rc-header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(255, 249, 240, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--rc-border);
+  }
+
+  .rc-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 0;
+  }
+
+  .rc-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-shrink: 0;
+  }
+
+  .rc-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .rc-brand-text strong {
+    font-size: 1rem;
+    font-weight: 900;
+    color: var(--rc-purple-deep);
+  }
+
+  .rc-brand-text small {
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: var(--rc-coral-deep);
+    letter-spacing: 0.05em;
+  }
+
+  .rc-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .rc-nav-item {
+    position: relative;
+  }
+
+  .rc-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.42rem 0.78rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--rc-ink);
+    white-space: nowrap;
+  }
+
+  .rc-nav-link:hover,
+  .rc-nav-link.is-active {
+    background: var(--rc-lavender);
+    color: var(--rc-purple);
+  }
+
+  .rc-dropdown {
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    left: 0;
+    min-width: 220px;
+    padding: 0.5rem;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 2.5px solid var(--rc-ink);
+    box-shadow: var(--rc-shadow-comic);
+    display: none;
+    flex-direction: column;
+    gap: 0.2rem;
+    z-index: 80;
+  }
+
+  /* Hover bridge so moving cursor down never loses hover */
+  .rc-dropdown::before {
+    content: '';
+    position: absolute;
+    top: -0.55rem;
+    left: 0;
+    right: 0;
+    height: 0.55rem;
+  }
+
+  .rc-nav-item.has-sub:hover .rc-dropdown,
+  .rc-nav-item.has-sub:focus-within .rc-dropdown,
+  .rc-nav-item.has-sub.is-open .rc-dropdown {
+    display: flex;
+  }
+
+  .rc-drop-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+
+  .rc-drop-item:hover {
+    background: var(--rc-lavender);
+    color: var(--rc-purple);
+  }
+
+  .rc-header-ops {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .rc-icon-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.42rem 0.88rem;
+    border-radius: 999px;
+    border: 2px solid var(--rc-ink);
+    background: var(--rc-lemon);
+    color: var(--rc-ink);
+    font-weight: 800;
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+
+  .rc-drawer-btn {
+    display: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    border: 2px solid var(--rc-ink);
+    background: var(--rc-lavender);
+    color: var(--rc-purple-deep);
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .rc-drawer {
+    background: #ffffff;
+    border-top: 2px solid var(--rc-border);
+    padding: 0.9rem 0 1.2rem;
+  }
+
+  .rc-drawer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .rc-drawer-link,
+  .rc-drawer-group summary {
+    display: block;
+    padding: 0.55rem 0.75rem;
+    border-radius: 12px;
+    background: var(--rc-cream);
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .rc-drawer-subs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.4rem 0 0.2rem 1rem;
+  }
+
+  .rc-drawer-subs a {
+    font-size: 0.88rem;
+    color: var(--rc-purple);
+    font-weight: 700;
+  }
+
+  @media (max-width: 1024px) {
+    .rc-nav {
+      display: none;
+    }
+    .rc-drawer-btn {
+      display: grid;
+      place-items: center;
+    }
+  }
+
+  @media (max-width: 460px) {
+    .rc-hide-xs {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const btn = document.getElementById('rc-drawer-btn');
+  const drawer = document.getElementById('rc-drawer');
+  btn?.addEventListener('click', () => {
+    const hidden = drawer?.hasAttribute('hidden');
+    if (hidden) {
+      drawer?.removeAttribute('hidden');
+      btn.setAttribute('aria-expanded', 'true');
+    } else {
+      drawer?.setAttribute('hidden', '');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // 桌面端下拉菜单：悬停防抖 + 点击固定/收起
+  const subItems = Array.from(document.querySelectorAll('.rc-nav-item.has-sub'));
+  subItems.forEach((item) => {
+    let closeTimer: ReturnType<typeof setTimeout> | null = null;
+    const trigger = item.querySelector('.rc-nav-link');
+
+    item.addEventListener('mouseenter', () => {
+      if (closeTimer) clearTimeout(closeTimer);
+      subItems.forEach((other) => {
+        if (other !== item && other.getAttribute('data-pinned') !== '1') other.classList.remove('is-open');
+      });
+      item.classList.add('is-open');
+    });
+
+    item.addEventListener('mouseleave', () => {
+      if (item.getAttribute('data-pinned') === '1') return;
+      closeTimer = setTimeout(() => {
+        item.classList.remove('is-open');
+      }, 180);
+    });
+
+    trigger?.addEventListener('click', (e) => {
+      // 首次点击固定展开，已固定再点击则跳转总览或收起
+      const pinned = item.getAttribute('data-pinned') === '1';
+      if (!pinned) {
+        e.preventDefault();
+        subItems.forEach((other) => {
+          other.classList.remove('is-open');
+          other.removeAttribute('data-pinned');
+        });
+        item.setAttribute('data-pinned', '1');
+        item.classList.add('is-open');
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement | null;
+    if (!target?.closest('.rc-nav-item.has-sub')) {
+      subItems.forEach((item) => {
+        item.classList.remove('is-open');
+        item.removeAttribute('data-pinned');
+      });
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      subItems.forEach((item) => {
+        item.classList.remove('is-open');
+        item.removeAttribute('data-pinned');
+      });
+    }
+  });
+</script>

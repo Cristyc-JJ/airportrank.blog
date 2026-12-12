@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LifecycleTools from '../../components/LifecycleTools.astro';
+import { LIFECYCLE_ARTICLES, type LifecycleCluster } from '../../data/lifecycle';
+import { SITE } from '../../data/site';
+
+const CLUSTERS: { id: LifecycleCluster; title: string; desc: string; tag: string }[] = [
+  { id: 'A-交易支付', title: 'A. 交易、支付与订单管理', desc: '覆盖付款未开通、重复扣款、优惠码无效、币种手续费与订单关系核对。', tag: 'rc-tag-purple' },
+  { id: 'B-权益续退', title: 'B. 套餐权益、续订与退款', desc: '覆盖购买/到期/续订日期区分、自动续费、退款材料、降级与过期处理。', tag: 'rc-tag-coral' },
+  { id: 'C-身份公告', title: 'C. 官方身份、域名与公告核验', desc: '覆盖官网换域名、TG 客服真伪、公告冲突、暂停注册与品牌更名核对。', tag: 'rc-tag-mint' },
+  { id: 'D-安全售后', title: 'D. 账户安全与售后服务', desc: '覆盖换绑邮箱、异常登录处置、账号注销前核查与结构化工单模板。', tag: 'rc-tag-lemon' },
+];
+---
+
+<BaseLayout
+  title={`购买与服务档案：机场交易核对、续费退款与售后指南｜${SITE.zhName}`}
+  description="机场榜 Rank 购买与服务档案栏目：聚焦机场付款对账、到期续费、退款材料、官方域名与客服核验、工单模板及 7 项本地实用工具。"
+  canonicalPath="/service-lifecycle/"
+>
+  <section class="rc-section">
+    <div class="rc-container">
+      <header class="rc-card" style="padding:2rem;background:linear-gradient(135deg,#ffffff 0%,var(--rc-lavender) 100%);margin-bottom:1.8rem;">
+        <span class="rc-tag rc-tag-purple">购买与服务档案</span>
+        <h1 style="margin:0.55rem 0 0.5rem;font-size:clamp(1.6rem,3vw,2.3rem);">机场购买与服务生命周期档案</h1>
+        <p style="margin:0;color:#4a4257;max-width:72ch;">
+          聚焦从下单付款、核验官网入口、计算到期与续费规则，到提交售后工单与账户管理的完整交易规则指南（共收录 {LIFECYCLE_ARTICLES.length} 篇独立专题与 7 项实用工具）。
+        </p>
+      </header>
+
+      <div style="display:grid;gap:1.5rem;">
+        {CLUSTERS.map((c) => {
+          const items = LIFECYCLE_ARTICLES.filter((a) => a.cluster === c.id);
+          return (
+            <section class="rc-card-soft" style="padding:1.5rem;">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.6rem;margin-bottom:0.4rem;">
+                <span class={`rc-tag ${c.tag}`}>{c.id}</span>
+                <h2 style="margin:0;font-size:1.25rem;">{c.title}</h2>
+              </div>
+              <p style="margin:0 0 1rem;color:var(--rc-muted);font-size:0.9rem;">{c.desc}</p>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:0.85rem;">
+                {items.map((art) => (
+                  <a
+                    href={`/service-lifecycle/${art.slug}/`}
+                    style="display:flex;flex-direction:column;gap:0.35rem;padding:1rem;border-radius:16px;background:var(--rc-cream);border:1.5px solid var(--rc-border);"
+                  >
+                    <strong style="font-size:0.98rem;color:var(--rc-ink);">{art.title}</strong>
+                    <span style="font-size:0.84rem;color:var(--rc-muted);">{art.description}</span>
+                    <span style="font-size:0.8rem;font-weight:800;color:var(--rc-purple);margin-top:auto;">
+                      阅读核验指南（约 {art.readTime}）→
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <LifecycleTools />
+</BaseLayout>

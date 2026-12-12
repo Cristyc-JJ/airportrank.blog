@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+import { RANKING_LISTS } from '../../data/rankings';
+import { KNOWLEDGE_ARTICLES } from '../../data/knowledge';
+import { LIFECYCLE_ARTICLES } from '../../data/lifecycle';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout
+  title={`HTML 站点地图｜${SITE.zhName}`}
+  description="机场榜 Rank 全站页面索引：包含 8 大机场排行榜、12 家品牌档案、4 个套餐价格榜、知识库与制度页面。"
+  canonicalPath="/sitemap/"
+>
+  <section class="rc-section">
+    <div class="rc-container">
+      <div class="rc-card-soft" style="padding:2rem;">
+        <span class="rc-tag rc-tag-purple">全站索引</span>
+        <h1 style="margin:0.5rem 0 1.2rem;">HTML 站点地图</h1>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem;">
+          <div>
+            <h2>核心频道</h2>
+            <ul>
+              <li><a href="/">首页</a></li>
+              <li><a href="/guides/2026-2027-airport-guide/">2026–2027 机场推荐完整指南</a></li>
+              <li><a href="/plans/">套餐价格研究室</a></li>
+              <li><a href="/plans/monthly/">月付价格榜</a></li>
+              <li><a href="/plans/annual/">年付套餐榜</a></li>
+              <li><a href="/plans/onetime/">一次性流量包榜</a></li>
+              <li><a href="/faq/">常见问题 FAQ</a></li>
+              <li><a href="/methodology/">榜单方法论</a></li>
+              <li><a href="/about/">关于我们</a></li>
+            </ul>
+            <div>
+            <h2>购买与服务档案（19篇）</h2>
+            <ul>
+              <li><a href="/service-lifecycle/">购买与服务档案首页</a></li>
+              {LIFECYCLE_ARTICLES.map((a) => (
+                <li><a href={`/service-lifecycle/${a.slug}/`}>{a.title}</a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+          <div>
+            <h2>机场排行榜（8 个）</h2>
+            <ul>
+              <li><a href="/rankings/">排行榜总览</a></li>
+              {RANKING_LISTS.map((r) => (
+                <li><a href={`/rankings/${r.slug}/`}>{r.title}</a></li>
+              ))}
+            </ul>
+            <div>
+            <h2>购买与服务档案（19篇）</h2>
+            <ul>
+              <li><a href="/service-lifecycle/">购买与服务档案首页</a></li>
+              {LIFECYCLE_ARTICLES.map((a) => (
+                <li><a href={`/service-lifecycle/${a.slug}/`}>{a.title}</a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+          <div>
+            <h2>12 家品牌档案</h2>
+            <ul>
+              <li><a href="/brands/">品牌档案目录</a></li>
+              {BRANDS.map((b) => (
+                <li><a href={`/brands/${b.slug}/`}>#{String(b.order).padStart(2, '0')} {b.zhName}（{b.enName}）</a></li>
+              ))}
+            </ul>
+            <div>
+            <h2>购买与服务档案（19篇）</h2>
+            <ul>
+              <li><a href="/service-lifecycle/">购买与服务档案首页</a></li>
+              {LIFECYCLE_ARTICLES.map((a) => (
+                <li><a href={`/service-lifecycle/${a.slug}/`}>{a.title}</a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+          <div>
+            <h2>线路与协议知识</h2>
+            <ul>
+              <li><a href="/knowledge/">知识库首页</a></li>
+              {KNOWLEDGE_ARTICLES.map((a) => (
+                <li><a href={`/knowledge/${a.slug}/`}>{a.title}</a></li>
+              ))}
+            </ul>
+            <div>
+            <h2>购买与服务档案（19篇）</h2>
+            <ul>
+              <li><a href="/service-lifecycle/">购买与服务档案首页</a></li>
+              {LIFECYCLE_ARTICLES.map((a) => (
+                <li><a href={`/service-lifecycle/${a.slug}/`}>{a.title}</a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+          <div>
+            <h2>购买与服务档案（19篇）</h2>
+            <ul>
+              <li><a href="/service-lifecycle/">购买与服务档案首页</a></li>
+              {LIFECYCLE_ARTICLES.map((a) => (
+                <li><a href={`/service-lifecycle/${a.slug}/`}>{a.title}</a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

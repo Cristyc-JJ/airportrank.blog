@@ -1,0 +1,148 @@
+---
+import { SITE } from '../data/site';
+---
+
+<footer class="rc-footer">
+  <div class="rc-container rc-card rc-footer-box">
+    <div class="rc-footer-grid">
+      <div>
+        <div class="rc-footer-title">
+          <strong>{SITE.zhName}</strong>
+          <span class="rc-tag rc-tag-purple">{SITE.domain}</span>
+        </div>
+        <p class="rc-footer-desc">
+          专注整理 2026–2027 机场推荐排行榜、12 家机场品牌档案与套餐价格对比。全站唯一主推「边缘节点 EdgeNova」，其余 11 家为普通收录。
+        </p>
+        <p class="rc-footer-meta">最近核验：{SITE.updatedDate} · 原创宠物：{SITE.mascotName}</p>
+      </div>
+
+      <div>
+        <h3>机场排行榜</h3>
+        <ul>
+          <li><a href="/rankings/comprehensive/">综合机场推荐榜</a></li>
+          <li><a href="/rankings/stable/">稳定机场参考榜</a></li>
+          <li><a href="/rankings/value/">高性价比机场榜</a></li>
+          <li><a href="/rankings/cheap/">便宜机场推荐榜</a></li>
+          <li><a href="/rankings/dedicated/">IPLC / IEPL 专题</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>档案与价格</h3>
+        <ul>
+          <li><a href="/brands/edgenova/">边缘节点重点推荐</a></li>
+          <li><a href="/brands/">12 家品牌收藏册</a></li>
+          <li><a href="/plans/">套餐价格对比</a></li>
+          <li><a href="/service-lifecycle/">购买与服务档案（19篇）</a></li>
+          <li><a href="/guides/2026-2027-airport-guide/">2026–2027 选购指南</a></li>
+          <li><a href="/knowledge/">线路与协议知识</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>站点透明</h3>
+        <ul>
+          <li><a href="/methodology/">榜单方法论</a></li>
+          <li><a href="/faq/">FAQ 常见问题</a></li>
+          <li><a href="/about/">关于我们与纠错</a></li>
+          <li><a href="/sitemap/">HTML 站点地图</a></li>
+          <li><a href="/sitemap.xml">XML Sitemap</a> · <a href="/rss.xml">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rc-footer-bottom">
+      <span>© 2026–2027 {SITE.zhName}（{SITE.domain}）. 资料仅供选购参考，下单请以官网实时结算页为准。</span>
+      <span>12 家机场资料持续核验 · 下单请以各品牌官网实时页面为准</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .rc-footer {
+    padding: 2.5rem 0 4.5rem;
+  }
+
+  .rc-footer-box {
+    padding: 2rem;
+    background: linear-gradient(155deg, #ffffff 0%, var(--rc-lavender) 100%);
+  }
+
+  .rc-footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .rc-footer-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.15rem;
+  }
+
+  .rc-footer-desc {
+    margin: 0.7rem 0 0.5rem;
+    font-size: 0.88rem;
+    color: var(--rc-muted);
+  }
+
+  .rc-footer-meta {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--rc-purple);
+  }
+
+  .rc-footer-grid h3 {
+    margin: 0 0 0.7rem;
+    font-size: 0.95rem;
+    color: var(--rc-purple-deep);
+  }
+
+  .rc-footer-grid ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+  }
+
+  .rc-footer-grid a {
+    font-size: 0.86rem;
+    color: var(--rc-ink);
+    font-weight: 600;
+  }
+
+  .rc-footer-grid a:hover {
+    color: var(--rc-coral-deep);
+  }
+
+  .rc-footer-bottom {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 2px dashed var(--rc-border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--rc-muted);
+  }
+
+  @media (max-width: 860px) {
+    .rc-footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .rc-footer-grid {
+      grid-template-columns: 1fr;
+    }
+    .rc-footer-box {
+      padding: 1.35rem;
+    }
+  }
+</style>

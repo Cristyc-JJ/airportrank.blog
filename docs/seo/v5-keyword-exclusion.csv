@@ -1,0 +1,21 @@
+excluded_keyword,category,reason,existing_sites_using
+机场推荐,核心推荐词,旧站及当前首页核心词，禁止新增同意图文章,airportrank.blog;airportpro.pro;fanqiangjichang.cc;jichangvalue.blog
+机场排行榜,榜单词,已由首页及 /rankings/ 承接，禁止重复建文,airportrank.blog;jichangbangdan.blog;jichangssr
+机场排名,榜单词,与机场排行榜同意图，禁止新增文章,airportrank.blog;jichangbangdan.blog
+稳定机场,选购维度词,已由 /rankings/stable/ 承接,airportrank.blog;jichangvalue.blog;vpnrank.blog
+便宜机场,预算词,已由 /rankings/cheap/ 承接,airportrank.blog;jiedianlab.cc;airportpro.pro
+高性价比机场,预算词,已由 /rankings/value/ 承接,airportrank.blog;jichangvalue.blog
+机场评测,品牌聚合词,已由 /brands/ 承接,airportrank.blog;fanqiangjichang.cc;jichangssr
+机场对比,对比词,已由 /plans/ 承接,airportrank.blog;jichangbangdan.blog
+机场套餐价格,价格词,已由 /plans/ 承接,airportrank.blog;jiedianlab.cc
+IPLC/IEPL/BGP/机场节点/线路,技术百科词,已由 /knowledge/ 及 airportlab.mom 大量覆盖,airportrank.blog;airportlab.mom;jiedianlab.cc
+Clash/Mihomo/Shadowrocket教程,客户端教程词,已由 /knowledge/ 及 clashshop.net 大量覆盖,airportrank.blog;airportpro.pro;jichangssr
+机场订阅导入/更新/连接故障,排障词,已由 /knowledge/subscription-failed/ 等覆盖,airportrank.blog;jichangvalue.blog
+VPN推荐/梯子推荐/代理软件,泛代理词,已由 vpnrank.blog 与 tizipro.top 主导,vpnrank.blog;tizipro.top
+晚高峰测速/延迟/丢包/稳定性,实测词,本站不虚构测速且旧站已覆盖,jichangbang.cc;airportlab.mom
+新手如何选择机场/按预算选择机场,入门指南词,已由 /guides/2026-2027-airport-guide/ 承接,airportrank.blog;airportpro.pro
+机场首购优惠与续费价格区别,续费对比词,与 airportpro.pro:33-airport-renewal-and-plan-upgrade-guide.md 高度重叠，淘汰,airportpro.pro
+机场套餐升级剩余权益,升级规则词,与 airportpro.pro:33-airport-renewal-and-plan-upgrade-guide.md 高度重叠，淘汰,airportpro.pro
+机场服务维护公告看哪些具体信息,状态核验词,与 airportpro.pro:28-how-to-verify-airport-service-status.md 重叠，淘汰,airportpro.pro
+机场订阅链接泄露后如何申请重置,安全词,与 airportpro.pro:08/32 及 jichangvalue.blog:airport-security-risk-checklist.md 重叠，淘汰,airportpro.pro;jichangvalue.blog
+机场账号信息与支付记录如何保护,安全综述词,与账号异常登录及旧站安全清单重叠，淘汰,jichangvalue.blog

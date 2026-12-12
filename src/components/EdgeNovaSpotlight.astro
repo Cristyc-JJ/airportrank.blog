@@ -1,0 +1,219 @@
+---
+import { BRANDS } from '../data/brands';
+
+const edge = BRANDS.find((b) => b.isFeatured)!;
+---
+
+<section class="rc-section">
+  <div class="rc-container">
+    <div class="rc-card rc-edge-magazine">
+      <div class="rc-edge-top">
+        <span class="rc-tag rc-tag-coral">本期编辑部重点推荐</span>
+        <span class="rc-tag rc-tag-purple">全站唯一主推机场</span>
+      </div>
+
+      <div class="rc-edge-grid">
+        <div class="rc-edge-left">
+          <div class="rc-edge-identity">
+            <img src={edge.logo} alt={edge.logoAlt} width="72" height="72" class="rc-edge-logo" />
+            <div>
+              <h2>{edge.zhName} <small>{edge.enName}</small></h2>
+              <p class="rc-edge-role">全站唯一重点推荐品牌</p>
+            </div>
+          </div>
+
+          <p class="rc-edge-copy">
+            边缘节点以全线 IPLC 专线架构为主要品牌资料特色。本站重点整理其线路信息、套餐计费、流量倍率及设备使用规则，方便用户在购买前了解服务内容。
+          </p>
+
+          <div class="rc-edge-actions">
+            <a href={`/brands/${edge.slug}/`} class="rc-btn rc-btn-purple">查看边缘节点完整档案</a>
+            <a
+              href={edge.officialUrl}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              class="rc-btn rc-btn-coral"
+            >
+              前往边缘节点官方注册入口 ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="rc-edge-right">
+          <img
+            src="/assets/illustrations/ranking-stage.svg"
+            alt="排行榜领奖台插画"
+            width="300"
+            height="170"
+            loading="lazy"
+          />
+          <p class="rc-edge-note">
+            套餐价格备注：{edge.conflictNotice ?? '以官网实时结算页为准'}
+          </p>
+        </div>
+      </div>
+
+      <!-- 下方四个不规则信息标签 -->
+      <div class="rc-edge-tags">
+        <div class="rc-irr-tag rc-irr-1">
+          <span>线路架构</span>
+          <strong>{edge.lineType}</strong>
+        </div>
+        <div class="rc-irr-tag rc-irr-2">
+          <span>套餐价格</span>
+          <strong class="rc-num">{edge.monthlyPriceText}</strong>
+        </div>
+        <div class="rc-irr-tag rc-irr-3">
+          <span>流量倍率</span>
+          <strong>{edge.multiplier}</strong>
+        </div>
+        <div class="rc-irr-tag rc-irr-4">
+          <span>设备规则</span>
+          <strong>{edge.devices}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rc-edge-magazine {
+    padding: 2rem;
+    background: linear-gradient(135deg, #ffffff 0%, #fef7dc 60%, #ffe6df 100%);
+  }
+
+  .rc-edge-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .rc-edge-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .rc-edge-identity {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .rc-edge-logo {
+    width: 72px;
+    height: 72px;
+    border-radius: 20px;
+    background: #ffffff;
+    border: 2.5px solid var(--rc-ink);
+    padding: 6px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .rc-edge-identity h2 {
+    margin: 0;
+    font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+    font-weight: 900;
+  }
+
+  .rc-edge-identity small {
+    font-size: 0.95rem;
+    color: var(--rc-purple);
+    font-weight: 800;
+  }
+
+  .rc-edge-role {
+    margin: 0.2rem 0 0;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--rc-coral-deep);
+  }
+
+  .rc-edge-copy {
+    margin: 0 0 1.25rem;
+    font-size: 0.98rem;
+    color: #4a4257;
+  }
+
+  .rc-edge-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  .rc-edge-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.82);
+    border: 2px dashed var(--rc-purple);
+    border-radius: 22px;
+    padding: 1.1rem;
+    text-align: center;
+  }
+
+  .rc-edge-note {
+    margin: 0.5rem 0 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--rc-muted);
+  }
+
+  .rc-edge-tags {
+    margin-top: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .rc-irr-tag {
+    background: #ffffff;
+    border: 2px solid var(--rc-ink);
+    border-radius: 18px;
+    padding: 0.78rem 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .rc-irr-1 { transform: rotate(-1deg); }
+  .rc-irr-2 { transform: rotate(1deg); }
+  .rc-irr-3 { transform: rotate(-0.8deg); }
+  .rc-irr-4 { transform: rotate(1.2deg); }
+
+  .rc-irr-tag span {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--rc-purple);
+  }
+
+  .rc-irr-tag strong {
+    font-size: 0.88rem;
+    color: var(--rc-ink);
+  }
+
+  @media (max-width: 900px) {
+    .rc-edge-grid {
+      grid-template-columns: 1fr;
+    }
+    .rc-edge-tags {
+      grid-template-columns: 1fr 1fr;
+    }
+    .rc-irr-tag {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .rc-edge-magazine {
+      padding: 1.3rem;
+    }
+    .rc-edge-tags {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

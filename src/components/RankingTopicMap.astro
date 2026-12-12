@@ -1,0 +1,169 @@
+---
+const TOPICS = [
+  {
+    title: '综合机场推荐榜',
+    desc: '整理已收录机场品牌的基本信息、套餐结构与线路资料。',
+    href: '/rankings/comprehensive/',
+    img: '/assets/illustrations/ranking-overall.svg',
+    tone: 'purple',
+    span: 'wide',
+  },
+  {
+    title: '稳定机场参考榜',
+    desc: '围绕线路资料、服务信息和可核验的稳定性证据进行整理。',
+    href: '/rankings/stable/',
+    img: '/assets/illustrations/ranking-stable.svg',
+    tone: 'mint',
+    span: 'normal',
+  },
+  {
+    title: '高性价比机场榜',
+    desc: '从套餐价格、流量容量、计费周期和使用限制进行对比。',
+    href: '/rankings/value/',
+    img: '/assets/illustrations/ranking-value.svg',
+    tone: 'lemon',
+    span: 'normal',
+  },
+  {
+    title: '便宜机场推荐榜',
+    desc: '整理不同预算区间的机场套餐与入门选择。',
+    href: '/rankings/cheap/',
+    img: '/assets/illustrations/ranking-budget.svg',
+    tone: 'coral',
+    span: 'normal',
+  },
+  {
+    title: '月付机场专题',
+    desc: '关注按月付费、套餐周期和续费条件。',
+    href: '/rankings/monthly/',
+    img: '/assets/illustrations/ranking-monthly.svg',
+    tone: 'purple',
+    span: 'normal',
+  },
+  {
+    title: 'IPLC / IEPL 机场专题',
+    desc: '解释专线架构、线路信息和套餐标注。',
+    href: '/rankings/dedicated/',
+    img: '/assets/illustrations/ranking-lines.svg',
+    tone: 'mint',
+    span: 'wide',
+  },
+  {
+    title: 'Clash 机场专题',
+    desc: '整理 Clash、Mihomo 及相关客户端的订阅兼容知识。',
+    href: '/rankings/clash/',
+    img: '/assets/illustrations/ranking-clash.svg',
+    tone: 'purple',
+    span: 'normal',
+  },
+  {
+    title: '机场套餐价格榜',
+    desc: '统一比较月付、年付和一次性流量包。',
+    href: '/plans/',
+    img: '/assets/illustrations/ranking-price.svg',
+    tone: 'coral',
+    span: 'normal',
+  },
+];
+---
+
+<section class="rc-section">
+  <div class="rc-container">
+    <div class="rc-section-head">
+      <div>
+        <h2 class="rc-section-title">机场排行榜专题导航</h2>
+        <p class="rc-section-sub">按综合、稳定、性价比、月付、IPLC/IEPL 专线与 Clash 兼容等维度分类查看机场榜单</p>
+      </div>
+      <a href="/rankings/" class="rc-btn rc-btn-cream">全部专题总览 →</a>
+    </div>
+
+    <div class="rc-topic-map">
+      {TOPICS.map((t, idx) => (
+        <a href={t.href} class={`rc-card rc-topic-node is-${t.span} tone-${t.tone}`}>
+          <div class="rc-topic-art">
+            <img src={t.img} alt={t.title} width="76" height="76" loading="lazy" />
+          </div>
+          <div class="rc-topic-body">
+            <span class="rc-topic-idx rc-num">专题 0{idx + 1}</span>
+            <h3>{t.title}</h3>
+            <p>{t.desc}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .rc-topic-map {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .rc-topic-node {
+    grid-column: span 3;
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .rc-topic-node.is-wide {
+    grid-column: span 6;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .rc-topic-node.tone-purple { background: #ffffff; }
+  .rc-topic-node.tone-mint { background: var(--rc-mint-soft); }
+  .rc-topic-node.tone-lemon { background: var(--rc-lemon-soft); }
+  .rc-topic-node.tone-coral { background: #fff0ec; }
+
+  .rc-topic-art {
+    width: 76px;
+    height: 76px;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 2px solid var(--rc-ink);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    padding: 6px;
+  }
+
+  .rc-topic-idx {
+    font-size: 0.74rem;
+    font-weight: 900;
+    color: var(--rc-purple);
+    letter-spacing: 0.04em;
+  }
+
+  .rc-topic-body h3 {
+    margin: 0.15rem 0 0.3rem;
+    font-size: 1.06rem;
+    font-weight: 900;
+  }
+
+  .rc-topic-body p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: #4a4257;
+  }
+
+  @media (max-width: 1024px) {
+    .rc-topic-node,
+    .rc-topic-node.is-wide {
+      grid-column: span 6;
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .rc-topic-node,
+    .rc-topic-node.is-wide {
+      grid-column: span 12;
+    }
+  }
+</style>

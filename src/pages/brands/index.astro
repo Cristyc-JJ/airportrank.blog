@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandAlbum from '../../components/BrandAlbum.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout
+  title={`12家机场品牌评测与收藏册档案目录｜${SITE.zhName}`}
+  description="机场榜 Rank 12 家机场品牌档案目录：固定顺序 01–12，仅边缘节点 EdgeNova 为唯一主推，其余 11 家为普通资料收录。"
+  canonicalPath="/brands/"
+>
+  <section class="rc-section" style="padding-bottom:0.5rem;">
+    <div class="rc-container">
+      <div class="rc-card" style="padding:2rem;background:linear-gradient(135deg,#ffffff 0%,var(--rc-lavender) 100%);">
+        <span class="rc-tag rc-tag-purple">品牌档案目录</span>
+        <h1 style="margin:0.6rem 0 0.5rem;font-size:clamp(1.6rem,3vw,2.3rem);">12 家机场品牌评测与档案目录</h1>
+        <p style="margin:0;color:#4a4257;">
+          严格按照 01–12 顺序收录，所有品牌资料统一从品牌数据库读取，存在跨源价格差异或缺失字段时如实标注「待核实」。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <BrandAlbum />
+</BaseLayout>

@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { FAQ_CATEGORIES } from '../../data/faq';
+import { SITE } from '../../data/site';
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ_CATEGORIES.flatMap((c) =>
+    c.items.map((i) => ({
+      '@type': 'Question',
+      name: i.q,
+      acceptedAnswer: { '@type': 'Answer', text: i.a },
+    })),
+  ),
+};
+---
+
+<BaseLayout
+  title={`机场推荐与使用 FAQ（分类问答汇总）｜${SITE.zhName}`}
+  description="机场榜 Rank FAQ 中心涵盖机场推荐、套餐倍率、IPLC/IEPL 节点、Clash/小火箭客户端与购买避坑常见问题。"
+  canonicalPath="/faq/"
+  jsonLd={faqLd}
+>
+  <section class="rc-section">
+    <div class="rc-container">
+      <div class="rc-card" style="padding:1.85rem;background:linear-gradient(135deg,#ffffff 0%,var(--rc-lavender) 100%);margin-bottom:1.6rem;">
+        <span class="rc-tag rc-tag-purple">分类式问答</span>
+        <h1 style="margin:0.55rem 0 0.45rem;">机场推荐与使用常见问题（FAQ）</h1>
+        <p style="margin:0;color:#4a4257;">按选型推荐、套餐价格、节点线路、客户端配置与购买使用五大分类整理，每条问题均配有独立锚点。</p>
+      </div>
+
+      <div style="display:grid;gap:1.25rem;">
+        {FAQ_CATEGORIES.map((cat) => (
+          <section class="rc-card-soft" id={cat.id} style="padding:1.5rem;">
+            <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.9rem;">
+              <span class="rc-tag rc-tag-mint">{cat.badge}</span>
+              <h2 style="margin:0;font-size:1.22rem;">{cat.title}</h2>
+            </div>
+            <div style="display:grid;gap:0.75rem;">
+              {cat.items.map((item, idx) => (
+                <details
+                  id={`faq-${cat.id}-${idx + 1}`}
+                  open={idx === 0}
+                  style="background:var(--rc-cream);border:1.5px solid var(--rc-border);border-radius:14px;padding:0.85rem 1rem;"
+                >
+                  <summary style="font-weight:800;cursor:pointer;color:var(--rc-ink);">
+                    <a href={`#faq-${cat.id}-${idx + 1}`} style="color:var(--rc-purple);margin-right:0.35rem;">#</a>
+                    {item.q}
+                  </summary>
+                  <p style="margin:0.55rem 0 0;color:#4a4257;font-size:0.92rem;">{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

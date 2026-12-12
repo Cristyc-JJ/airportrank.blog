@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LIFECYCLE_ARTICLES, getLifecycleBySlug } from '../../data/lifecycle';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return LIFECYCLE_ARTICLES.map((a) => ({ params: { slug: a.slug } }));
+}
+
+const { slug } = Astro.params;
+const article = getLifecycleBySlug(slug!);
+if (!article) throw new Error(`Lifecycle article not found: ${slug}`);
+
+const related = article.relatedSlugs
+  .map((s) => getLifecycleBySlug(s))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const ldPayload = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.h1,
+    description: article.description,
+    dateModified: article.updatedAt,
+    author: { '@type': 'Organization', name: SITE.zhName },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: article.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={`${article.title}｜${SITE.zhName}`}
+  description={article.description}
+  canonicalPath={`/service-lifecycle/${article.slug}/`}
+  jsonLd={ldPayload}
+  isArticle={true}
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '购买与服务档案', path: '/service-lifecycle/' },
+    { name: article.keyword, path: `/service-lifecycle/${article.slug}/` },
+  ]}
+>
+  <section class="rc-section">
+    <div class="rc-container rc-lc-grid">
+      <article class="rc-card-soft rc-prose" style="padding:2rem;background:#fffdf9;">
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.8rem;">
+          <span class="rc-tag rc-tag-purple">{article.cluster}</span>
+          <span class="rc-tag rc-tag-mint">核对日期：{article.updatedAt}</span>
+          <span class="rc-tag rc-tag-lemon">阅读约 {article.readTime}</span>
+        </div>
+
+        <h1 style="margin:0 0 0.85rem;">{article.h1}</h1>
+
+        <!-- 清晰开篇答案 -->
+        <div style="padding:1rem 1.2rem;border-radius:16px;background:var(--rc-lavender);border:2px solid var(--rc-purple);margin-bottom:1.4rem;">
+          <strong style="color:var(--rc-purple-deep);display:block;margin-bottom:0.3rem;">核心处理结论</strong>
+          <p style="margin:0;color:var(--rc-ink);">{article.openingAnswer}</p>
+        </div>
+
+        <h2>一、规则与常见成因说明</h2>
+        {article.ruleExplanation.map((p) => <p>{p}</p>)}
+
+        <h2>二、实际排查与处理步骤</h2>
+        <ol>
+          {article.steps.map((s) => <li>{s}</li>)}
+        </ol>
+
+        <h2>三、用户需要准备的材料清单</h2>
+        <ul>
+          {article.materials.map((m) => <li>{m}</li>)}
+        </ul>
+
+        <h2>四、可能存在的例外条件</h2>
+        <ul>
+          {article.exceptions.map((e) => <li>{e}</li>)}
+        </ul>
+
+        <div style="margin-top:1.4rem;padding:0.9rem 1.1rem;border-radius:14px;background:var(--rc-lemon-soft);border:1.5px solid var(--rc-lemon);font-size:0.88rem;">
+          <strong>一般性核验声明：</strong>本文所述属于机场面板与支付渠道的一般性核验建议，不代表某一家具体机场的绝对固定政策；实际规则请以对应品牌官网实时服务条款与工单答复为准。
+        </div>
+
+        <h2>五、独立 FAQ</h2>
+        <div style="display:grid;gap:0.65rem;">
+          {article.faqs.map((f) => (
+            <details style="background:var(--rc-cream);border:1.5px solid var(--rc-border);border-radius:12px;padding:0.8rem 1rem;">
+              <summary style="font-weight:800;cursor:pointer;">{f.q}</summary>
+              <p style="margin:0.45rem 0 0;font-size:0.9rem;">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </article>
+
+      <aside class="rc-lc-aside">
+        <div class="rc-card-soft" style="padding:1.25rem;">
+          <h2 style="margin:0 0 0.65rem;font-size:1.05rem;">相关服务档案</h2>
+          <div style="display:grid;gap:0.5rem;">
+            {related.map((r) => (
+              <a href={`/service-lifecycle/${r.slug}/`} style="font-size:0.88rem;font-weight:700;color:var(--rc-purple);">
+                {r.title} →
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="rc-card-soft" style="padding:1.25rem;">
+          <h2 style="margin:0 0 0.65rem;font-size:1.05rem;">实用工具与重点入口</h2>
+          <div style="display:grid;gap:0.5rem;">
+            <a href="/service-lifecycle/#lifecycle-tools" class="rc-btn rc-btn-purple" style="padding:0.5rem 0.9rem;font-size:0.84rem;">
+              打开到期日计算器 / 工单模板
+            </a>
+            <a href="/brands/edgenova/" class="rc-btn rc-btn-coral" style="padding:0.5rem 0.9rem;font-size:0.84rem;">
+              查看唯一主推：边缘节点
+            </a>
+            <a href="/plans/" class="rc-btn rc-btn-cream" style="padding:0.5rem 0.9rem;font-size:0.84rem;">
+              对比 12 家套餐价格
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <style>
+    .rc-lc-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.65fr;
+      gap: 1.4rem;
+      align-items: start;
+    }
+    .rc-lc-aside {
+      display: grid;
+      gap: 1rem;
+      position: sticky;
+      top: 84px;
+    }
+    @media (max-width: 880px) {
+      .rc-lc-grid {
+        grid-template-columns: 1fr;
+      }
+      .rc-lc-aside {
+        position: static;
+      }
+    }
+  </style>
+</BaseLayout>

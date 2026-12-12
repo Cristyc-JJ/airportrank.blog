@@ -1,0 +1,261 @@
+---
+import { BRANDS } from '../data/brands';
+
+const edge = BRANDS[0];
+const others = BRANDS.slice(1);
+---
+
+<section class="rc-section">
+  <div class="rc-container">
+    <div class="rc-section-head">
+      <div>
+        <h2 class="rc-section-title">十二家品牌收藏册</h2>
+        <p class="rc-section-sub">01 号边缘节点为独立大幅收藏页，02–12 号按杂志档案索引顺序错落陈列</p>
+      </div>
+      <a href="/brands/" class="rc-btn rc-btn-cream">全部品牌档案 →</a>
+    </div>
+
+    <!-- 01 边缘节点独立大幅展示 -->
+    <article class="rc-card rc-album-lead">
+      <div class="rc-album-lead-left">
+        <span class="rc-tag rc-tag-coral">收藏册 #01 · 唯一重点推荐</span>
+        <div class="rc-album-brand-row">
+          <img src={edge.logo} alt={edge.logoAlt} width="64" height="64" loading="lazy" />
+          <div>
+            <h3>{edge.zhName} <small>{edge.enName}</small></h3>
+            <p class="rc-album-one">{edge.shortTagline}</p>
+          </div>
+        </div>
+        <p class="rc-album-summary">{edge.summary}</p>
+      </div>
+      <div class="rc-album-lead-right">
+        <div class="rc-album-fact"><span>已核实线路</span><strong>{edge.lineType}</strong></div>
+        <div class="rc-album-fact"><span>已核实套餐</span><strong class="rc-num">{edge.monthlyPriceText}</strong></div>
+        <div class="rc-album-lead-btns">
+          <a href={`/brands/${edge.slug}/`} class="rc-btn rc-btn-purple">翻开档案详情</a>
+          <a href={edge.officialUrl} target="_blank" rel="noopener noreferrer nofollow" class="rc-btn rc-btn-coral">官方入口 ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02–12 杂志式品牌收藏册条目（双列错落水平条，非三列卡片） -->
+    <div class="rc-album-shelf">
+      {others.map((b, idx) => (
+        <article class={`rc-card-soft rc-album-entry ${idx % 2 === 1 ? 'is-offset' : ''}`}>
+          <div class="rc-entry-num rc-num">#{String(b.order).padStart(2, '0')}</div>
+          <img src={b.logo} alt={b.logoAlt} width="48" height="48" loading="lazy" class="rc-entry-logo" />
+          <div class="rc-entry-main">
+            <div class="rc-entry-title">
+              <h4><a href={`/brands/${b.slug}/`}>{b.zhName}</a></h4>
+              <small>{b.enName}</small>
+              {b.hasUnverifiedFields && <span class="rc-tag rc-tag-lemon">含待核实</span>}
+            </div>
+            <p class="rc-entry-desc">{b.shortTagline}</p>
+            <div class="rc-entry-facts">
+              <span>线路：{b.lineType}</span>
+              <span class="rc-num">套餐：{b.monthlyPriceText}</span>
+            </div>
+          </div>
+          <a href={`/brands/${b.slug}/`} class="rc-entry-go" aria-label={`查看 ${b.zhName} 档案`}>
+            档案 →
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .rc-album-lead {
+    padding: 1.65rem;
+    margin-bottom: 1.4rem;
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 1.4rem;
+    background: linear-gradient(125deg, #ffffff 0%, var(--rc-lavender) 100%);
+  }
+
+  .rc-album-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 0.7rem 0;
+  }
+
+  .rc-album-brand-row img {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: #fff;
+    border: 2px solid var(--rc-ink);
+    padding: 5px;
+    object-fit: contain;
+  }
+
+  .rc-album-brand-row h3 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 900;
+  }
+
+  .rc-album-brand-row small {
+    font-size: 0.88rem;
+    color: var(--rc-purple);
+  }
+
+  .rc-album-one {
+    margin: 0.2rem 0 0;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--rc-coral-deep);
+  }
+
+  .rc-album-summary {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #4a4257;
+  }
+
+  .rc-album-lead-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+    background: #ffffff;
+    border: 2px solid var(--rc-ink);
+    border-radius: 18px;
+    padding: 1rem;
+  }
+
+  .rc-album-fact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    font-size: 0.86rem;
+  }
+
+  .rc-album-fact span {
+    color: var(--rc-muted);
+    font-weight: 700;
+    font-size: 0.76rem;
+  }
+
+  .rc-album-lead-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .rc-album-lead-btns .rc-btn {
+    padding: 0.5rem 0.95rem;
+    font-size: 0.84rem;
+    flex: 1;
+  }
+
+  .rc-album-shelf {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.95rem 1.2rem;
+  }
+
+  .rc-album-entry {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.95rem 1.1rem;
+    background: #ffffff;
+  }
+
+  .rc-album-entry.is-offset {
+    background: var(--rc-cream);
+  }
+
+  .rc-entry-num {
+    font-size: 0.82rem;
+    font-weight: 900;
+    color: var(--rc-purple);
+    background: var(--rc-lavender);
+    padding: 0.28rem 0.5rem;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+
+  .rc-entry-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1.5px solid var(--rc-border);
+    padding: 4px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .rc-entry-main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .rc-entry-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .rc-entry-title h4 {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 900;
+  }
+
+  .rc-entry-title small {
+    font-size: 0.76rem;
+    color: var(--rc-muted);
+    font-weight: 700;
+  }
+
+  .rc-entry-desc {
+    margin: 0.2rem 0 0.25rem;
+    font-size: 0.83rem;
+    color: #4a4257;
+  }
+
+  .rc-entry-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    font-size: 0.78rem;
+    color: var(--rc-purple-deep);
+    font-weight: 700;
+  }
+
+  .rc-entry-go {
+    padding: 0.42rem 0.78rem;
+    border-radius: 999px;
+    background: var(--rc-lavender);
+    color: var(--rc-purple-deep);
+    font-size: 0.8rem;
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .rc-entry-go:hover {
+    background: var(--rc-purple);
+    color: #ffffff;
+  }
+
+  @media (max-width: 860px) {
+    .rc-album-lead,
+    .rc-album-shelf {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .rc-album-entry {
+      flex-wrap: wrap;
+    }
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+const onetimeBrands = BRANDS.filter((b) => b.plans.some((p) => p.billingCycle === '一次性'));
+---
+
+<BaseLayout
+  title={`机场一次性流量包榜：不限时备用流量对比｜${SITE.zhName}`}
+  description="整理支持一次性不限时流量包的机场品牌（边缘节点 EdgeNova 与极连云），适合低频刚需与第二备用通道。"
+  canonicalPath="/plans/onetime/"
+>
+  <section class="rc-section">
+    <div class="rc-container">
+      <div class="rc-card" style="padding:1.85rem;background:linear-gradient(135deg,#ffffff 0%,var(--rc-lemon-soft) 100%);margin-bottom:1.5rem;">
+        <span class="rc-tag rc-tag-lemon">一次性流量包研究室</span>
+        <h1 style="margin:0.55rem 0 0.45rem;">机场一次性流量包（不限时）榜单</h1>
+        <p style="margin:0 0 1rem;color:#4a4257;">不按月重置的流量包适合低频备用，目前公开资料明确收录 2 家品牌。</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+          <a href="/plans/" class="rc-btn rc-btn-cream">全部套餐筛选</a>
+          <a href="/plans/monthly/" class="rc-btn rc-btn-cream">月付价格榜</a>
+          <a href="/plans/annual/" class="rc-btn rc-btn-cream">年付套餐榜</a>
+          <a href="/plans/onetime/" class="rc-btn rc-btn-purple">一次性流量包榜</a>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem;">
+        {onetimeBrands.map((b) => (
+          <article class="rc-card" style="padding:1.45rem;">
+            <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem;">
+              <img src={b.logo} alt={b.logoAlt} width="48" height="48" style="border-radius:12px;border:1.5px solid var(--rc-border);padding:4px;" />
+              <div>
+                <h2 style="margin:0;font-size:1.2rem;">{b.zhName}</h2>
+                {b.isFeatured ? <span class="rc-tag rc-tag-coral">唯一主推</span> : <span class="rc-tag rc-tag-purple">普通收录</span>}
+              </div>
+            </div>
+            <p style="font-weight:800;">不限时套餐：{b.onetimePriceText}</p>
+            <p style="font-size:0.9rem;color:#4a4257;">{b.summary}</p>
+            <a href={`/brands/${b.slug}/`} class="rc-btn rc-btn-purple" style="width:100%;">查看 {b.zhName} 完整档案</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

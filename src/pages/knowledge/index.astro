@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { KNOWLEDGE_ARTICLES } from '../../data/knowledge';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout
+  title={`线路与协议知识库：IPLC/IEPL/BGP 与 Clash 教程｜${SITE.zhName}`}
+  description="机场榜 Rank 知识库涵盖 IPLC/IEPL/BGP 线路科普、Clash Verge Rev 与 Shadowrocket 客户端教程、节点挑选及晚高峰卡顿排障。"
+  canonicalPath="/knowledge/"
+>
+  <section class="rc-section">
+    <div class="rc-container">
+      <div class="rc-card" style="padding:1.85rem;background:linear-gradient(135deg,#ffffff 0%,var(--rc-lavender) 100%);margin-bottom:1.6rem;">
+        <span class="rc-tag rc-tag-purple">线路与协议知识</span>
+        <h1 style="margin:0.55rem 0 0.45rem;">机场知识库与教程中心</h1>
+        <p style="margin:0;color:#4a4257;">
+          从 IPLC/IEPL/BGP 线路名词拆解，到 Clash Verge Rev、Shadowrocket 上手与订阅失效排障，共整理 8 篇实用指南。
+        </p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.15rem;">
+        {KNOWLEDGE_ARTICLES.map((art) => (
+          <article class="rc-card-soft" style="padding:1.35rem;display:flex;flex-direction:column;gap:0.65rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="rc-tag rc-tag-purple">{art.category}</span>
+              <span style="font-size:0.8rem;color:var(--rc-muted);">约 {art.readTime}</span>
+            </div>
+            <h2 style="margin:0;font-size:1.12rem;">
+              <a href={`/knowledge/${art.slug}/`}>{art.title}</a>
+            </h2>
+            <p style="margin:0;font-size:0.88rem;color:#4a4257;flex:1;">{art.summary}</p>
+            <a href={`/knowledge/${art.slug}/`} class="rc-btn rc-btn-cream" style="width:100%;">阅读全文 →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,169 @@
+---
+import '../styles/theme.css';
+import { SITE } from '../data/site';
+import RankHeader from '../components/RankHeader.astro';
+import RankFooter from '../components/RankFooter.astro';
+import RankyMascot from '../components/RankyMascot.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  breadcrumbs?: { name: string; path: string }[];
+  isArticle?: boolean;
+}
+
+const {
+  title,
+  description = SITE.description,
+  canonicalPath = Astro.url.pathname,
+  jsonLd,
+  breadcrumbs,
+  isArticle = false,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
+const isHome = canonicalPath === '/';
+
+const orgAndSiteLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE.zhName,
+    alternateName: SITE.enName,
+    url: SITE.url,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.zhName,
+    url: SITE.url,
+    description,
+  },
+];
+
+const crumbItems = breadcrumbs ?? [
+  { name: '首页', path: '/' },
+  ...(isHome ? [] : [{ name: title.split('｜')[0], path: canonicalPath }]),
+];
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbItems.map((c, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: c.name,
+    item: new URL(c.path, SITE.url).toString(),
+  })),
+};
+
+const allLd = [
+  ...orgAndSiteLd,
+  breadcrumbLd,
+  ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []),
+];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.zhName} RSS`} href="/rss.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={SITE.zhName} />
+    <meta name="theme-color" content="#7654a8" />
+    <script type="application/ld+json" set:html={JSON.stringify(allLd)} />
+  </head>
+  <body>
+    <RankHeader currentPath={canonicalPath} />
+
+    <main id="rc-main" data-pagefind-body>
+      <slot />
+    </main>
+
+    <RankFooter />
+    <RankyMascot isArticle={isArticle} isHome={isHome} />
+
+    <dialog class="rc-search-dialog" id="ar-search-dialog" aria-label="全站搜索">
+      <div class="rc-search-head">
+        <strong>站内搜索（Pagefind）</strong>
+        <button type="button" class="rc-btn rc-btn-cream" id="ar-close-search">关闭</button>
+      </div>
+      <div id="ar-pagefind-box"></div>
+    </dialog>
+
+    <style>
+      .rc-search-dialog {
+        width: min(680px, calc(100% - 2rem));
+        border-radius: 24px;
+        border: 2.5px solid var(--rc-ink);
+        padding: 1.25rem;
+        background: var(--rc-cream);
+        box-shadow: var(--rc-shadow-comic);
+      }
+      .rc-search-dialog::backdrop {
+        background: rgba(57, 51, 67, 0.5);
+        backdrop-filter: blur(4px);
+      }
+      .rc-search-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+      }
+      .rc-search-head .rc-btn {
+        padding: 0.35rem 0.9rem;
+        font-size: 0.82rem;
+      }
+    </style>
+
+    <script>
+      const openBtn = document.getElementById('ar-open-search');
+      const closeBtn = document.getElementById('ar-close-search');
+      const dialog = document.getElementById('ar-search-dialog') as HTMLDialogElement | null;
+      let loaded = false;
+
+      openBtn?.addEventListener('click', async () => {
+        dialog?.showModal();
+        if (loaded) return;
+        loaded = true;
+        try {
+          const link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = '/pagefind/pagefind-ui.css';
+          document.head.appendChild(link);
+          await new Promise<void>((resolve, reject) => {
+            const s = document.createElement('script');
+            s.src = '/pagefind/pagefind-ui.js';
+            s.onload = () => resolve();
+            s.onerror = () => reject(new Error('pagefind load failed'));
+            document.head.appendChild(s);
+          });
+          const PagefindUI = (window as any).PagefindUI;
+          if (PagefindUI) {
+            new PagefindUI({ element: '#ar-pagefind-box', showSubResults: true });
+          }
+        } catch {
+          const box = document.getElementById('ar-pagefind-box');
+          if (box) {
+            box.innerHTML = '<p style="color:#685f75;font-size:0.9rem;">搜索索引将在构建后启用。</p>';
+          }
+        }
+      });
+
+      closeBtn?.addEventListener('click', () => dialog?.close());
+      dialog?.addEventListener('click', (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 130" fill="none">
+  <g transform="rotate(-8 68 80)">
+    
+    <!-- Fluffy Ribbon Tail -->
+    <path d="M38 92 C14 90, 10 62, 26 54 C36 50, 40 66, 38 78" fill="#F1EAF7" stroke="#7654A8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M22 65 Q28 60 33 68" stroke="#8FCFB5" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Chubby Cloud Squirrel Body -->
+    <ellipse cx="68" cy="86" rx="28" ry="26" fill="#FFF9F0" stroke="#393343" stroke-width="3"/>
+    <ellipse cx="68" cy="88" rx="18" ry="17" fill="#F1EAF7"/>
+    <!-- Coral Scarf with Rank Star -->
+    <path d="M44 72 Q68 82 92 72 Q94 82 68 86 Q42 82 44 72 Z" fill="#FF896B" stroke="#393343" stroke-width="2.5"/>
+    <path d="M76 80 L84 96 L72 93 Z" fill="#FF896B" stroke="#393343" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="68" cy="80" r="5" fill="#F5D875" stroke="#393343" stroke-width="1.8"/>
+    <!-- Round Head -->
+    <ellipse cx="68" cy="52" rx="30" ry="25" fill="#FFF9F0" stroke="#393343" stroke-width="3"/>
+    <!-- Round Ears with Berry Purple Tips -->
+    <ellipse cx="44" cy="31" rx="9" ry="11" transform="rotate(-18 44 31)" fill="#FFF9F0" stroke="#393343" stroke-width="2.8"/>
+    <path d="M39 24 Q44 19 49 25" fill="#7654A8" stroke="#7654A8" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="92" cy="31" rx="9" ry="11" transform="rotate(18 92 31)" fill="#FFF9F0" stroke="#393343" stroke-width="2.8"/>
+    <path d="M87 25 Q92 19 97 24" fill="#7654A8" stroke="#7654A8" stroke-width="2" stroke-linecap="round"/>
+    <!-- Mint Forehead Tuft -->
+    <path d="M63 29 Q68 22 73 29" fill="#8FCFB5" stroke="#393343" stroke-width="2" stroke-linecap="round"/>
+    <!-- Eyes & Blush -->
+    
+          <circle cx="56" cy="54" r="5.5" fill="#393343"/><circle cx="57.8" cy="52.2" r="2" fill="#fff"/>
+          <circle cx="80" cy="54" r="5.5" fill="#393343"/><circle cx="81.8" cy="52.2" r="2" fill="#fff"/>
+    <ellipse cx="47" cy="60" rx="5" ry="2.8" fill="#FF896B" opacity="0.55"/>
+    <ellipse cx="89" cy="60" rx="5" ry="2.8" fill="#FF896B" opacity="0.55"/>
+    <path d="M65 59 Q68 62 71 59" stroke="#393343" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Little Paws -->
+    <ellipse cx="48" cy="90" rx="7" ry="5" fill="#FFF9F0" stroke="#393343" stroke-width="2.5"/>
+    <ellipse cx="88" cy="90" rx="7" ry="5" fill="#FFF9F0" stroke="#393343" stroke-width="2.5"/>
+    <path d="M18 106 H34 M12 98 H26" stroke="#8FCFB5" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

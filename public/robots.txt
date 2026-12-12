@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://airportrank.blog/sitemap.xml

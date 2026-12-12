@@ -1,0 +1,595 @@
+---
+interface Props {
+  isArticle?: boolean;
+  isHome?: boolean;
+}
+
+const { isArticle = false, isHome = false } = Astro.props;
+---
+
+<aside
+  class="rk-stage"
+  id="rk-stage"
+  data-is-article={isArticle ? '1' : '0'}
+  data-is-home={isHome ? '1' : '0'}
+  aria-label="机场榜原创宠物 团团 Ranky"
+>
+  <!-- 气泡提示 -->
+  <div class="rk-bubble" id="rk-bubble" role="status" aria-live="polite" hidden>
+    <span id="rk-bubble-text">欢迎来到机场榜！</span>
+  </div>
+
+  <!-- 点击展开的快捷菜单 -->
+  <nav class="rk-menu" id="rk-menu" aria-label="团团快捷导航" hidden>
+    <div class="rk-menu-head">
+      <strong>团团快捷传送</strong>
+      <button type="button" id="rk-menu-close" aria-label="关闭菜单">×</button>
+    </div>
+    <a href="/rankings/">机场排行榜</a>
+    <a href="/brands/edgenova/">重点推荐：边缘节点</a>
+    <a href="/brands/">品牌档案（12家）</a>
+    <a href="/plans/">套餐对比研究室</a>
+    <a href="/service-lifecycle/">购买与服务档案</a>
+    <a href="/knowledge/">最新文章与指南</a>
+  </nav>
+
+  <!-- 团团本体（分层可动画SVG云朵小鼯鼠） -->
+  <div class="rk-body-wrap" id="rk-body-wrap" data-state="idle">
+    <button
+      type="button"
+      class="rk-pet-btn"
+      id="rk-pet-btn"
+      title="点击与团团 Ranky 互动（双击触发开心庆祝）"
+      aria-label="原创宠物团团 Ranky，点击打开快捷菜单"
+    >
+      <svg class="rk-svg" viewBox="0 0 140 130" width="96" height="90" fill="none" aria-hidden="true">
+        <!-- 滑翔膜（glide 状态展开） -->
+        <g class="rk-wings">
+          <path d="M36 74 Q14 78 24 96 Q44 96 50 86 Z" fill="#8FCFB5" stroke="#393343" stroke-width="2.5" />
+          <path d="M100 74 Q122 78 112 96 Q92 96 86 86 Z" fill="#8FCFB5" stroke="#393343" stroke-width="2.5" />
+        </g>
+
+        <!-- 蓬松彩带尾巴 -->
+        <g class="rk-tail">
+          <path d="M38 92 C14 90, 10 62, 26 54 C36 50, 40 66, 38 78" fill="#F1EAF7" stroke="#7654A8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M22 65 Q28 60 33 68" stroke="#8FCFB5" stroke-width="2.5" stroke-linecap="round" />
+        </g>
+
+        <!-- 圆滚滚奶油白身体 -->
+        <ellipse cx="68" cy="86" rx="28" ry="26" fill="#FFF9F0" stroke="#393343" stroke-width="3" />
+        <ellipse cx="68" cy="88" rx="18" ry="17" fill="#F1EAF7" />
+
+        <!-- 珊瑚橙 Rank 围巾 -->
+        <path d="M44 72 Q68 82 92 72 Q94 82 68 86 Q42 82 44 72 Z" fill="#FF896B" stroke="#393343" stroke-width="2.5" />
+        <path d="M76 80 L84 96 L72 93 Z" fill="#FF896B" stroke="#393343" stroke-width="2.2" stroke-linejoin="round" />
+        <circle cx="68" cy="80" r="5" fill="#F5D875" stroke="#393343" stroke-width="1.8" />
+
+        <!-- 头部（支持鼠标靠近转头） -->
+        <g class="rk-head" id="rk-head">
+          <ellipse cx="68" cy="52" rx="30" ry="25" fill="#FFF9F0" stroke="#393343" stroke-width="3" />
+          <!-- 莓果紫耳尖小圆耳 -->
+          <ellipse cx="44" cy="31" rx="9" ry="11" transform="rotate(-18 44 31)" fill="#FFF9F0" stroke="#393343" stroke-width="2.8" />
+          <path d="M39 24 Q44 19 49 25" fill="#7654A8" stroke="#7654A8" stroke-width="2" stroke-linecap="round" />
+          <ellipse cx="92" cy="31" rx="9" ry="11" transform="rotate(18 92 31)" fill="#FFF9F0" stroke="#393343" stroke-width="2.8" />
+          <path d="M87 25 Q92 19 97 24" fill="#7654A8" stroke="#7654A8" stroke-width="2" stroke-linecap="round" />
+          <!-- 薄荷额毛 -->
+          <path d="M63 29 Q68 22 73 29" fill="#8FCFB5" stroke="#393343" stroke-width="2" stroke-linecap="round" />
+
+          <!-- 大眼睛（自然/开心/眯眼/惊讶） -->
+          <g class="rk-eyes-normal">
+            <circle cx="56" cy="54" r="5.5" fill="#393343" />
+            <circle cx="57.8" cy="52.2" r="2" fill="#FFFFFF" />
+            <circle cx="80" cy="54" r="5.5" fill="#393343" />
+            <circle cx="81.8" cy="52.2" r="2" fill="#FFFFFF" />
+          </g>
+          <g class="rk-eyes-happy">
+            <path d="M50 55 Q56 48 62 55" stroke="#393343" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M74 55 Q80 48 86 55" stroke="#393343" stroke-width="3.2" stroke-linecap="round" />
+          </g>
+          <g class="rk-eyes-sleep">
+            <path d="M50 55 Q56 59 62 55" stroke="#393343" stroke-width="2.8" stroke-linecap="round" />
+            <path d="M74 55 Q80 59 86 55" stroke="#393343" stroke-width="2.8" stroke-linecap="round" />
+          </g>
+
+          <!-- 腮红与小嘴 -->
+          <ellipse cx="47" cy="60" rx="5" ry="2.8" fill="#FF896B" opacity="0.55" />
+          <ellipse cx="89" cy="60" rx="5" ry="2.8" fill="#FF896B" opacity="0.55" />
+          <path d="M65 59 Q68 62 71 59" stroke="#393343" stroke-width="2.2" stroke-linecap="round" />
+          <ellipse class="rk-mouth-o" cx="68" cy="63" rx="3.2" ry="4" fill="#FF896B" />
+        </g>
+
+        <!-- 小手掌 -->
+        <ellipse class="rk-paw-l" cx="48" cy="90" rx="7" ry="5" fill="#FFF9F0" stroke="#393343" stroke-width="2.5" />
+        <ellipse class="rk-paw-r" cx="88" cy="90" rx="7" ry="5" fill="#FFF9F0" stroke="#393343" stroke-width="2.5" />
+
+        <!-- 道具层：放大镜(inspect) / 奖牌(celebrate) / Zzz(sleep) -->
+        <g class="rk-prop-inspect">
+          <circle cx="104" cy="76" r="11" fill="#FFFFFF" stroke="#7654A8" stroke-width="3" />
+          <line x1="112" y1="84" x2="122" y2="94" stroke="#393343" stroke-width="3.5" stroke-linecap="round" />
+        </g>
+        <g class="rk-prop-medal">
+          <circle cx="103" cy="46" r="13" fill="#F5D875" stroke="#393343" stroke-width="2.5" />
+          <text x="103" y="51" text-anchor="middle" font-size="11" font-weight="900" fill="#393343">#1</text>
+        </g>
+        <text class="rk-prop-sleep" x="102" y="32" font-size="13" font-weight="900" fill="#7654A8">Zzz</text>
+      </svg>
+    </button>
+
+    <div class="rk-ctrls">
+      <button type="button" class="rk-ctrl-btn" id="rk-static-btn" title="切换静态模式">巡游:开</button>
+      <button type="button" class="rk-ctrl-btn" id="rk-hide-btn" title="收起团团" aria-label="收起团团">×</button>
+    </div>
+  </div>
+</aside>
+
+<button type="button" class="rk-restore" id="rk-restore" hidden>
+  <span>🐿️ 唤醒团团</span>
+</button>
+
+<style>
+  .rk-stage {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 75;
+    pointer-events: none;
+    will-change: transform;
+    transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .rk-stage > * {
+    pointer-events: auto;
+  }
+
+  .rk-body-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+  }
+
+  .rk-pet-btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    filter: drop-shadow(0 8px 14px rgba(118, 84, 168, 0.22));
+  }
+
+  .rk-bubble {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    right: 0;
+    min-width: 175px;
+    max-width: 230px;
+    padding: 0.55rem 0.85rem;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 2.5px solid var(--rc-ink);
+    box-shadow: 0 4px 0 var(--rc-purple);
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--rc-ink);
+  }
+
+  .rk-bubble[hidden] {
+    display: none;
+  }
+
+  .rk-menu {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    right: 0;
+    width: 210px;
+    padding: 0.7rem;
+    border-radius: 18px;
+    background: var(--rc-cream);
+    border: 2.5px solid var(--rc-ink);
+    box-shadow: var(--rc-shadow-comic);
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+  }
+
+  .rk-menu[hidden] {
+    display: none;
+  }
+
+  .rk-menu-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--rc-purple-deep);
+    padding-bottom: 0.3rem;
+    border-bottom: 1.5px dashed var(--rc-border);
+  }
+
+  .rk-menu-head button {
+    border: none;
+    background: transparent;
+    font-weight: 900;
+    cursor: pointer;
+    color: var(--rc-ink);
+  }
+
+  .rk-menu a {
+    padding: 0.36rem 0.55rem;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    background: #ffffff;
+  }
+
+  .rk-menu a:hover {
+    background: var(--rc-lavender);
+    color: var(--rc-purple);
+  }
+
+  .rk-ctrls {
+    display: flex;
+    gap: 0.25rem;
+    background: rgba(255, 255, 255, 0.94);
+    border: 2px solid var(--rc-ink);
+    border-radius: 999px;
+    padding: 0.14rem 0.35rem;
+  }
+
+  .rk-ctrl-btn {
+    border: none;
+    background: transparent;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--rc-purple-deep);
+    cursor: pointer;
+    padding: 0.1rem 0.32rem;
+  }
+
+  .rk-restore {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 75;
+    padding: 0.45rem 0.88rem;
+    border-radius: 999px;
+    border: 2.5px solid var(--rc-ink);
+    background: var(--rc-lemon);
+    color: var(--rc-ink);
+    font-weight: 800;
+    font-size: 0.82rem;
+    box-shadow: 0 4px 0 var(--rc-ink);
+    cursor: pointer;
+  }
+
+  .rk-restore[hidden] {
+    display: none;
+  }
+
+  /* 分层动作与道具默认隐藏 */
+  .rk-wings,
+  .rk-eyes-happy,
+  .rk-eyes-sleep,
+  .rk-mouth-o,
+  .rk-prop-inspect,
+  .rk-prop-medal,
+  .rk-prop-sleep {
+    display: none;
+  }
+
+  /* idle: 自然呼吸与眨眼 */
+  [data-state='idle'] .rk-svg {
+    animation: rkBreathe 3.2s ease-in-out infinite;
+  }
+  [data-state='idle'] .rk-eyes-normal {
+    transform-origin: 68px 54px;
+    animation: rkBlink 4.6s infinite;
+  }
+  [data-state='idle'] .rk-tail {
+    transform-origin: 38px 86px;
+    animation: rkTailWag 3.6s ease-in-out infinite;
+  }
+
+  /* run */
+  [data-state='run'] .rk-svg {
+    animation: rkRun 0.35s ease-in-out infinite;
+  }
+
+  /* jump */
+  [data-state='jump'] .rk-svg {
+    animation: rkJump 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 2;
+  }
+  [data-state='jump'] .rk-eyes-normal { display: none; }
+  [data-state='jump'] .rk-eyes-happy { display: block; }
+
+  /* glide */
+  [data-state='glide'] .rk-wings { display: block; }
+  [data-state='glide'] .rk-eyes-normal { display: none; }
+  [data-state='glide'] .rk-eyes-happy { display: block; }
+  [data-state='glide'] .rk-svg {
+    animation: rkGlide 1.6s ease-in-out infinite;
+  }
+
+  /* peek */
+  [data-state='peek'] .rk-svg {
+    transform: translateY(14px);
+  }
+
+  /* sleep */
+  [data-state='sleep'] .rk-eyes-normal { display: none; }
+  [data-state='sleep'] .rk-eyes-sleep { display: block; }
+  [data-state='sleep'] .rk-prop-sleep { display: block; }
+  [data-state='sleep'] .rk-svg {
+    animation: rkBreathe 4.2s ease-in-out infinite;
+  }
+
+  /* celebrate */
+  [data-state='celebrate'] .rk-eyes-normal { display: none; }
+  [data-state='celebrate'] .rk-eyes-happy { display: block; }
+  [data-state='celebrate'] .rk-prop-medal { display: block; }
+  [data-state='celebrate'] .rk-svg {
+    animation: rkJump 0.5s ease 2;
+  }
+
+  /* inspect */
+  [data-state='inspect'] .rk-prop-inspect { display: block; }
+
+  /* wave */
+  [data-state='wave'] .rk-paw-l {
+    transform-origin: 48px 90px;
+    animation: rkWave 0.45s ease-in-out 4;
+  }
+
+  /* surprised */
+  [data-state='surprised'] .rk-mouth-o { display: block; }
+
+  .rk-paused * {
+    animation-play-state: paused !important;
+  }
+
+  @keyframes rkBreathe {
+    0%, 100% { transform: translateY(0) scaleY(1); }
+    50% { transform: translateY(-2px) scaleY(1.02); }
+  }
+  @keyframes rkBlink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(0.12); }
+  }
+  @keyframes rkTailWag {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(6deg); }
+  }
+  @keyframes rkRun {
+    0%, 100% { transform: translateY(0) rotate(-6deg); }
+    50% { transform: translateY(-5px) rotate(-10deg); }
+  }
+  @keyframes rkJump {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-16px); }
+  }
+  @keyframes rkGlide {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-7px) rotate(3deg); }
+  }
+  @keyframes rkWave {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-32deg); }
+  }
+
+  @media (max-width: 959px) {
+    .rk-svg {
+      width: 66px;
+      height: 62px;
+    }
+    .rk-ctrls {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rk-stage {
+      transition: none !important;
+    }
+    .rk-stage * {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+  const stage = document.getElementById('rk-stage');
+  const wrap = document.getElementById('rk-body-wrap');
+  const petBtn = document.getElementById('rk-pet-btn');
+  const headEl = document.getElementById('rk-head');
+  const bubble = document.getElementById('rk-bubble');
+  const bubbleText = document.getElementById('rk-bubble-text');
+  const menu = document.getElementById('rk-menu');
+  const menuClose = document.getElementById('rk-menu-close');
+  const staticBtn = document.getElementById('rk-static-btn');
+  const hideBtn = document.getElementById('rk-hide-btn');
+  const restoreBtn = document.getElementById('rk-restore');
+
+  const isArticle = stage?.dataset.isArticle === '1';
+  const isHome = stage?.dataset.isHome === '1';
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const LINES = [
+    '欢迎来到机场榜！',
+    '12家机场品牌档案已整理完成',
+    '本期唯一重点推荐：边缘节点',
+    '遇到新榜单啦，点击打开传送门',
+    '先月付试用，再决定长期套餐更稳妥',
+  ];
+
+  const PATROL_STATES = ['idle', 'inspect', 'wave', 'peek', 'surprised', 'sleep'];
+  let staticMode = prefersReduced || localStorage.getItem('rk_static') === '1';
+  let lineIdx = 0;
+  let patrolTimer = null;
+
+  function setState(st) {
+    wrap?.setAttribute('data-state', st);
+  }
+
+  function showBubble(txt) {
+    if (!bubble || !bubbleText) return;
+    bubbleText.textContent = txt;
+    bubble.removeAttribute('hidden');
+  }
+
+  function hideBubble() {
+    bubble?.setAttribute('hidden', '');
+  }
+
+  function getSafeSpots() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const pw = w < 960 ? 72 : 104;
+    const ph = w < 960 ? 72 : 112;
+    if (w < 960) {
+      return [{ x: w - pw - 12, y: h - ph - 14 }];
+    }
+    const base = [
+      { x: w - pw - 22, y: h - ph - 22 },
+      { x: 18, y: h - ph - 22 },
+      { x: w - pw - 18, y: Math.round(h * 0.54) },
+      { x: 18, y: Math.round(h * 0.56) },
+    ];
+    if (isArticle) {
+      return [{ x: w - pw - 20, y: h - ph - 20 }, { x: 18, y: h - ph - 20 }];
+    }
+    return base;
+  }
+
+  function moveTo(pt) {
+    if (!stage) return;
+    stage.style.transform = `translate3d(${pt.x}px, ${pt.y}px, 0)`;
+    if (bubble) {
+      bubble.style.left = pt.x < 180 ? '0' : 'auto';
+      bubble.style.right = pt.x < 180 ? 'auto' : '0';
+    }
+    if (menu) {
+      menu.style.left = pt.x < 180 ? '0' : 'auto';
+      menu.style.right = pt.x < 180 ? 'auto' : '0';
+    }
+  }
+
+  function patrolTick() {
+    if (staticMode || document.hidden || !menu?.hasAttribute('hidden')) return;
+    const spots = getSafeSpots();
+    if (spots.length <= 1) return;
+    const next = spots[Math.floor(Math.random() * spots.length)];
+    setState('run');
+    moveTo(next);
+    setTimeout(() => {
+      const rest = PATROL_STATES[Math.floor(Math.random() * PATROL_STATES.length)];
+      setState(rest);
+    }, 1350);
+  }
+
+  function startPatrol() {
+    if (patrolTimer) clearInterval(patrolTimer);
+    const spots = getSafeSpots();
+    moveTo(spots[0]);
+    if (!staticMode && isHome && window.innerWidth >= 960) {
+      setState('glide');
+      setTimeout(() => setState('idle'), 2400);
+    }
+    if (!staticMode && window.innerWidth >= 960) {
+      patrolTimer = setInterval(patrolTick, isArticle ? 14000 : 7500);
+    }
+  }
+
+  // 鼠标靠近时轻微转头观察
+  document.addEventListener(
+    'mousemove',
+    (e) => {
+      if (staticMode || !stage || !headEl) return;
+      const r = stage.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2);
+      const dy = e.clientY - (r.top + r.height / 2);
+      if (Math.hypot(dx, dy) < 220) {
+        const deg = Math.max(-10, Math.min(10, dx / 22));
+        headEl.setAttribute('transform', `rotate(${deg.toFixed(1)} 68 52)`);
+      } else {
+        headEl.removeAttribute('transform');
+      }
+    },
+    { passive: true },
+  );
+
+  // 单击跳跃+气泡+菜单；双击开心庆祝
+  petBtn?.addEventListener('click', () => {
+    setState('jump');
+    lineIdx = (lineIdx + 1) % LINES.length;
+    showBubble(LINES[lineIdx]);
+    if (menu?.hasAttribute('hidden')) {
+      menu.removeAttribute('hidden');
+      hideBubble();
+    } else {
+      menu?.setAttribute('hidden', '');
+    }
+    setTimeout(() => setState('idle'), 1200);
+  });
+
+  petBtn?.addEventListener('dblclick', () => {
+    menu?.setAttribute('hidden', '');
+    setState('celebrate');
+    showBubble('耶！找到好榜单啦！');
+    setTimeout(() => {
+      setState('idle');
+      hideBubble();
+    }, 2200);
+  });
+
+  menuClose?.addEventListener('click', () => menu?.setAttribute('hidden', ''));
+
+  staticBtn?.addEventListener('click', () => {
+    staticMode = !staticMode;
+    localStorage.setItem('rk_static', staticMode ? '1' : '0');
+    staticBtn.textContent = staticMode ? '巡游:静' : '巡游:开';
+    if (staticMode) {
+      setState('idle');
+      moveTo(getSafeSpots()[0]);
+    } else {
+      startPatrol();
+    }
+  });
+
+  hideBtn?.addEventListener('click', () => {
+    stage?.setAttribute('hidden', '');
+    restoreBtn?.removeAttribute('hidden');
+    localStorage.setItem('rk_hidden', '1');
+  });
+
+  restoreBtn?.addEventListener('click', () => {
+    stage?.removeAttribute('hidden');
+    restoreBtn?.setAttribute('hidden', '');
+    localStorage.removeItem('rk_hidden');
+    startPatrol();
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stage?.classList.add('rk-paused');
+    } else {
+      stage?.classList.remove('rk-paused');
+    }
+  });
+
+  window.addEventListener('resize', () => moveTo(getSafeSpots()[0]));
+
+  const boot = () => {
+    if (staticBtn) staticBtn.textContent = staticMode ? '巡游:静' : '巡游:开';
+    if (localStorage.getItem('rk_hidden') === '1') {
+      stage?.setAttribute('hidden', '');
+      restoreBtn?.removeAttribute('hidden');
+    } else {
+      startPatrol();
+    }
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(boot);
+  } else {
+    window.addEventListener('DOMContentLoaded', boot);
+  }
+</script>

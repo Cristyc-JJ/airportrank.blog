@@ -1,0 +1,14 @@
+keyword,target_intent,existing_projects_using,conflict_level,airportrank_strategy,target_page
+2026机场推荐,综合年度推荐,"airportpro.pro,jichangvalue.blog,fanqiangjichang.cc,jichangbangdan.blog",高,与2027年合并为年度排行榜主词，突出“漫画风排行榜+巡检档案”差异化定位,/
+2027机场推荐,跨年年度推荐,"2027jichangtuijian.blog,tizipro.top,airportpro.pro",高,首页与综合榜协同承接，强调2026–2027跨期资料核验与动态榜单,/rankings/comprehensive/
+机场推荐排行榜,榜单型核心词,"jichangbangdan.blog,jichangssr,fanqiangjichang.cc",高,设为全站核心品牌心智词，强化“8大细分榜单+品牌档案”结构,/rankings/
+稳定机场推荐,稳定性需求词,"jichangvalue.blog,jichangssr,vpnrank.blog",中,落入独立“稳定机场推荐榜”，基于专线架构与多入口资料客观筛选,/rankings/stable/
+好用机场推荐,综合体验需求词,"jichangvalue.blog,tizipro.top",中,落入“2026–2027机场推荐完整指南”专题，结合客户端兼容性与倍率说明,/guides/2026-2027-airport-guide/
+高性价比机场推荐,价格/流量比需求词,"jichangvalue.blog,airportpro.pro",中,落入“高性价比机场推荐榜”，按可核验单价与1x倍率客观排序,/rankings/value/
+便宜机场推荐,低预算入门词,"jiedianlab.cc,jichangvalue.blog,airportpro.pro",中,落入“便宜机场推荐榜”，严格按最低月付/年付公开起价排序并标注待核实,/rankings/cheap/
+月付机场推荐,低风险试用词,"airportpro.pro,fanqiangjichang.cc",低,落入“月付机场推荐榜”及“月付价格榜”，突出首单月付试错纪律,/rankings/monthly/
+IPLC机场推荐,专线技术需求词,"jiedianlab.cc,airportlab.mom",低,落入“IPLC/IEPL专线机场榜”与知识库专线科普,/rankings/dedicated/
+IEPL机场推荐,专线技术需求词,"jiedianlab.cc,jichangssr",低,与IPLC专线榜协同，配合协议与线路百科内链,/rankings/dedicated/
+Clash机场推荐,客户端兼容需求词,"jichangvalue.blog,airportpro.pro,clashshop.net",中,落入“Clash机场推荐榜”，聚焦Clash Verge Rev/Mihomo兼容资料,/rankings/clash/
+机场品牌评测,品牌档案聚合词,"fanqiangjichang.cc,jichangssr,airportpro.pro",高,落入“12家机场品牌评测总目录”与12个独立品牌档案页,/brands/
+机场套餐价格对比,价格横向对比词,"jichangbangdan.blog,jiedianlab.cc,fanqiangjichang.cc",中,落入“套餐价格排行榜”及月付/年付/一次性流量包四维对比页,/plans/

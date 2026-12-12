@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+const featured = BRANDS.find((b) => b.isFeatured)!;
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: '2026–2027 机场推荐完整指南：路线、倍率与避坑清单',
+  dateModified: SITE.updatedDate,
+  author: { '@type': 'Organization', name: SITE.zhName },
+};
+---
+
+<BaseLayout
+  title={`2026–2027 机场推荐完整指南：路线、倍率与避坑清单｜${SITE.zhName}`}
+  description="2026–2027 机场推荐完整选购指南：从线路类型（IPLC/IEPL/BGP）、月付试错、流量倍率到 Clash 客户端配置，帮你避开常见选购误区。"
+  canonicalPath="/guides/2026-2027-airport-guide/"
+  jsonLd={articleLd}
+  isArticle={true}
+>
+  <section class="rc-section">
+    <div class="rc-container" style="max-width:860px;">
+      <article class="rc-card-soft rc-prose" style="padding:2.1rem;background:#fffdf9;">
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.8rem;">
+          <span class="rc-tag rc-tag-purple">机场选购指南</span>
+          <span class="rc-tag rc-tag-mint">更新日期：{SITE.updatedDate}</span>
+        </div>
+        <h1 style="margin:0 0 0.8rem;">2026–2027 机场推荐完整指南：路线、倍率与避坑清单</h1>
+        <p>
+          挑选机场时，最容易踩坑的做法是只看宣传图上的“毫秒级延迟”或一次性买两年大额套餐。机场榜 Rank（{SITE.domain}）结合 12 家收录品牌的公开资料，总结出适合 2026–2027 年的理性选购四步法。
+        </p>
+
+        <h2>第一步：明确自己的真实流量与周期需求</h2>
+        <p>
+          轻度网页检索、社交沟通与 AI 文本对话用户，每月 50GB–100GB 往往已经足够，可对比快狸（¥15/50GB）、可信云（¥15/60GB）或边缘节点标准档；若需要 4K 流媒体或大文件同步，则建议看 120GB–300GB 档位。
+        </p>
+
+        <h2>第二步：首单坚持月付验证本地网络</h2>
+        <p>
+          电信、联通、移动宽带在不同城市晚高峰（20:00–23:00）对同一入口的响应表现差异很大。无论榜单如何整理，首次入手都建议先选月付，在自己常用的宽带与手机蜂窝网络下观察几天再决定是否续费。
+        </p>
+
+        <h2>第三步：核对流量倍率与套餐价格</h2>
+        <p>
+          1× 倍率代表 1GB 实际消耗扣 1GB 套餐流量。在阅读各品牌档案时，请特别留意“待核实”提示——当不同来源的年付或活动起步价存在差异时，下单前务必在官方注册/结算页二次确认。
+        </p>
+
+        <h2>第四步：本期重点推荐参考</h2>
+        <p>
+          在本站的收录规则中，<strong>{featured.zhName}（{featured.enName}）</strong>为唯一主推机场（{featured.shortTagline}），提供月付、年付及不限时流量包；其余 11 家机场均作为普通资料收录。
+        </p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.5rem;">
+          <a href="/rankings/comprehensive/" class="rc-btn rc-btn-purple">查看综合机场榜</a>
+          <a href="/plans/" class="rc-btn rc-btn-cream">进入套餐价格研究室</a>
+          <a href="/brands/edgenova/" class="rc-btn rc-btn-coral">查看边缘节点档案</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,240 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroCover from '../components/HeroCover.astro';
+import EdgeNovaSpotlight from '../components/EdgeNovaSpotlight.astro';
+import RankingTopicMap from '../components/RankingTopicMap.astro';
+import BrandAlbum from '../components/BrandAlbum.astro';
+import PricingLab from '../components/PricingLab.astro';
+import { BRANDS } from '../data/brands';
+import { KNOWLEDGE_ARTICLES } from '../data/knowledge';
+import { FAQ_CATEGORIES } from '../data/faq';
+import { SITE } from '../data/site';
+
+const lineArticles = KNOWLEDGE_ARTICLES.filter((a) => a.category === '线路与节点' || a.category === '协议百科');
+const guideArticles = KNOWLEDGE_ARTICLES.filter((a) => a.category !== '线路与节点');
+const faqPreview = FAQ_CATEGORIES.slice(0, 2).flatMap((c) => c.items.slice(0, 2));
+const recentUpdates = BRANDS.slice(0, 5);
+---
+
+<BaseLayout
+  title="2026–2027机场推荐排行榜：12家机场品牌资料整理｜机场榜 Rank"
+  description="机场榜 Rank（airportrank.blog）是 2026–2027 机场推荐排行榜与品牌资料对比站，整理 12 家机场品牌档案、边缘节点重点推荐、套餐价格对比与选购指南。"
+  canonicalPath="/"
+>
+  <!-- 01 漫画封面式 Hero -->
+  <HeroCover />
+
+  <!-- 02 边缘节点编辑部重点推荐 -->
+  <EdgeNovaSpotlight />
+
+  <!-- 03 八大排行榜专题地图 -->
+  <RankingTopicMap />
+
+  <!-- 04 十二家品牌收藏册 -->
+  <BrandAlbum />
+
+  <!-- 05 套餐价格研究室 -->
+  <PricingLab />
+
+  <!-- 06 机场选购指南 -->
+  <section class="rc-section">
+    <div class="rc-container">
+      <div class="rc-card rc-guide-banner">
+        <div>
+          <span class="rc-tag rc-tag-mint">06 · 机场选购指南</span>
+          <h2 class="rc-section-title" style="margin-top:0.5rem;">2026–2027 机场怎么选？先看这四条核对原则</h2>
+          <p class="rc-section-sub" style="max-width:64ch;">
+            选机场先明确每月真实流量，再选支持月付的机场在本地宽带晚高峰试用；下单前核对 1× 倍率与“待核实”价格提示，不盲目入手大额多年付。
+          </p>
+        </div>
+        <a href="/guides/2026-2027-airport-guide/" class="rc-btn rc-btn-purple">阅读完整选购指南 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 线路与协议知识 + 08 最新品牌资料更新 -->
+  <section class="rc-section">
+    <div class="rc-container rc-split-2">
+      <div class="rc-card-soft rc-panel">
+        <span class="rc-tag rc-tag-purple">07 · 线路与协议知识</span>
+        <h2 style="margin:0.6rem 0 0.8rem;font-size:1.25rem;">IPLC / IEPL / BGP 基础百科</h2>
+        <ul class="rc-clean-list">
+          {lineArticles.map((art) => (
+            <li>
+              <a href={`/knowledge/${art.slug}/`}>
+                <strong>{art.title}</strong>
+                <span>{art.summary}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="rc-card-soft rc-panel">
+        <span class="rc-tag rc-tag-coral">08 · 最新品牌资料更新</span>
+        <h2 style="margin:0.6rem 0 0.8rem;font-size:1.25rem;">近期档案核验记录（{SITE.updatedDate}）</h2>
+        <ul class="rc-clean-list">
+          {recentUpdates.map((b) => (
+            <li>
+              <a href={`/brands/${b.slug}/`}>
+                <strong>#{String(b.order).padStart(2, '0')} {b.zhName}（{b.enName}）</strong>
+                <span>{b.conflictNotice ?? b.urlNote}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 最新原创文章 + 10 FAQ 常见问题 -->
+  <section class="rc-section">
+    <div class="rc-container rc-split-2">
+      <div class="rc-card-soft rc-panel">
+        <div class="rc-panel-head">
+          <h2 style="margin:0;font-size:1.25rem;">09 · 购买与服务档案 / 指南</h2>
+          <a href="/service-lifecycle/" style="color:var(--rc-purple);font-weight:800;font-size:0.88rem;">服务档案（19篇）→</a>
+        </div>
+        <ul class="rc-clean-list">
+          {guideArticles.slice(0, 4).map((art) => (
+            <li>
+              <a href={`/knowledge/${art.slug}/`}>
+                <strong>{art.title}</strong>
+                <span>{art.category} · 约 {art.readTime}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="rc-card-soft rc-panel">
+        <div class="rc-panel-head">
+          <h2 style="margin:0;font-size:1.25rem;">10 · FAQ 常见问题</h2>
+          <a href="/faq/" style="color:var(--rc-purple);font-weight:800;font-size:0.88rem;">FAQ 中心 →</a>
+        </div>
+        <div class="rc-faq-stack">
+          {faqPreview.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 榜单方法论 -->
+  <section class="rc-section">
+    <div class="rc-container">
+      <div class="rc-card rc-method-bar">
+        <div>
+          <span class="rc-tag rc-tag-lemon">11 · 榜单方法论</span>
+          <h2 style="margin:0.5rem 0 0.35rem;font-size:1.3rem;">公开资料整理 · 价格透明对比</h2>
+          <p style="margin:0;color:#4a4257;font-size:0.92rem;">
+            本站以公开整理的品牌档案、套餐价格与线路标注为基础，区分唯一主推机场（边缘节点）与其余 11 家普通收录品牌，未确认字段均如实标为“待核实”。
+          </p>
+        </div>
+        <a href="/methodology/" class="rc-btn rc-btn-cream">查看榜单方法论 →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .rc-guide-banner,
+  .rc-method-bar {
+    padding: 1.6rem 1.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+    background: linear-gradient(120deg, #ffffff 0%, var(--rc-mint-soft) 100%);
+  }
+
+  .rc-method-bar {
+    background: linear-gradient(120deg, #ffffff 0%, var(--rc-lemon-soft) 100%);
+  }
+
+  .rc-split-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .rc-panel {
+    padding: 1.45rem;
+  }
+
+  .rc-panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.85rem;
+  }
+
+  .rc-clean-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .rc-clean-list a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: 14px;
+    background: var(--rc-cream);
+    border: 1.5px solid var(--rc-border);
+  }
+
+  .rc-clean-list a:hover {
+    background: var(--rc-lavender);
+  }
+
+  .rc-clean-list strong {
+    font-size: 0.94rem;
+    color: var(--rc-ink);
+  }
+
+  .rc-clean-list span {
+    font-size: 0.82rem;
+    color: var(--rc-muted);
+  }
+
+  .rc-faq-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .rc-faq-stack details {
+    background: var(--rc-cream);
+    border: 1.5px solid var(--rc-border);
+    border-radius: 14px;
+    padding: 0.72rem 0.9rem;
+  }
+
+  .rc-faq-stack summary {
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  .rc-faq-stack p {
+    margin: 0.45rem 0 0;
+    font-size: 0.85rem;
+    color: #4a4257;
+  }
+
+  @media (max-width: 820px) {
+    .rc-split-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

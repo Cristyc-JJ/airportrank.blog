@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PricingLab from '../../components/PricingLab.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout
+  title={`机场套餐价格对比与研究室｜${SITE.zhName}`}
+  description="机场榜 Rank 套餐价格研究室：对比 12 家机场品牌的月付套餐、年付套餐、一次性流量包、倍率与数据核验状态。"
+  canonicalPath="/plans/"
+>
+  <section class="rc-section" style="padding-bottom:0.5rem;">
+    <div class="rc-container">
+      <div class="rc-card" style="padding:2rem;background:linear-gradient(135deg,#ffffff 0%,var(--rc-lavender) 100%);">
+        <span class="rc-tag rc-tag-purple">套餐价格研究室</span>
+        <h1 style="margin:0.6rem 0 0.5rem;font-size:clamp(1.6rem,3vw,2.3rem);">机场套餐价格研究室</h1>
+        <p style="margin:0 0 1rem;color:#4a4257;">
+          按月付、年付、一次性流量包及已核实流量/价格区间进行筛选。缺失或跨源冲突字段已标「待核实」，不参与数值区间筛选。
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+          <a href="/plans/" class="rc-btn rc-btn-purple">全部套餐筛选</a>
+          <a href="/plans/monthly/" class="rc-btn rc-btn-cream">月付价格榜</a>
+          <a href="/plans/annual/" class="rc-btn rc-btn-cream">年付套餐榜</a>
+          <a href="/plans/onetime/" class="rc-btn rc-btn-cream">一次性流量包榜</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <PricingLab />
+</BaseLayout>

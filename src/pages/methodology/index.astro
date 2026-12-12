@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout
+  title={`榜单生成方法论与商业展示说明｜${SITE.zhName}`}
+  description="说明机场榜 Rank 的榜单排序依据、资料核验机制、待核实标记规则以及边缘节点唯一主推的商业披露。"
+  canonicalPath="/methodology/"
+>
+  <section class="rc-section">
+    <div class="rc-container" style="max-width:880px;">
+      <article class="rc-card-soft rc-prose" style="padding:2rem;">
+        <span class="rc-tag rc-tag-lemon">榜单方法论</span>
+        <h1 style="margin:0.6rem 0 0.8rem;">榜单方法论与资料核验说明</h1>
+
+        <h2>1. 本站榜单是怎么生成的？</h2>
+        <p>
+          机场榜 Rank（{SITE.domain}）是一家以机场资料整理与套餐价格对比为核心的排行榜站。综合榜按固定档案编号 01–12 呈现，其余专题榜依据月付起价、专线标注、1× 倍率与协议支持等公开字段整理。
+        </p>
+
+        <h2>2. 唯一主推与收录规则</h2>
+        <p>
+          全站仅设 <strong>边缘节点 EdgeNova</strong> 为唯一主推机场，不设第二主推或第三主推。其余 11 家机场均作为普通资料收录。榜单顺序不等于对真实网络速度的绝对结论。
+        </p>
+
+        <h2>3. “待核实”标记说明</h2>
+        <p>
+          当不同公开渠道对同一机场的年付或一次性流量包价格存在差异，或者部分机场未公布具体 GB 流量数时，本站一律保留“待核实”标记，方便用户在官网下单前二次核对。
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

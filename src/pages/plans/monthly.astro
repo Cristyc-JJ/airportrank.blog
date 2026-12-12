@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+const monthlySorted = [...BRANDS].sort((a, b) => a.monthlyFrom - b.monthlyFrom || a.order - b.order);
+---
+
+<BaseLayout
+  title={`月付机场怎么选？12家品牌月付套餐价格对比｜${SITE.zhName}`}
+  description="汇总 12 家机场品牌月付入门价格（¥15–¥25/月），推荐首单先选月付在本地网络验证晚高峰体验。"
+  canonicalPath="/plans/monthly/"
+>
+  <section class="rc-section">
+    <div class="rc-container">
+      <div class="rc-card" style="padding:1.85rem;background:linear-gradient(135deg,#ffffff 0%,var(--rc-lavender) 100%);margin-bottom:1.5rem;">
+        <span class="rc-tag rc-tag-purple">月付价格研究室</span>
+        <h1 style="margin:0.55rem 0 0.45rem;">月付机场怎么选？12 家品牌月付价格对比</h1>
+        <p style="margin:0 0 1rem;color:#4a4257;">按已公开月付起步价升序展示，新用户首单建议月付试错。</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+          <a href="/plans/" class="rc-btn rc-btn-cream">全部套餐筛选</a>
+          <a href="/plans/monthly/" class="rc-btn rc-btn-purple">月付价格榜</a>
+          <a href="/plans/annual/" class="rc-btn rc-btn-cream">年付套餐榜</a>
+          <a href="/plans/onetime/" class="rc-btn rc-btn-cream">一次性流量包榜</a>
+        </div>
+      </div>
+
+      <div class="rc-table-wrap">
+        <table class="rc-table">
+          <thead>
+            <tr>
+              <th>起价序</th>
+              <th>品牌</th>
+              <th>月付入门口径</th>
+              <th>流量范围</th>
+              <th>线路资料</th>
+              <th>档案</th>
+            </tr>
+          </thead>
+          <tbody>
+            {monthlySorted.map((b, i) => (
+              <tr>
+                <td class="rc-num">#{String(i + 1).padStart(2, '0')}</td>
+                <td>
+                  <strong>{b.zhName}</strong>
+                  {b.isFeatured && <span class="rc-tag rc-tag-coral" style="margin-left:6px;">唯一主推</span>}
+                </td>
+                <td class="rc-num">{b.monthlyPriceText}</td>
+                <td>{b.trafficRange}</td>
+                <td>{b.lineType}</td>
+                <td><a href={`/brands/${b.slug}/`} style="color:var(--rc-purple);font-weight:800;">查看档案</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

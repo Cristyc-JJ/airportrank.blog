@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { RANKING_LISTS, getRankingBySlug } from '../../data/rankings';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return RANKING_LISTS.map((r) => ({ params: { slug: r.slug } }));
+}
+
+const { slug } = Astro.params;
+const ranking = getRankingBySlug(slug!);
+if (!ranking) throw new Error(`Ranking not found: ${slug}`);
+
+const relatedTopics = RANKING_LISTS.filter((r) => r.slug !== ranking.slug).slice(0, 4);
+---
+
+<BaseLayout
+  title={`${ranking.title}｜${SITE.zhName}`}
+  description={ranking.description}
+  canonicalPath={`/rankings/${ranking.slug}/`}
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '机场排行榜', path: '/rankings/' },
+    { name: ranking.shortTitle, path: `/rankings/${ranking.slug}/` },
+  ]}
+>
+  <section class="rc-section">
+    <div class="rc-container">
+      <header class="rc-card" style="padding:2rem;background:linear-gradient(135deg,#ffffff 0%,var(--rc-lavender) 100%);margin-bottom:1.6rem;">
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.6rem;">
+          <span class="rc-tag rc-tag-purple">{ranking.badge}</span>
+          <span class="rc-tag rc-tag-mint">更新时间：{ranking.updatedAt}</span>
+          <span class="rc-tag rc-tag-coral">唯一主推：边缘节点</span>
+        </div>
+        <h1 style="margin:0 0 0.55rem;font-size:clamp(1.6rem,2.8vw,2.25rem);">{ranking.title}</h1>
+        <p style="margin:0 0 1rem;color:#4a4257;"><strong>榜单说明：</strong>{ranking.description}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+          {ranking.criteria.map((c) => (
+            <span class="rc-tag rc-tag-lemon">榜单依据：{c}</span>
+          ))}
+        </div>
+      </header>
+
+      <!-- 品牌对比杂志列表 -->
+      <div style="display:grid;gap:0.95rem;margin-bottom:2rem;">
+        {ranking.items.map((entry, idx) => (
+          <article
+            class="rc-card-soft"
+            style={`padding:1.2rem 1.35rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;${entry.brand.isFeatured ? 'border-color:var(--rc-coral);background:#fff6f3;' : ''}`}
+          >
+            <div style="display:flex;align-items:center;gap:0.9rem;flex:1;min-width:250px;">
+              <span class="rc-num" style="font-weight:900;font-size:1rem;padding:0.4rem 0.65rem;border-radius:12px;background:var(--rc-lavender);color:var(--rc-purple-deep);">
+                #{String(idx + 1).padStart(2, '0')}
+              </span>
+              <img src={entry.brand.logo} alt={entry.brand.logoAlt} width="48" height="48" loading="lazy" style="border-radius:12px;border:1.5px solid var(--rc-border);padding:4px;background:#fff;object-fit:contain;" />
+              <div>
+                <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+                  <h2 style="margin:0;font-size:1.12rem;">
+                    <a href={`/brands/${entry.brand.slug}/`}>{entry.brand.zhName}</a>
+                  </h2>
+                  <small style="color:var(--rc-muted);font-weight:700;">{entry.brand.enName}</small>
+                  {entry.brand.isFeatured && <span class="rc-tag rc-tag-coral">唯一主推</span>}
+                </div>
+                <p style="margin:0.25rem 0 0;font-size:0.88rem;color:#4a4257;">{entry.rankReason}</p>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.6rem;">
+              <span class="rc-tag rc-tag-purple rc-num">{entry.brand.monthlyPriceText}</span>
+              <a href={`/brands/${entry.brand.slug}/`} class="rc-btn rc-btn-cream" style="padding:0.45rem 0.9rem;font-size:0.84rem;">查看档案</a>
+              <a href={entry.brand.officialUrl} target="_blank" rel="noopener noreferrer nofollow" class="rc-btn rc-btn-coral" style="padding:0.45rem 0.9rem;font-size:0.84rem;">官方入口 ↗</a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- 资料来源、FAQ 与相关专题 -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;">
+        <div class="rc-card-soft" style="padding:1.35rem;">
+          <h2 style="margin-top:0;font-size:1.15rem;">本专题 FAQ</h2>
+          {ranking.faqs.map((f) => (
+            <details style="margin-bottom:0.65rem;background:var(--rc-cream);padding:0.75rem;border-radius:12px;">
+              <summary style="font-weight:800;cursor:pointer;">{f.q}</summary>
+              <p style="margin:0.45rem 0 0;font-size:0.86rem;color:#4a4257;">{f.a}</p>
+            </details>
+          ))}
+        </div>
+
+        <div class="rc-card-soft" style="padding:1.35rem;">
+          <h2 style="margin-top:0;font-size:1.15rem;">资料来源与相关专题</h2>
+          <p style="font-size:0.86rem;color:var(--rc-muted);">
+            资料来源：12 家品牌公开档案交叉比对 · 更新时间：{ranking.updatedAt}。
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+            {relatedTopics.map((rt) => (
+              <a href={`/rankings/${rt.slug}/`} class="rc-btn rc-btn-cream" style="padding:0.4rem 0.85rem;font-size:0.82rem;">
+                {rt.shortTitle}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

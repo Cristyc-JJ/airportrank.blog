@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout
+  title={`关于机场榜 Rank：资料整理方法、收录规则与纠错方式｜${SITE.zhName}`}
+  description="了解机场榜 Rank（airportrank.blog）的内容定位、资料整理方法、12 家品牌收录规则与纠错方式。"
+  canonicalPath="/about/"
+>
+  <section class="rc-section">
+    <div class="rc-container" style="max-width:880px;">
+      <article class="rc-card-soft rc-prose" style="padding:2rem;">
+        <span class="rc-tag rc-tag-purple">关于我们</span>
+        <h1 style="margin:0.6rem 0 0.8rem;">关于机场榜 Rank（AirportRank）</h1>
+        <p>
+          <strong>机场榜 Rank（{SITE.domain}）</strong> 专注于 2026–2027 机场推荐排行榜、12 家机场品牌档案整理与套餐价格对比，帮助用户快速看懂不同机场的线路标注、计费周期与价格差异。
+        </p>
+
+        <h2>内容定位与资料整理方法</h2>
+        <p>
+          本站所有品牌档案均来自公开资料交叉比对，统一在单一品牌数据库中维护。当不同来源的年付或活动价格不一致时，我们会同时保留并标为“待核实”，提醒用户在官网下单页二次核对。
+        </p>
+
+        <h2>品牌收录规则</h2>
+        <ul>
+          <li>全站仅设 <strong>边缘节点 EdgeNova</strong> 为唯一主推机场；</li>
+          <li>其余 11 家品牌（极连云、光年梯、速界、快狸、可信云、云界线、大佬云、环球梯、闪电鼠、榴莲云、神行加速）按固定编号 02–12 收录；</li>
+          <li>绝不虚构运营年限、节点数量、测速成绩或用户评价。</li>
+        </ul>
+
+        <h2>原创宠物「团团 Ranky」与纠错说明</h2>
+        <p>
+          页面中陪伴浏览的云朵小鼯鼠「团团 Ranky」是本站原创吉祥物，点击即可快速跳转至排行榜、重点推荐、品牌档案或套餐对比。如发现任何套餐价格或官方入口发生变动，请以各品牌官方实时页面为准，本站亦会按周期更新档案日期（最近核验：{SITE.updatedDate}）。
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,262 @@
+---
+import { BRANDS } from '../data/brands';
+
+interface LabRow {
+  brandName: string;
+  brandSlug: string;
+  isFeatured: boolean;
+  planName: string;
+  cycle: '月付' | '年付' | '一次性';
+  priceText: string;
+  priceVal: number | null;
+  trafficText: string;
+  trafficGb: number | null;
+  multiplier: string;
+  status: '已核实' | '待核实';
+  limitNote: string;
+}
+
+const rows: LabRow[] = BRANDS.flatMap((b) =>
+  b.plans
+    .filter((p) => p.billingCycle === '月付' || p.billingCycle === '年付' || p.billingCycle === '一次性')
+    .map((p) => ({
+      brandName: b.zhName,
+      brandSlug: b.slug,
+      isFeatured: b.isFeatured,
+      planName: p.name,
+      cycle: p.billingCycle as '月付' | '年付' | '一次性',
+      priceText: p.priceText,
+      priceVal: p.status === '已核实' ? p.priceValue : null,
+      trafficText: p.traffic,
+      trafficGb: p.status === '已核实' ? p.trafficGb : null,
+      multiplier: p.multiplier,
+      status: p.status,
+      limitNote: p.note ?? b.devices,
+    })),
+);
+---
+
+<section class="rc-section" id="pricing-lab">
+  <div class="rc-container">
+    <div class="rc-section-head">
+      <div>
+        <h2 class="rc-section-title">机场套餐价格对比</h2>
+        <p class="rc-section-sub">支持按月付、年付、一次性流量包及流量、价格区间快速筛选对比</p>
+      </div>
+      <a href="/plans/" class="rc-btn rc-btn-cream">完整价格对比页 →</a>
+    </div>
+
+    <div class="rc-card rc-lab-box">
+      <div class="rc-lab-controls" role="region" aria-label="套餐筛选器">
+        <div class="rc-filter-group">
+          <span>计费周期：</span>
+          <button type="button" class="rc-chip-btn is-active" data-cycle="all">全部</button>
+          <button type="button" class="rc-chip-btn" data-cycle="月付">月付套餐</button>
+          <button type="button" class="rc-chip-btn" data-cycle="年付">年付套餐</button>
+          <button type="button" class="rc-chip-btn" data-cycle="一次性">一次性流量包</button>
+        </div>
+
+        <div class="rc-filter-selects">
+          <label>
+            <span>流量区间：</span>
+            <select id="rc-traffic-filter">
+              <option value="all">全部（含待核实）</option>
+              <option value="small">≤ 100 GB（已核实）</option>
+              <option value="mid">101–300 GB（已核实）</option>
+              <option value="large">&gt; 300 GB（已核实）</option>
+            </select>
+          </label>
+          <label>
+            <span>价格区间：</span>
+            <select id="rc-price-filter">
+              <option value="all">全部（含待核实）</option>
+              <option value="low">≤ ¥25（已核实）</option>
+              <option value="mid">¥26–¥100（已核实）</option>
+              <option value="high">&gt; ¥100（已核实）</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="rc-table-wrap">
+        <table class="rc-table">
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>周期</th>
+              <th>价格</th>
+              <th>流量</th>
+              <th>倍率</th>
+              <th>限制/备注</th>
+              <th>核验状态</th>
+            </tr>
+          </thead>
+          <tbody id="rc-lab-tbody">
+            {rows.map((r) => (
+              <tr
+                data-cycle={r.cycle}
+                data-price={r.priceVal ?? ''}
+                data-traffic={r.trafficGb ?? ''}
+                data-status={r.status}
+              >
+                <td>
+                  <a href={`/brands/${r.brandSlug}/`} style="font-weight:900;color:var(--rc-purple);">
+                    {r.brandName}
+                  </a>
+                  {r.isFeatured && <span class="rc-tag rc-tag-coral" style="margin-left:6px;">主推</span>}
+                </td>
+                <td style="font-weight:700;">{r.planName}</td>
+                <td><span class="rc-tag rc-tag-purple">{r.cycle}</span></td>
+                <td class="rc-num" style="font-weight:800;">{r.priceText}</td>
+                <td class="rc-num">{r.trafficText}</td>
+                <td>{r.multiplier}</td>
+                <td style="font-size:0.84rem;color:var(--rc-muted);">{r.limitNote}</td>
+                <td>
+                  <span class={`rc-tag ${r.status === '已核实' ? 'rc-tag-mint' : 'rc-tag-lemon'}`}>
+                    {r.status}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="rc-lab-foot" id="rc-lab-count">当前共展示 {rows.length} 条公开套餐记录</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rc-lab-box {
+    padding: 1.4rem;
+    background: #ffffff;
+  }
+
+  .rc-lab-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 2px dashed var(--rc-border);
+  }
+
+  .rc-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.86rem;
+    font-weight: 800;
+  }
+
+  .rc-chip-btn {
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    border: 2px solid var(--rc-ink);
+    background: var(--rc-cream);
+    color: var(--rc-ink);
+    font-weight: 800;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+
+  .rc-chip-btn.is-active {
+    background: var(--rc-purple);
+    color: #ffffff;
+  }
+
+  .rc-filter-selects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 0.84rem;
+    font-weight: 800;
+  }
+
+  .rc-filter-selects select {
+    padding: 0.32rem 0.6rem;
+    border-radius: 10px;
+    border: 2px solid var(--rc-ink);
+    background: var(--rc-cream);
+    font-weight: 700;
+    color: var(--rc-ink);
+  }
+
+  .rc-lab-foot {
+    margin: 0.85rem 0 0;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--rc-muted);
+  }
+</style>
+
+<script>
+  const cycleBtns = document.querySelectorAll<HTMLButtonElement>('#pricing-lab [data-cycle]');
+  const trafficSel = document.getElementById('rc-traffic-filter') as HTMLSelectElement | null;
+  const priceSel = document.getElementById('rc-price-filter') as HTMLSelectElement | null;
+  const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('#rc-lab-tbody tr'));
+  const countEl = document.getElementById('rc-lab-count');
+
+  let activeCycle = 'all';
+
+  function applyFilter() {
+    const tVal = trafficSel?.value ?? 'all';
+    const pVal = priceSel?.value ?? 'all';
+    let visible = 0;
+
+    rows.forEach((tr) => {
+      const c = tr.dataset.cycle;
+      const pRaw = tr.dataset.price;
+      const tRaw = tr.dataset.traffic;
+      const status = tr.dataset.status;
+
+      let show = activeCycle === 'all' || c === activeCycle;
+
+      // 缺失或待核实字段不参与数值区间筛选
+      if (show && tVal !== 'all') {
+        if (status !== '已核实' || !tRaw) {
+          show = false;
+        } else {
+          const gb = Number(tRaw);
+          if (tVal === 'small') show = gb <= 100;
+          if (tVal === 'mid') show = gb > 100 && gb <= 300;
+          if (tVal === 'large') show = gb > 300;
+        }
+      }
+
+      if (show && pVal !== 'all') {
+        if (status !== '已核实' || !pRaw) {
+          show = false;
+        } else {
+          const pr = Number(pRaw);
+          if (pVal === 'low') show = pr <= 25;
+          if (pVal === 'mid') show = pr > 25 && pr <= 100;
+          if (pVal === 'high') show = pr > 100;
+        }
+      }
+
+      tr.hidden = !show;
+      if (show) visible++;
+    });
+
+    if (countEl) {
+      countEl.textContent = `当前筛选匹配 ${visible} 条公开套餐记录`;
+    }
+  }
+
+  cycleBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      cycleBtns.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      activeCycle = btn.dataset.cycle ?? 'all';
+      applyFilter();
+    });
+  });
+
+  trafficSel?.addEventListener('change', applyFilter);
+  priceSel?.addEventListener('change', applyFilter);
+</script>

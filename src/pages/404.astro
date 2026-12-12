@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout title={`页面未找到（404）｜${SITE.zhName}`} canonicalPath="/404.html">
+  <section class="rc-section">
+    <div class="rc-container">
+      <div class="rc-card" style="padding:3rem 1.5rem;text-align:center;">
+        <span class="rc-tag rc-tag-coral">404 提示</span>
+        <h1 style="margin:0.8rem 0 0.5rem;">团团没找到这个页面</h1>
+        <p style="color:#4a4257;margin-bottom:1.5rem;">链接可能已调整，你可以返回首页或通过站点地图继续浏览。</p>
+        <div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;">
+          <a href="/" class="rc-btn rc-btn-coral">返回首页</a>
+          <a href="/rankings/" class="rc-btn rc-btn-purple">查看排行榜</a>
+          <a href="/sitemap/" class="rc-btn rc-btn-cream">站点地图</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,283 @@
+---
+import { BRANDS } from '../data/brands';
+import { SITE } from '../data/site';
+
+const totalBrands = BRANDS.length;
+const featuredCount = BRANDS.filter((b) => b.isFeatured).length;
+---
+
+<section class="rc-hero">
+  <!-- 多层漫画云朵与山丘背景 -->
+  <img
+    src="/assets/illustrations/hero-cloud-world.svg"
+    alt=""
+    aria-hidden="true"
+    class="rc-hero-bg-art"
+    loading="eager"
+  />
+
+  <div class="rc-container rc-hero-stage">
+    <div class="rc-hero-top-meta">
+      <span class="rc-tag rc-tag-purple">{SITE.zhName} · {SITE.enName}</span>
+      <span class="rc-tag rc-tag-lemon">2026–2027 年度专题</span>
+      <span class="rc-tag rc-tag-mint">最近核验：{SITE.updatedDate}</span>
+    </div>
+
+    <div class="rc-hero-canvas">
+      <!-- 中央偏左：巨大漫画封面标题 -->
+      <div class="rc-hero-copy">
+        <div class="rc-hero-year rc-num" aria-hidden="true">2026–2027</div>
+        <h1>
+          <span class="rc-sr-year">2026–2027 </span>机场推荐排行榜
+        </h1>
+        <p class="rc-hero-sub">
+          精选机场品牌、套餐价格与线路资料，帮你找到适合自己的机场服务。
+        </p>
+        <p class="rc-hero-desc">
+          机场榜 Rank 持续整理机场品牌档案、套餐计费方式、线路资料及客户端支持信息，为机场选购提供更清晰的参考。
+        </p>
+
+        <div class="rc-hero-stickers">
+          <a href="/rankings/" class="rc-btn rc-btn-coral">查看机场排行榜</a>
+          <a href="/brands/" class="rc-btn rc-btn-purple">浏览{totalBrands}家品牌</a>
+          <a href="/plans/" class="rc-btn rc-btn-cream">查看套餐价格</a>
+        </div>
+      </div>
+
+      <!-- 中央偏右：大型原创团团宠物与漂浮奖牌 -->
+      <div class="rc-hero-mascot-zone">
+        <span class="rc-comic-sfx" aria-hidden="true">RANK!</span>
+        <span class="rc-float-badge rc-fb-1" aria-hidden="true">★ TOP #1</span>
+        <span class="rc-float-badge rc-fb-2" aria-hidden="true">12家档案</span>
+        <img
+          src="/assets/illustrations/ranky-glide.svg"
+          alt="机场榜原创宠物团团 Ranky 滑翔插画"
+          width="280"
+          height="260"
+          class="rc-hero-ranky"
+          loading="eager"
+        />
+      </div>
+    </div>
+
+    <!-- 首屏下方弧形排行榜丝带 -->
+    <div class="rc-hero-ribbon">
+      <img src="/assets/illustrations/ranking-ribbon.svg" alt="" aria-hidden="true" class="rc-ribbon-line" />
+      <div class="rc-ribbon-items">
+        <span class="rc-ribbon-chip"><strong>{totalBrands}</strong> 家品牌收录</span>
+        <span class="rc-ribbon-chip"><strong>{featuredCount}</strong> 家重点推荐</span>
+        <span class="rc-ribbon-chip"><strong>2026–2027</strong> 年度专题</span>
+        <span class="rc-ribbon-chip">品牌资料持续更新</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rc-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 2rem 0 2.4rem;
+    background: linear-gradient(180deg, #fff9f0 0%, #f1eaf7 100%);
+    border-bottom: 2.5px solid var(--rc-ink);
+  }
+
+  .rc-hero-bg-art {
+    position: absolute;
+    inset: auto 0 0 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.78;
+    pointer-events: none;
+  }
+
+  .rc-hero-stage {
+    position: relative;
+    z-index: 2;
+    min-height: 620px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .rc-hero-top-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .rc-hero-canvas {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .rc-hero-year {
+    font-size: clamp(2.6rem, 5.5vw, 4.3rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--rc-purple);
+    text-shadow: 4px 4px 0 var(--rc-lemon);
+    letter-spacing: -0.03em;
+    margin-bottom: 0.25rem;
+  }
+
+  .rc-sr-year {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .rc-hero-copy h1 {
+    margin: 0;
+    font-size: clamp(2rem, 3.8vw, 3.1rem);
+    line-height: 1.12;
+    font-weight: 900;
+    color: var(--rc-ink);
+  }
+
+  .rc-hero-sub {
+    margin: 0.9rem 0 0.45rem;
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--rc-purple-deep);
+  }
+
+  .rc-hero-desc {
+    margin: 0 0 1.5rem;
+    font-size: 0.96rem;
+    color: #4a4257;
+    max-width: 54ch;
+  }
+
+  .rc-hero-stickers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .rc-hero-mascot-zone {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 310px;
+  }
+
+  .rc-hero-ranky {
+    width: clamp(210px, 26vw, 295px);
+    height: auto;
+    filter: drop-shadow(0 16px 24px rgba(118, 84, 168, 0.24));
+    animation: heroFloat 3.8s ease-in-out infinite;
+  }
+
+  .rc-comic-sfx {
+    position: absolute;
+    top: 8px;
+    left: 10%;
+    padding: 0.28rem 0.7rem;
+    border-radius: 12px;
+    background: var(--rc-lemon);
+    border: 2.5px solid var(--rc-ink);
+    font-weight: 900;
+    font-size: 0.85rem;
+    transform: rotate(-10deg);
+    box-shadow: 0 3px 0 var(--rc-ink);
+  }
+
+  .rc-float-badge {
+    position: absolute;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    border: 2px solid var(--rc-ink);
+    font-weight: 800;
+    font-size: 0.8rem;
+    box-shadow: 0 3px 0 var(--rc-ink);
+  }
+
+  .rc-fb-1 {
+    top: 24px;
+    right: 8%;
+    background: var(--rc-coral);
+    color: #fff;
+    transform: rotate(7deg);
+  }
+
+  .rc-fb-2 {
+    bottom: 24px;
+    left: 6%;
+    background: var(--rc-mint-soft);
+    color: var(--rc-ink);
+    transform: rotate(-5deg);
+  }
+
+  .rc-hero-ribbon {
+    position: relative;
+    padding: 0.85rem 1.2rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 2.5px solid var(--rc-ink);
+    box-shadow: 0 4px 0 var(--rc-purple);
+  }
+
+  .rc-ribbon-line {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .rc-ribbon-items {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 0.75rem;
+  }
+
+  .rc-ribbon-chip {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--rc-ink);
+  }
+
+  .rc-ribbon-chip strong {
+    color: var(--rc-purple);
+    font-weight: 900;
+  }
+
+  @keyframes heroFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @media (max-width: 900px) {
+    .rc-hero-stage {
+      min-height: auto;
+    }
+    .rc-hero-canvas {
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+    }
+    .rc-hero-mascot-zone {
+      min-height: 210px;
+    }
+    .rc-hero-ribbon {
+      border-radius: 20px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rc-hero-ranky {
+      animation: none;
+    }
+  }
+</style>

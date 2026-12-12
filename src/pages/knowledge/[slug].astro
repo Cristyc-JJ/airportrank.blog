@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { KNOWLEDGE_ARTICLES, getKnowledgeBySlug } from '../../data/knowledge';
+import { BRANDS } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return KNOWLEDGE_ARTICLES.map((a) => ({ params: { slug: a.slug } }));
+}
+
+const { slug } = Astro.params;
+const article = getKnowledgeBySlug(slug!);
+if (!article) throw new Error(`Article not found: ${slug}`);
+
+const relatedArticles = KNOWLEDGE_ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 3);
+const relatedBrands = BRANDS.slice(0, 3);
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.title,
+  description: article.summary,
+  dateModified: article.updatedAt,
+  author: { '@type': 'Organization', name: SITE.zhName },
+};
+---
+
+<BaseLayout
+  title={`${article.title}｜${SITE.zhName}`}
+  description={article.summary}
+  canonicalPath={`/knowledge/${article.slug}/`}
+  jsonLd={articleLd}
+  isArticle={true}
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '线路知识', path: '/knowledge/' },
+    { name: article.title, path: `/knowledge/${article.slug}/` },
+  ]}
+>
+  <div class="rc-progress-bar" id="rc-read-progress" aria-hidden="true"></div>
+
+  <section class="rc-section">
+    <div class="rc-container rc-read-grid">
+      <!-- 独立暖白阅读正文 -->
+      <article class="rc-card-soft rc-prose" style="padding:2rem;background:#fffdf9;">
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.8rem;">
+          <span class="rc-tag rc-tag-purple">{article.category}</span>
+          <span class="rc-tag rc-tag-mint">更新日期：{article.updatedAt}</span>
+          <span class="rc-tag rc-tag-lemon">阅读约 {article.readTime}</span>
+        </div>
+        <h1 style="margin:0 0 0.8rem;">{article.title}</h1>
+        <p style="font-size:1.02rem;">{article.summary}</p>
+
+        {article.sections.map((sec, idx) => (
+          <section id={`sec-${idx + 1}`}>
+            <h2>{sec.heading}</h2>
+            {sec.paragraphs.map((p) => <p>{p}</p>)}
+          </section>
+        ))}
+
+        <div style="margin-top:2rem;padding-top:1.2rem;border-top:2px dashed var(--rc-border);display:flex;flex-wrap:wrap;gap:0.65rem;">
+          {article.relatedLinks.map((l) => (
+            <a href={l.href} class="rc-btn rc-btn-purple">{l.label}</a>
+          ))}
+          <a href="/knowledge/" class="rc-btn rc-btn-cream">返回知识库</a>
+        </div>
+      </article>
+
+      <!-- 侧边目录与关联品牌/文章 -->
+      <aside class="rc-read-aside">
+        <div class="rc-card-soft" style="padding:1.25rem;">
+          <h2 style="margin:0 0 0.65rem;font-size:1rem;">文章目录</h2>
+          <ul style="margin:0;padding-left:1.1rem;display:grid;gap:0.4rem;font-size:0.88rem;">
+            {article.sections.map((sec, idx) => (
+              <li><a href={`#sec-${idx + 1}`} style="color:var(--rc-purple);font-weight:700;">{sec.heading}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="rc-card-soft" style="padding:1.25rem;">
+          <h2 style="margin:0 0 0.65rem;font-size:1rem;">相关品牌档案</h2>
+          <div style="display:grid;gap:0.45rem;font-size:0.88rem;">
+            {relatedBrands.map((b) => (
+              <a href={`/brands/${b.slug}/`} style="font-weight:800;color:var(--rc-ink);">
+                #{String(b.order).padStart(2, '0')} {b.zhName}（{b.enName}）→
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="rc-card-soft" style="padding:1.25rem;">
+          <h2 style="margin:0 0 0.65rem;font-size:1rem;">延伸阅读</h2>
+          <div style="display:grid;gap:0.5rem;font-size:0.86rem;">
+            {relatedArticles.map((ra) => (
+              <a href={`/knowledge/${ra.slug}/`} style="color:var(--rc-purple-deep);font-weight:700;">{ra.title}</a>
+            ))}
+            <a href="/faq/" style="color:var(--rc-coral-deep);font-weight:800;">查看 FAQ 常见问题 →</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <style>
+    .rc-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: var(--rc-coral);
+      z-index: 90;
+    }
+    .rc-read-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.65fr;
+      gap: 1.4rem;
+      align-items: start;
+    }
+    .rc-read-aside {
+      display: grid;
+      gap: 1rem;
+      position: sticky;
+      top: 84px;
+    }
+    @media (max-width: 880px) {
+      .rc-read-grid {
+        grid-template-columns: 1fr;
+      }
+      .rc-read-aside {
+        position: static;
+      }
+    }
+  </style>
+
+  <script>
+    const bar = document.getElementById('rc-read-progress');
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!bar) return;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? Math.min(100, Math.round((window.scrollY / max) * 100)) : 0;
+        bar.style.width = pct + '%';
+      },
+      { passive: true },
+    );
+  </script>
+</BaseLayout>

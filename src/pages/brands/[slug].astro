@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS, getBrandBySlug } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return BRANDS.map((b) => ({ params: { slug: b.slug } }));
+}
+
+const { slug } = Astro.params;
+const brand = getBrandBySlug(slug!);
+if (!brand) throw new Error(`Brand not found: ${slug}`);
+
+const brandLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: `${brand.zhName}（${brand.enName}）怎么样？套餐价格、线路资料与购买前注意事项`,
+    dateModified: brand.updatedAt,
+    author: { '@type': 'Organization', name: SITE.zhName },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Review',
+    name: `${brand.zhName}（${brand.enName}）品牌档案`,
+    itemReviewed: { '@type': 'Service', name: `${brand.zhName} ${brand.enName}` },
+    author: { '@type': 'Organization', name: SITE.zhName },
+    dateModified: brand.updatedAt,
+  },
+];
+---
+
+<BaseLayout
+  title={`${brand.zhName}怎么样？套餐价格、线路资料与注意事项｜${SITE.zhName}`}
+  description={brand.summary}
+  canonicalPath={`/brands/${brand.slug}/`}
+  jsonLd={brandLd}
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '品牌档案', path: '/brands/' },
+    { name: brand.zhName, path: `/brands/${brand.slug}/` },
+  ]}
+>
+  <section class="rc-section">
+    <div class="rc-container">
+      <!-- 杂志风独立封面 -->
+      <header
+        class="rc-card"
+        style={`padding:2rem;margin-bottom:1.6rem;${brand.isFeatured ? 'background:linear-gradient(135deg,#ffffff 0%,#fef7dc 55%,#ffe6df 100%);' : 'background:linear-gradient(135deg,#ffffff 0%,var(--rc-lavender) 100%);'}`}
+      >
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.2rem;">
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <img
+              src={brand.logo}
+              alt={brand.logoAlt}
+              width="76"
+              height="76"
+              style="border-radius:20px;background:#fff;border:2.5px solid var(--rc-ink);padding:6px;object-fit:contain;"
+            />
+            <div>
+              <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.35rem;">
+                <span class="rc-tag rc-tag-purple">品牌档案 #{String(brand.order).padStart(2, '0')}</span>
+                {brand.isFeatured ? (
+                  <span class="rc-tag rc-tag-coral">★ {brand.featuredLabel}</span>
+                ) : (
+                  <span class="rc-tag rc-tag-mint">普通收录品牌</span>
+                )}
+              </div>
+              <h1 style="margin:0;font-size:clamp(1.45rem,2.6vw,2.1rem);">
+                {brand.zhName}（{brand.enName}）套餐价格、线路资料与注意事项
+              </h1>
+            </div>
+          </div>
+
+          <a href={brand.officialUrl} target="_blank" rel="noopener noreferrer nofollow" class="rc-btn rc-btn-coral">
+            前往官方注册入口 ↗
+          </a>
+        </div>
+        <p style="margin:1rem 0 0;font-size:0.84rem;color:var(--rc-muted);">
+          入口核验：{brand.urlNote} · 更新日期：{brand.updatedAt} · 来源：{brand.sources.join('、')}
+        </p>
+      </header>
+
+      {brand.conflictNotice && (
+        <div class="rc-card-soft" style="padding:1rem 1.25rem;margin-bottom:1.5rem;background:var(--rc-lemon-soft);border-color:var(--rc-lemon);">
+          <strong>待核实与跨源差异说明：</strong>{brand.conflictNotice}
+        </div>
+      )}
+
+      <!-- 章节式杂志正文 -->
+      <div style="display:grid;grid-template-columns:1.35fr 0.65fr;gap:1.4rem;align-items:start;">
+        <article class="rc-card-soft rc-prose" style="padding:1.75rem;">
+          <h2 style="margin-top:0;">第一章：品牌定位与编辑部资料摘要</h2>
+          <p>{brand.summary}</p>
+          {brand.editorialNotes.map((n) => <p>{n}</p>)}
+
+          <h2>第二章：套餐价格与流量明细</h2>
+          <div class="rc-table-wrap">
+            <table class="rc-table">
+              <thead>
+                <tr>
+                  <th>套餐名称</th>
+                  <th>周期</th>
+                  <th>价格</th>
+                  <th>流量</th>
+                  <th>倍率</th>
+                  <th>状态</th>
+                </tr>
+              </thead>
+              <tbody>
+                {brand.plans.map((p) => (
+                  <tr>
+                    <td style="font-weight:700;">{p.name}</td>
+                    <td>{p.billingCycle}</td>
+                    <td class="rc-num">{p.priceText}</td>
+                    <td class="rc-num">{p.traffic}</td>
+                    <td>{p.multiplier}</td>
+                    <td>
+                      <span class={`rc-tag ${p.status === '已核实' ? 'rc-tag-mint' : 'rc-tag-lemon'}`}>
+                        {p.status}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h2>第三章：常见问题与选购提示</h2>
+          {brand.faqs.map((f) => (
+            <details style="margin-bottom:0.7rem;background:var(--rc-cream);padding:0.85rem;border-radius:14px;border:1.5px solid var(--rc-border);">
+              <summary style="font-weight:800;cursor:pointer;">{f.q}</summary>
+              <p style="margin:0.5rem 0 0;font-size:0.9rem;">{f.a}</p>
+            </details>
+          ))}
+        </article>
+
+        <aside class="rc-card-soft" style="padding:1.35rem;display:grid;gap:0.9rem;">
+          <h2 style="margin:0;font-size:1.1rem;color:var(--rc-purple-deep);">档案速查卡</h2>
+          <div style="font-size:0.88rem;display:grid;gap:0.45rem;">
+            <div><strong>线路架构：</strong>{brand.lineType}</div>
+            <div><strong>流量倍率：</strong>{brand.multiplier}</div>
+            <div><strong>设备规则：</strong>{brand.devices}</div>
+            <div><strong>月付起价：</strong>{brand.monthlyPriceText}</div>
+            <div><strong>年付参考：</strong>{brand.annualPriceText}</div>
+          </div>
+          <div>
+            <strong style="font-size:0.85rem;">节点地区：</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.3rem;">
+              {brand.regions.map((r) => <span class="rc-tag rc-tag-purple">{r}</span>)}
+            </div>
+          </div>
+          <div>
+            <strong style="font-size:0.85rem;">协议与客户端：</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.3rem;">
+              {brand.protocols.map((p) => <span class="rc-tag rc-tag-mint">{p}</span>)}
+              {brand.clients.map((c) => <span class="rc-tag rc-tag-lemon">{c}</span>)}
+            </div>
+          </div>
+          <a href="/brands/" class="rc-btn rc-btn-cream" style="width:100%;">返回 12 家收藏册</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    @media (max-width: 860px) {
+      .rc-container > div[style*='grid-template-columns:1.35fr'] {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
+</BaseLayout>

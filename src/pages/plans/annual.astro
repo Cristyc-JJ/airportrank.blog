@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+const annualExplicit = BRANDS.filter((b) => !b.annualPriceText.startsWith('待核实') && !b.annualPriceText.startsWith('以官网为准'));
+const annualPending = BRANDS.filter((b) => !annualExplicit.includes(b));
+---
+
+<BaseLayout
+  title={`机场年付套餐榜：限时年付档与跨源价差标注｜${SITE.zhName}`}
+  description="对比已公开明确年付价格的机场品牌（边缘节点、极连云、光年梯、速界、可信云），并保留跨源价差待核实标注。"
+  canonicalPath="/plans/annual/"
+>
+  <section class="rc-section">
+    <div class="rc-container">
+      <div class="rc-card" style="padding:1.85rem;background:linear-gradient(135deg,#ffffff 0%,var(--rc-mint-soft) 100%);margin-bottom:1.5rem;">
+        <span class="rc-tag rc-tag-mint">年付套餐研究室</span>
+        <h1 style="margin:0.55rem 0 0.45rem;">机场年付套餐榜</h1>
+        <p style="margin:0 0 1rem;color:#4a4257;">优先展示已公布明确年付金额的品牌（5 家），其余 7 家标注待核实或以官网为准。</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+          <a href="/plans/" class="rc-btn rc-btn-cream">全部套餐筛选</a>
+          <a href="/plans/monthly/" class="rc-btn rc-btn-cream">月付价格榜</a>
+          <a href="/plans/annual/" class="rc-btn rc-btn-purple">年付套餐榜</a>
+          <a href="/plans/onetime/" class="rc-btn rc-btn-cream">一次性流量包榜</a>
+        </div>
+      </div>
+
+      <div class="rc-table-wrap">
+        <table class="rc-table">
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>年付参考价格</th>
+              <th>月付起价对比</th>
+              <th>核验备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[...annualExplicit, ...annualPending].map((b) => (
+              <tr>
+                <td>
+                  <a href={`/brands/${b.slug}/`} style="font-weight:900;color:var(--rc-purple);">{b.zhName}</a>
+                  {b.isFeatured && <span class="rc-tag rc-tag-coral" style="margin-left:6px;">唯一主推</span>}
+                </td>
+                <td class="rc-num">{b.annualPriceText}</td>
+                <td class="rc-num">{b.monthlyPriceText}</td>
+                <td>{b.conflictNotice ?? '以官网实时结算页为准'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
