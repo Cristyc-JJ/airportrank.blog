@@ -1,7 +1,7 @@
 order,zh_name,url_checked,http_status,protocol_note,logo_file,logo_verified,price_verification_status,unverified_fields
 01,边缘节点,https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9,200,HTTPS正常,/images/brands/edgenova.webp,true,跨源价差已标注待核实,"限时体验月付小包(¥15)、限时年付(¥89 vs ¥98)、一次性包(¥168/200GB vs ¥100/100GB)"
 02,极连云,https://vipmjj01.jlyvipaff.com/#/?code=Uc4Y2yl5,200,HTTPS正常,/images/brands/jilianyun.webp,true,多源一致,"季付/半年付具体金额以官网为准"
-03,光年梯,https://gnt001.gntvipaff.cc/#/?code==5bgItxnH,200,HTTPS正常,/images/brands/lightyear.webp,true,多源一致,"季付/半年付具体金额以官网为准"
+03,光年梯,https://gnt001.gntvipaff.cc/#/?code=MGibKzrz,200,HTTPS正常,/images/brands/lightyear.webp,true,多源一致,"季付/半年付具体金额以官网为准"
 04,速界,https://wudaogang.speedworldaff.com/#/register?code=HOJbbjuY,200,HTTPS正常,/images/brands/speedworld.webp,true,活动价待核实,"活动起步¥15口径待官网实时确认"
 05,快狸,https://yj2081.kuailiaff.com/#/register?code=531W9eSU,200,HTTPS正常,/images/brands/kuaili.webp,true,月付一致，长周期缺省,"季付/半年付/年付具体金额以官网为准"
 06,可信云,https://shadow_vps.kosingaff.com/#/register?code=R2ekQaIx,200,HTTPS正常,/images/brands/kosing.webp,true,月付及小流量年付一致,"高阶档位年付及一次性流量包以官网为准"
