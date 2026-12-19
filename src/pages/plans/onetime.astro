@@ -25,6 +25,16 @@ const onetimeBrands = BRANDS.filter((b) => b.plans.some((p) => p.billingCycle ==
         </div>
       </div>
 
+      <div class="rc-card-soft" style="padding:1.45rem;margin-bottom:1.4rem;">
+        <h2 style="margin-top:0;font-size:1.15rem;">什么情况适合选一次性不限时流量包？</h2>
+        <p style="margin:0 0 0.6rem;font-size:0.92rem;color:#4a4257;">
+          一次性流量包通常不按自然月清零，适合以下三类场景：1）已有主力月付机场，但需要第二通道防止晚高峰或单家维护断线；2）每月实际使用量低于 15GB 的极轻度查询用户；3）出差或短期备用。
+        </p>
+        <p style="margin:0;font-size:0.88rem;color:var(--rc-muted);">
+          注意：购买前需确认不限时包是否受月付过期或长期未登录清理规则影响，详情可参考 <a href="/service-lifecycle/expired-plan-account-status/" style="color:var(--rc-purple);font-weight:700;">套餐过期后账户与剩余权益处理指南</a>。
+        </p>
+      </div>
+
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem;">
         {onetimeBrands.map((b) => (
           <article class="rc-card" style="padding:1.45rem;">

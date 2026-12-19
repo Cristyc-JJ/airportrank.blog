@@ -28,19 +28,20 @@ const featuredCount = BRANDS.filter((b) => b.isFeatured).length;
       <div class="rc-hero-copy">
         <div class="rc-hero-year rc-num" aria-hidden="true">2026–2027</div>
         <h1>
-          <span class="rc-sr-year">2026–2027 </span>机场推荐排行榜
+          机场推荐：2026–2027年度机场排行榜与品牌评测
         </h1>
         <p class="rc-hero-sub">
-          精选机场品牌、套餐价格与线路资料，帮你找到适合自己的机场服务。
+          整理 12 家机场品牌档案、真实套餐价格、线路资料与选购指南，区分商业主推与客观资料，帮你理性选出适合自己的机场服务。
         </p>
         <p class="rc-hero-desc">
-          机场榜 Rank 持续整理机场品牌档案、套餐计费方式、线路资料及客户端支持信息，为机场选购提供更清晰的参考。
+          机场榜 Rank（{SITE.domain}）由编辑部按固定核验周期持续维护，明确标注「已核实 / 待核实」字段与更新日期，不虚构测速探针。
         </p>
 
         <div class="rc-hero-stickers">
-          <a href="/rankings/" class="rc-btn rc-btn-coral">查看机场排行榜</a>
-          <a href="/brands/" class="rc-btn rc-btn-purple">浏览{totalBrands}家品牌</a>
-          <a href="/plans/" class="rc-btn rc-btn-cream">查看套餐价格</a>
+          <a href="#brand-matrix" class="rc-btn rc-btn-coral">查看 12 家对比总表</a>
+          <a href="/rankings/" class="rc-btn rc-btn-purple">进入机场排行榜</a>
+          <a href="/year/2026/" class="rc-btn rc-btn-cream">2026 机场推荐</a>
+          <a href="/year/2027/" class="rc-btn rc-btn-cream">2027 机场推荐</a>
         </div>
       </div>
 
@@ -203,7 +204,7 @@ const featuredCount = BRANDS.filter((b) => b.isFeatured).length;
     top: 24px;
     right: 8%;
     background: var(--rc-coral);
-    color: #fff;
+    color: var(--rc-ink);
     transform: rotate(7deg);
   }
 

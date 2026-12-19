@@ -2,24 +2,54 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroCover from '../components/HeroCover.astro';
 import EdgeNovaSpotlight from '../components/EdgeNovaSpotlight.astro';
+import HomeComparisonMatrix from '../components/HomeComparisonMatrix.astro';
 import RankingTopicMap from '../components/RankingTopicMap.astro';
 import BrandAlbum from '../components/BrandAlbum.astro';
 import PricingLab from '../components/PricingLab.astro';
 import { BRANDS } from '../data/brands';
 import { KNOWLEDGE_ARTICLES } from '../data/knowledge';
 import { FAQ_CATEGORIES } from '../data/faq';
+import { UPDATE_LOGS } from '../data/updates';
 import { SITE } from '../data/site';
 
 const lineArticles = KNOWLEDGE_ARTICLES.filter((a) => a.category === '线路与节点' || a.category === '协议百科');
 const guideArticles = KNOWLEDGE_ARTICLES.filter((a) => a.category !== '线路与节点');
 const faqPreview = FAQ_CATEGORIES.slice(0, 2).flatMap((c) => c.items.slice(0, 2));
-const recentUpdates = BRANDS.slice(0, 5);
+const recentUpdates = UPDATE_LOGS.slice(0, 4);
+
+const homeJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: '2026–2027 机场推荐 12 家品牌档案榜单',
+    numberOfItems: BRANDS.length,
+    itemListElement: BRANDS.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: `${b.zhName}（${b.enName}）`,
+      url: `${SITE.url}/brands/${b.slug}/`,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqPreview.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  },
+];
 ---
 
 <BaseLayout
-  title="2026–2027机场推荐排行榜：12家机场品牌资料整理｜机场榜 Rank"
-  description="机场榜 Rank（airportrank.blog）是 2026–2027 机场推荐排行榜与品牌资料对比站，整理 12 家机场品牌档案、边缘节点重点推荐、套餐价格对比与选购指南。"
+  title="机场推荐排行榜（2026–2027）：12家机场品牌评测与套餐对比｜机场榜 Rank"
+  description="机场榜 Rank（airportrank.blog）提供 2026–2027 机场推荐排行榜、12 家机场品牌独立档案评测、月付/年付/一次性套餐价格对比、IPLC/IEPL 线路百科与理性选购指南。"
   canonicalPath="/"
+  jsonLd={homeJsonLd}
 >
   <!-- 01 漫画封面式 Hero -->
   <HeroCover />
@@ -27,7 +57,10 @@ const recentUpdates = BRANDS.slice(0, 5);
   <!-- 02 边缘节点编辑部重点推荐 -->
   <EdgeNovaSpotlight />
 
-  <!-- 03 八大排行榜专题地图 -->
+  <!-- 03 12家品牌统一对比表 + 04 7类需求场景推荐 -->
+  <HomeComparisonMatrix />
+
+  <!-- 04B 八大排行榜专题地图 -->
   <RankingTopicMap />
 
   <!-- 04 十二家品牌收藏册 -->
@@ -47,7 +80,11 @@ const recentUpdates = BRANDS.slice(0, 5);
             选机场先明确每月真实流量，再选支持月付的机场在本地宽带晚高峰试用；下单前核对 1× 倍率与“待核实”价格提示，不盲目入手大额多年付。
           </p>
         </div>
-        <a href="/guides/2026-2027-airport-guide/" class="rc-btn rc-btn-purple">阅读完整选购指南 →</a>
+        <div style="display:flex;flex-wrap:wrap;gap:0.55rem;">
+          <a href="/guides/2026-2027-airport-guide/" class="rc-btn rc-btn-purple">阅读完整选购指南 →</a>
+          <a href="/year/2026/" class="rc-btn rc-btn-cream">2026 年度专题</a>
+          <a href="/year/2027/" class="rc-btn rc-btn-cream">2027 年度专题</a>
+        </div>
       </div>
     </div>
   </section>
@@ -74,11 +111,11 @@ const recentUpdates = BRANDS.slice(0, 5);
         <span class="rc-tag rc-tag-coral">08 · 最新品牌资料更新</span>
         <h2 style="margin:0.6rem 0 0.8rem;font-size:1.25rem;">近期档案核验记录（{SITE.updatedDate}）</h2>
         <ul class="rc-clean-list">
-          {recentUpdates.map((b) => (
+          {recentUpdates.map((u) => (
             <li>
-              <a href={`/brands/${b.slug}/`}>
-                <strong>#{String(b.order).padStart(2, '0')} {b.zhName}（{b.enName}）</strong>
-                <span>{b.conflictNotice ?? b.urlNote}</span>
+              <a href={u.targetUrl}>
+                <strong>[{u.date}] {u.category} · {u.target}</strong>
+                <span>{u.summary}</span>
               </a>
             </li>
           ))}

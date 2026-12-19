@@ -3,4 +3,6 @@ dist/
 .astro/
 backup_v2/
 .DS_Store
+desktop.ini
+dist-check.json
 *.log

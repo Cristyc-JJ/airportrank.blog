@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && npx pagefind --site dist",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "audit": "node scripts/seo-audit.mjs dist https://airportrank.blog"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.12",

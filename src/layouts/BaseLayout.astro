@@ -12,6 +12,8 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   breadcrumbs?: { name: string; path: string }[];
   isArticle?: boolean;
+  noindex?: boolean;
+  ogImage?: string;
 }
 
 const {
@@ -21,9 +23,12 @@ const {
   jsonLd,
   breadcrumbs,
   isArticle = false,
+  noindex = false,
+  ogImage = '/images/brands/edgenova.webp',
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
+const ogImageUrl = new URL(ogImage, SITE.url).toString();
 const isHome = canonicalPath === '/';
 
 const orgAndSiteLd = [
@@ -71,15 +76,27 @@ const allLd = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/assets/illustrations/ranky-idle.svg" type="image/svg+xml" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
+    {noindex ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <meta name="robots" content="index, follow, max-image-preview:large" />
+    )}
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
     <link rel="alternate" type="application/rss+xml" title={`${SITE.zhName} RSS`} href="/rss.xml" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={isArticle ? 'article' : 'website'} />
+    <meta property="og:locale" content="zh_CN" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={SITE.zhName} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <meta name="theme-color" content="#7654a8" />
     <script type="application/ld+json" set:html={JSON.stringify(allLd)} />
   </head>

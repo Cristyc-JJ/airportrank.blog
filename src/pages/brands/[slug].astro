@@ -19,14 +19,19 @@ const brandLd = [
     dateModified: brand.updatedAt,
     author: { '@type': 'Organization', name: SITE.zhName },
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Review',
-    name: `${brand.zhName}（${brand.enName}）品牌档案`,
-    itemReviewed: { '@type': 'Service', name: `${brand.zhName} ${brand.enName}` },
-    author: { '@type': 'Organization', name: SITE.zhName },
-    dateModified: brand.updatedAt,
-  },
+  ...(brand.faqs.length
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: brand.faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+      ]
+    : []),
 ];
 ---
 
@@ -126,7 +131,17 @@ const brandLd = [
             </table>
           </div>
 
-          <h2>第三章：常见问题与选购提示</h2>
+          <h2>第三章：数据核验记录与适用场景建议</h2>
+          <ul>
+            <li><strong>核验状态：</strong>{brand.hasUnverifiedFields ? '部分待核实（存在跨源口径差异，下单前请以官方结算页为准）' : '已核实'}（最近核验：{brand.updatedAt}）</li>
+            <li><strong>官方入口核对：</strong>{brand.urlNote}</li>
+            <li><strong>资料来源：</strong>{brand.sources.join('、')}</li>
+            <li><strong>协议与客户端兼容：</strong>支持 {brand.protocols.join(' / ')} 协议，兼容 {brand.clients.join('、')}；同时在线设备规则：{brand.devices}。</li>
+            <li><strong>节点覆盖地区：</strong>{brand.regions.join('、')}。</li>
+            <li><strong>理性使用提示：</strong>本站不虚构任何测速延迟或跑分成绩。建议先按月付档位（{brand.monthlyPriceText}）在本地宽带晚高峰（20:00–23:00）验证后再决定是否长期续费；如需横向对比，可前往 <a href="/plans/">套餐价格研究室</a> 或 <a href="/guides/2026-2027-airport-guide/">四步选购方法论</a>。</li>
+          </ul>
+
+          <h2>第四章：常见问题与选购提示</h2>
           {brand.faqs.map((f) => (
             <details style="margin-bottom:0.7rem;background:var(--rc-cream);padding:0.85rem;border-radius:14px;border:1.5px solid var(--rc-border);">
               <summary style="font-weight:800;cursor:pointer;">{f.q}</summary>

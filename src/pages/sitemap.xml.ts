@@ -6,36 +6,38 @@ import { KNOWLEDGE_ARTICLES } from '../data/knowledge';
 import { LIFECYCLE_ARTICLES } from '../data/lifecycle';
 
 export const GET: APIRoute = () => {
-  const staticRoutes = [
-    '/',
-    '/guides/2026-2027-airport-guide/',
-    '/rankings/',
-    '/brands/',
-    '/plans/',
-    '/plans/monthly/',
-    '/plans/annual/',
-    '/plans/onetime/',
-    '/knowledge/',
-    '/service-lifecycle/',
-    '/faq/',
-    '/methodology/',
-    '/about/',
-    '/sitemap/',
+  const staticEntries: { path: string; lastmod: string }[] = [
+    { path: '/', lastmod: '2026-12-19' },
+    { path: '/year/2026/', lastmod: '2026-12-19' },
+    { path: '/year/2027/', lastmod: '2026-12-19' },
+    { path: '/guides/2026-2027-airport-guide/', lastmod: '2026-12-19' },
+    { path: '/rankings/', lastmod: '2026-12-19' },
+    { path: '/brands/', lastmod: SITE.updatedDate },
+    { path: '/plans/', lastmod: SITE.updatedDate },
+    { path: '/plans/monthly/', lastmod: '2026-12-19' },
+    { path: '/plans/annual/', lastmod: SITE.updatedDate },
+    { path: '/plans/onetime/', lastmod: '2026-12-19' },
+    { path: '/knowledge/', lastmod: SITE.updatedDate },
+    { path: '/service-lifecycle/', lastmod: SITE.updatedDate },
+    { path: '/faq/', lastmod: '2026-12-19' },
+    { path: '/methodology/', lastmod: '2026-12-19' },
+    { path: '/about/', lastmod: '2026-12-19' },
+    { path: '/sitemap/', lastmod: '2026-12-19' },
   ];
 
-  const allRoutes = [
-    ...staticRoutes,
-    ...RANKING_LISTS.map((r) => `/rankings/${r.slug}/`),
-    ...BRANDS.map((b) => `/brands/${b.slug}/`),
-    ...KNOWLEDGE_ARTICLES.map((a) => `/knowledge/${a.slug}/`),
-    ...LIFECYCLE_ARTICLES.map((a) => `/service-lifecycle/${a.slug}/`),
+  const allEntries = [
+    ...staticEntries,
+    ...RANKING_LISTS.map((r) => ({ path: `/rankings/${r.slug}/`, lastmod: r.updatedAt })),
+    ...BRANDS.map((b) => ({ path: `/brands/${b.slug}/`, lastmod: b.updatedAt })),
+    ...KNOWLEDGE_ARTICLES.map((a) => ({ path: `/knowledge/${a.slug}/`, lastmod: a.updatedAt })),
+    ...LIFECYCLE_ARTICLES.map((a) => ({ path: `/service-lifecycle/${a.slug}/`, lastmod: a.updatedAt })),
   ];
 
-  const urls = allRoutes
+  const urls = allEntries
     .map(
-      (path) => `  <url>
-    <loc>${SITE.url}${path}</loc>
-    <lastmod>${SITE.updatedDate}</lastmod>
+      (entry) => `  <url>
+    <loc>${SITE.url}${entry.path}</loc>
+    <lastmod>${entry.lastmod}</lastmod>
   </url>`,
     )
     .join('\n');

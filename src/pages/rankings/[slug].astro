@@ -12,12 +12,40 @@ const ranking = getRankingBySlug(slug!);
 if (!ranking) throw new Error(`Ranking not found: ${slug}`);
 
 const relatedTopics = RANKING_LISTS.filter((r) => r.slug !== ranking.slug).slice(0, 4);
+const rankingLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: ranking.title,
+    numberOfItems: ranking.items.length,
+    itemListElement: ranking.items.map((entry, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: `${entry.brand.zhName}（${entry.brand.enName}）`,
+      url: `${SITE.url}/brands/${entry.brand.slug}/`,
+    })),
+  },
+  ...(ranking.faqs.length
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: ranking.faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+      ]
+    : []),
+];
 ---
 
 <BaseLayout
   title={`${ranking.title}｜${SITE.zhName}`}
   description={ranking.description}
   canonicalPath={`/rankings/${ranking.slug}/`}
+  jsonLd={rankingLd}
   breadcrumbs={[
     { name: '首页', path: '/' },
     { name: '机场排行榜', path: '/rankings/' },

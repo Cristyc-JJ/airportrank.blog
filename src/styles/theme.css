@@ -148,7 +148,7 @@ img {
 
 .rc-btn-coral {
   background: var(--rc-coral);
-  color: #ffffff;
+  color: var(--rc-ink);
   box-shadow: 0 4px 0 var(--rc-ink);
 }
 

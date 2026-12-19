@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
 ---
 
-<BaseLayout title={`页面未找到（404）｜${SITE.zhName}`} canonicalPath="/404.html">
+<BaseLayout title={`页面未找到（404）｜${SITE.zhName}`} canonicalPath="/404.html" noindex={true}>
   <section class="rc-section">
     <div class="rc-container">
       <div class="rc-card" style="padding:3rem 1.5rem;text-align:center;">

@@ -24,6 +24,8 @@ export const NAV_ITEMS: NavItem[] = [
     href: '/rankings/',
     children: [
       { label: '综合机场榜', href: '/rankings/comprehensive/', tag: '主榜' },
+      { label: '2026 机场推荐', href: '/year/2026/', tag: '年度' },
+      { label: '2027 机场推荐', href: '/year/2027/', tag: '年度' },
       { label: '稳定机场专题', href: '/rankings/stable/' },
       { label: '高性价比机场', href: '/rankings/value/' },
       { label: '便宜机场专题', href: '/rankings/cheap/' },

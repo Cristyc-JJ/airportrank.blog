@@ -1,0 +1,237 @@
+---
+import { BRANDS } from '../data/brands';
+
+const scenarios = [
+  {
+    title: '稳定性需求（专线架构）',
+    href: '/rankings/stable/',
+    tag: 'IPLC / IEPL',
+    logic: '优先筛选明确标注 IPLC、IEPL 或 BGP 多线入口冗余的品牌，减少公网跳数波动风险。',
+    picks: '参考：边缘节点、极连云、云界线、榴莲云',
+  },
+  {
+    title: '性价比需求（单位流量成本）',
+    href: '/rankings/value/',
+    tag: '高流量 / 低单价',
+    logic: '以 1× 流量倍率为基准，对比主力月付档每 GB 折算成本，避免高倍率虚标流量。',
+    picks: '参考：光年梯（¥25/300GB）、极连云、飞速世界',
+  },
+  {
+    title: '低预算需求（入门门槛）',
+    href: '/rankings/cheap/',
+    tag: '¥15 起步',
+    logic: '筛选月付 ¥15–¥20 区间或提供低门槛年付小包的品牌，适合轻度网页与文本对话。',
+    picks: '参考：快狸（¥15/50GB）、可信云、边缘节点体验档（待核实）',
+  },
+  {
+    title: '月付需求（首单低风险试错）',
+    href: '/rankings/monthly/',
+    tag: '月付优先',
+    logic: '强烈建议新用户首单月付，在本地宽带晚高峰（20:00–23:00）实测可用后再决定续费。',
+    picks: '参考：全站 12 家均提供月付档位（部分标待核实）',
+  },
+  {
+    title: 'IPLC / IEPL 专线需求',
+    href: '/rankings/dedicated/',
+    tag: '跨境专线',
+    logic: '适合对晚高峰丢包敏感、需要低抖动跨境传输的用户，选购时需核对入口带宽与倍率规则。',
+    picks: '参考：边缘节点、极连云、大佬云、闪电鼠',
+  },
+  {
+    title: 'Clash / Mihomo 用户需求',
+    href: '/rankings/clash/',
+    tag: '客户端兼容',
+    logic: '筛选原生提供 Clash / Mihomo 通用订阅的品牌，兼容 Clash Verge Rev 与 Shadowrocket。',
+    picks: '参考：12 家品牌主流均支持 Clash Verge Rev / Mihomo',
+  },
+  {
+    title: '大流量需求（≥200GB/月）',
+    href: '/plans/',
+    tag: '4K / 大文件',
+    logic: '针对高并发流媒体、云盘同步或团队轻量使用，对比 200GB–1000GB 档位与设备限制。',
+    picks: '参考：光年梯（300GB）、边缘节点（200GB–1000GB）',
+  },
+];
+---
+
+<!-- 模块三：12家机场推荐榜单统一10字段对比总表 -->
+<section class="rc-section" id="brand-matrix">
+  <div class="rc-container">
+    <div class="rc-section-head">
+      <div>
+        <span class="rc-tag rc-tag-purple">模块 03 · 统一字段对比</span>
+        <h2 class="rc-section-title" style="margin-top:0.4rem;">2026–2027 机场推荐 12 家品牌统一字段对比表</h2>
+        <p class="rc-section-sub">
+          统一核对月付价格、月流量、年付价格、倍率、线路、客户端、设备限制、核验状态与最近核验日期；跨源口径不一致项如实标注「待核实」。
+        </p>
+      </div>
+      <a href="/plans/" class="rc-btn rc-btn-cream">打开套餐筛选计算器 →</a>
+    </div>
+
+    <div class="rc-card rc-matrix-card">
+      <div class="rc-table-scroll">
+        <table class="rc-matrix-table">
+          <thead>
+            <tr>
+              <th>品牌名称</th>
+              <th>月付价格</th>
+              <th>月流量</th>
+              <th>年付价格</th>
+              <th>流量倍率</th>
+              <th>线路资料</th>
+              <th>支持客户端</th>
+              <th>设备限制</th>
+              <th>数据核验状态</th>
+              <th>最近核验日期</th>
+            </tr>
+          </thead>
+          <tbody>
+            {BRANDS.map((b) => (
+              <tr class={b.isFeatured ? 'is-featured-row' : ''}>
+                <td>
+                  <a href={`/brands/${b.slug}/`} class="rc-brand-link">
+                    <strong>{b.zhName}</strong>
+                    <small>{b.enName}</small>
+                  </a>
+                  {b.isFeatured && <span class="rc-tag rc-tag-coral" style="margin-left:0.35rem;font-size:0.7rem;padding:0.12rem 0.45rem;">唯一主推</span>}
+                </td>
+                <td class="rc-num">{b.monthlyPriceText}</td>
+                <td class="rc-num">{b.trafficRange}</td>
+                <td class="rc-num">{b.annualPriceText}</td>
+                <td class="rc-num">{b.multiplier}</td>
+                <td>{b.lineType}</td>
+                <td>{b.clients.slice(0, 3).join(' / ')}</td>
+                <td>{b.devices}</td>
+                <td>
+                  <span class={`rc-tag ${b.hasUnverifiedFields ? 'rc-tag-lemon' : 'rc-tag-mint'}`} style="font-size:0.74rem;padding:0.15rem 0.5rem;">
+                    {b.hasUnverifiedFields ? '部分待核实' : '已核实'}
+                  </span>
+                </td>
+                <td class="rc-num">{b.updatedAt}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 模块四：不同需求的机场推荐（7类独立选型逻辑） -->
+<section class="rc-section" id="scenario-picks">
+  <div class="rc-container">
+    <div class="rc-section-head">
+      <div>
+        <span class="rc-tag rc-tag-mint">模块 04 · 按需选型</span>
+        <h2 class="rc-section-title" style="margin-top:0.4rem;">不同需求的机场推荐与独立筛选逻辑</h2>
+        <p class="rc-section-sub">不以单一商业主推覆盖全部场景，以下 7 类需求各自对应明确的筛选标准</p>
+      </div>
+      <a href="/rankings/" class="rc-btn rc-btn-purple">查看全部榜单专题 →</a>
+    </div>
+
+    <div class="rc-scenario-grid">
+      {scenarios.map((s) => (
+        <article class="rc-card-soft rc-scenario-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <span class="rc-tag rc-tag-lavender">{s.tag}</span>
+            <a href={s.href} style="font-size:0.82rem;font-weight:800;color:var(--rc-purple);">进入专题 →</a>
+          </div>
+          <h3><a href={s.href}>{s.title}</a></h3>
+          <p class="rc-scenario-logic">{s.logic}</p>
+          <p class="rc-scenario-picks">{s.picks}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .rc-matrix-card {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .rc-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .rc-matrix-table {
+    width: 100%;
+    min-width: 1080px;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    text-align: left;
+  }
+
+  .rc-matrix-table th {
+    background: var(--rc-lavender);
+    color: var(--rc-ink);
+    font-weight: 900;
+    padding: 0.78rem 0.85rem;
+    border-bottom: 2.5px solid var(--rc-ink);
+    white-space: nowrap;
+  }
+
+  .rc-matrix-table td {
+    padding: 0.75rem 0.85rem;
+    border-bottom: 1.5px solid var(--rc-border);
+    vertical-align: middle;
+    color: #3d3549;
+  }
+
+  .rc-matrix-table tr.is-featured-row td {
+    background: #fff7f3;
+  }
+
+  .rc-brand-link {
+    display: inline-flex;
+    flex-direction: column;
+    color: var(--rc-ink);
+  }
+
+  .rc-brand-link:hover strong {
+    color: var(--rc-purple);
+  }
+
+  .rc-brand-link small {
+    color: var(--rc-muted);
+    font-size: 0.74rem;
+  }
+
+  .rc-scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .rc-scenario-card {
+    padding: 1.2rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .rc-scenario-card h3 {
+    margin: 0.2rem 0 0;
+    font-size: 1.04rem;
+    color: var(--rc-ink);
+  }
+
+  .rc-scenario-logic {
+    margin: 0;
+    font-size: 0.86rem;
+    color: #4a4257;
+    line-height: 1.55;
+  }
+
+  .rc-scenario-picks {
+    margin: auto 0 0;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--rc-border);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--rc-purple-deep);
+  }
+</style>

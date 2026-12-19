@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+const dedicatedBrands = BRANDS.filter((b) => b.isDedicatedLine);
+const year2027Ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: '2027机场推荐选购指南：选型标准、套餐核验与关注品牌',
+  dateModified: '2026-12-19',
+  author: { '@type': 'Organization', name: SITE.zhName },
+};
+---
+
+<BaseLayout
+  title={`2027机场推荐选购指南：选型标准、套餐核验与关注品牌｜${SITE.zhName}`}
+  description="2027机场推荐专题：聚焦 2027 年机场选择 5 大核心标准、12 家品牌最新核验状态、新用户首单月付指南与值得关注的专线及性价比品牌。"
+  canonicalPath="/year/2027/"
+  jsonLd={year2027Ld}
+  isArticle={true}
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '2027机场推荐', path: '/year/2027/' },
+  ]}
+>
+  <section class="rc-section">
+    <div class="rc-container" style="max-width:960px;">
+      <article class="rc-card-soft rc-prose" style="padding:2.2rem;background:#fffdf9;">
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.8rem;">
+          <span class="rc-tag rc-tag-coral">2027 年度专题</span>
+          <span class="rc-tag rc-tag-mint">核验基线：2026-12-19</span>
+        </div>
+        <h1 style="margin:0 0 0.85rem;">2027机场推荐：年度选购标准、核验要点与关注品牌</h1>
+        <p>
+          <strong>专题定位：</strong>本页专注于 2027 年的机场选型标准与最新可核验资料，与侧重历史档案回顾的 <a href="/year/2026/">2026 机场推荐专题</a> 形成明确分工。本站严禁在缺乏实测数据的情况下预测某品牌“明年一定更快或一定会涨价”，所有判断均基于当前已核验的套餐规则、线路架构与客户端兼容性。
+        </p>
+
+        <h2>一、2027 年机场选择的 5 项核心核验标准</h2>
+        <ol>
+          <li><strong>价格与周期透明度：</strong>明确区分月付原价、年付折算价与优惠码首单价，不轻信未写明流量的“无限流量”口号。</li>
+          <li><strong>1× 流量倍率优先：</strong>在同等月付价格下，优先选择全系或主力节点为 1× 倍率扣费的品牌，避免 2×–5× 倍率消耗过快。</li>
+          <li><strong>新协议与客户端前瞻兼容：</strong>确认订阅支持 Clash Verge Rev / Mihomo、Shadowrocket 与 sing-box，优先关注已部署 Trojan、VLESS 或 Hysteria2 的品牌。</li>
+          <li><strong>设备并发与合租规则：</strong>部分品牌限制 3 台设备同时在线，多设备用户（手机+电脑+平板）应优先核对设备上限。</li>
+          <li><strong>官方入口与售后可验证性：</strong>下单前核对官方域名、工单响应渠道与退款前提，避免通过非官方群私聊转账。</li>
+        </ol>
+
+        <h2>二、2027 年值得关注的品牌资料（按场景分类）</h2>
+        <p>以下品牌均基于当前已核验档案按使用场景分类整理，不构成绝对性能排名：</p>
+        <ul>
+          <li>
+            <strong>全线 IPLC 与多周期参考（唯一商业主推）：</strong>
+            <a href="/brands/edgenova/">边缘节点（EdgeNova）</a> —— 主力月付 ¥22/120GB（1×倍率、不限同时在线设备），提供月付/年付/不限时流量包，跨源活动价差异已标待核实。
+          </li>
+          <li>
+            <strong>专线架构与多入口参考：</strong>
+            目前档案中共有 {dedicatedBrands.length} 家品牌明确标注含 IPLC/IEPL 专线（含边缘节点、极连云、云界线、大佬云、环球梯、闪电鼠、榴莲云、神行加速等），适合晚高峰稳定性要求较高的用户，详情见 <a href="/rankings/dedicated/">IPLC/IEPL 专线专题</a>。
+          </li>
+          <li>
+            <strong>大流量与单价对比参考：</strong>
+            <a href="/brands/lightyear/">光年梯（Lightyear）</a> 公开主力月付 ¥25/300GB，适合对月流量需求较大的用户；低预算入门（¥15 起）可对比 <a href="/brands/kuaili/">快狸</a> 与 <a href="/brands/kosing/">可信云</a>。
+          </li>
+        </ul>
+
+        <h2>三、2027 年新用户首单实操路线图</h2>
+        <p>
+          如果你是 2027 年首次接触机场订阅的新用户，建议按以下 3 步完成配置：
+        </p>
+        <ol>
+          <li>在 <a href="/plans/">套餐价格研究室</a> 筛选「月付」+「≤¥25」，选定 1 家作为首月测试对象。</li>
+          <li>按照 <a href="/knowledge/clash-guide/">Clash Verge Rev / Mihomo 教程</a> 或 <a href="/knowledge/shadowrocket-guide/">Shadowrocket 教程</a> 导入订阅。</li>
+          <li>在连续 3 天晚高峰（20:00–23:00）观察本地网络稳定性后，再决定是否续费或加购备用不限时流量包。</li>
+        </ol>
+
+        <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.5rem;">
+          <a href="/" class="rc-btn rc-btn-purple">返回机场推荐首页</a>
+          <a href="/year/2026/" class="rc-btn rc-btn-cream">对比 2026 年度回顾</a>
+          <a href="/guides/2026-2027-airport-guide/" class="rc-btn rc-btn-cream">阅读四步选购方法论</a>
+          <a href="/plans/" class="rc-btn rc-btn-coral">打开套餐筛选器</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

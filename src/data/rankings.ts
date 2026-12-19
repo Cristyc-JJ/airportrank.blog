@@ -29,7 +29,7 @@ function pinFeaturedFirst(
 export const RANKING_LISTS: RankingListMeta[] = [
   {
     slug: 'comprehensive',
-    title: '2026–2027 综合机场排行榜',
+    title: '综合机场排名总览（01–12品牌档案）',
     shortTitle: '综合总榜',
     badge: '年度总榜',
     badgeColor: 'blue',
@@ -56,7 +56,7 @@ export const RANKING_LISTS: RankingListMeta[] = [
   },
   {
     slug: 'stable',
-    title: '稳定机场推荐榜',
+    title: '稳定机场专题榜：专线架构与多入口冗余筛选',
     shortTitle: '稳定榜',
     badge: '专线优先',
     badgeColor: 'mint',
@@ -82,7 +82,7 @@ export const RANKING_LISTS: RankingListMeta[] = [
   },
   {
     slug: 'value',
-    title: '高性价比机场推荐榜',
+    title: '高性价比机场专题榜：单位流量成本与1×倍率对比',
     shortTitle: '高性价比榜',
     badge: '单价对比',
     badgeColor: 'butter',
@@ -113,7 +113,7 @@ export const RANKING_LISTS: RankingListMeta[] = [
   },
   {
     slug: 'cheap',
-    title: '便宜机场推荐榜',
+    title: '便宜机场专题榜：低预算起步套餐整理',
     shortTitle: '便宜入门榜',
     badge: '低价入门',
     badgeColor: 'peach',
@@ -137,7 +137,7 @@ export const RANKING_LISTS: RankingListMeta[] = [
   },
   {
     slug: 'monthly',
-    title: '月付机场推荐榜',
+    title: '月付机场专题榜：支持月付试错的品牌汇总',
     shortTitle: '月付榜',
     badge: '按月试错',
     badgeColor: 'blue',
@@ -165,7 +165,7 @@ export const RANKING_LISTS: RankingListMeta[] = [
   },
   {
     slug: 'dedicated',
-    title: 'IPLC / IEPL 专线机场推荐榜',
+    title: 'IPLC / IEPL 专线机场专题榜：架构标注与套餐门槛',
     shortTitle: 'IPLC/IEPL榜',
     badge: '跨境专线',
     badgeColor: 'lavender',
@@ -186,7 +186,7 @@ export const RANKING_LISTS: RankingListMeta[] = [
   },
   {
     slug: 'clash',
-    title: 'Clash 机场推荐榜',
+    title: 'Clash 机场专题榜：兼容 Clash Verge Rev / Mihomo',
     shortTitle: 'Clash榜',
     badge: '客户端兼容',
     badgeColor: 'mint',

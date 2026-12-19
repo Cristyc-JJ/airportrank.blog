@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+import { PRICE_HISTORY_RECORDS, UPDATE_LOGS } from '../../data/updates';
+import { SITE } from '../../data/site';
+
+const year2026Ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: '2026机场推荐年度回顾：品牌档案、价格变化与选型总结',
+  dateModified: '2026-12-19',
+  author: { '@type': 'Organization', name: SITE.zhName },
+};
+---
+
+<BaseLayout
+  title={`2026机场推荐年度回顾：品牌档案、价格变化与选型总结｜${SITE.zhName}`}
+  description="2026机场推荐年度综合回顾：完整梳理 2026 年 12 家机场品牌档案、套餐价格波动与跨源口径差异、IPLC/IEPL 线路演进与年度选型总结。"
+  canonicalPath="/year/2026/"
+  jsonLd={year2026Ld}
+  isArticle={true}
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '2026机场推荐', path: '/year/2026/' },
+  ]}
+>
+  <section class="rc-section">
+    <div class="rc-container" style="max-width:960px;">
+      <article class="rc-card-soft rc-prose" style="padding:2.2rem;background:#fffdf9;">
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.8rem;">
+          <span class="rc-tag rc-tag-purple">2026 年度专题</span>
+          <span class="rc-tag rc-tag-mint">核验截至：2026-12-19</span>
+        </div>
+        <h1 style="margin:0 0 0.85rem;">2026机场推荐：年度品牌档案与套餐价格回顾</h1>
+        <p>
+          <strong>年度摘要：</strong>2026 年是机场服务协议向 Mihomo（Clash Meta）/ Hysteria2 / VLESS 全面过渡、同时低价中转与 IPLC/IEPL 专线分化更加明显的一年。机场榜 Rank 在 2026 年全年累计整理并核验了 12 家机场品牌档案、19 篇购买与售后生命周期指南，以及多轮套餐价格跨源比对。如果你正在规划下一年度的选型，可同步对比 <a href="/year/2027/">2027 机场推荐专题</a>。
+        </p>
+
+        <h2>一、2026 年机场品牌档案与收录格局</h2>
+        <p>
+          2026 年本站坚持「商业唯一主推（边缘节点）与其余 11 家普通资料收录严格区分」的展示原则，不将商业合作顺序冒充客观测速名次。全年收录的 12 家品牌入门月付价格集中在 ¥15–¥25/月区间：
+        </p>
+        <div class="rc-table-wrap" style="margin:1rem 0 1.4rem;">
+          <table class="rc-table">
+            <thead>
+              <tr>
+                <th>品牌</th>
+                <th>2026 年月付起步口径</th>
+                <th>线路架构</th>
+                <th>2026 年核验状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              {BRANDS.map((b) => (
+                <tr>
+                  <td><a href={`/brands/${b.slug}/`}><strong>{b.zhName}</strong>（{b.enName}）</a></td>
+                  <td class="rc-num">{b.monthlyPriceText}</td>
+                  <td>{b.lineType}</td>
+                  <td>{b.hasUnverifiedFields ? '部分字段待核实' : '已核实'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2>二、2026 年套餐价格变化与跨源口径差异记录</h2>
+        <p>
+          在 2026 年的多轮档案复核中，我们发现多个品牌在不同公开快照或促销周期存在价格与流量额度差异。本站不采取“猜一个中间价”的做法，而是将所有差异如实记录在价格变动日志中：
+        </p>
+        <ul>
+          {PRICE_HISTORY_RECORDS.map((r) => (
+            <li>
+              <strong>{r.brandName}（{r.cycle}）：</strong>{r.recordedRange} —— <em>{r.verificationStatus}</em>（{r.lastChecked}，{r.note}）
+            </li>
+          ))}
+        </ul>
+
+        <h2>三、2026 年线路与客户端生态变化</h2>
+        <ul>
+          <li><strong>客户端集中化：</strong>原 Clash for Windows 停更后，2026 年桌面端已普遍转向 Clash Verge Rev 与 Mihomo 内核；移动端以 Shadowrocket 与 sing-box 为主。</li>
+          <li><strong>专线标注普及但口径不一：</strong>12 家中有 9 家在公开资料中标注含 IPLC 或 IEPL 专线，但“全线专线”与“部分节点专线+普通中转混合”在实际体验上差异显著。</li>
+          <li><strong>售后与域名防骗需求上升：</strong>2026 年多起域名变更与高仿 Telegram 客服事件促使本站新增了 <a href="/service-lifecycle/">19 篇购买与售后核验指南</a>。</li>
+        </ul>
+
+        <h2>四、2026 年度选型总结与更新记录</h2>
+        <p>
+          回顾 2026 年，最实用的选购原则依然是：<strong>首单月付试错、核对 1× 倍率、保留官方公告渠道</strong>。以下为近期核心档案更新记录：
+        </p>
+        <ul>
+          {UPDATE_LOGS.map((u) => (
+            <li>[{u.date}] <strong>{u.category}</strong>：{u.target} — {u.summary}</li>
+          ))}
+        </ul>
+
+        <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.5rem;">
+          <a href="/year/2027/" class="rc-btn rc-btn-purple">查看 2027 机场推荐专题 →</a>
+          <a href="/" class="rc-btn rc-btn-cream">返回机场推荐首页</a>
+          <a href="/rankings/" class="rc-btn rc-btn-cream">查看 7 大排行榜专题</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
