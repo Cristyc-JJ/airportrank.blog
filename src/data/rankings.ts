@@ -125,7 +125,7 @@ export const RANKING_LISTS: RankingListMeta[] = [
       [...BRANDS].sort((a, b) => a.monthlyFrom - b.monthlyFrom || a.order - b.order),
       (b) =>
         b.isFeatured
-          ? '唯一主推 · 标准 ¥22/月（体验小包 ¥15 待核实）'
+          ? '唯一主推 · 标准 ¥22/月（体验小包 ¥15/月，年付 ¥89/年）'
           : `公开月付起步 ¥${b.monthlyFrom}/月 · ${b.monthlyPriceText}`,
     ),
     faqs: [
