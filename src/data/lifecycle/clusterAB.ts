@@ -44,7 +44,7 @@ export const CLUSTER_AB_ARTICLES: LifecycleArticle[] = [
     keyword: '机场重复扣款核对',
     title: '机场重复扣款怎么办？订单号、付款时间与凭证整理方法',
     h1: '机场重复扣款怎么办？订单号、付款时间与凭证整理方法',
-    description: '购买机场套餐时疑似被扣款两次？教你区分银行预授权冻结与真实重复扣款，并整理清晰的订单对账凭证。',
+    description: '购买机场套餐时疑似被扣款两次？教你区分银行预授权冻结与真实重复扣款，按商户单号与面板订单记录整理清晰的对账退差凭证。',
     updatedAt: '2026-12-12',
     readTime: '6 分钟',
     openingAnswer:
@@ -179,7 +179,7 @@ export const CLUSTER_AB_ARTICLES: LifecycleArticle[] = [
     keyword: '机场套餐到期日计算',
     title: '机场套餐的购买日期、到期日期和续订日期有什么区别？',
     h1: '机场套餐的购买日期、到期日期和续订日期有什么区别？',
-    description: '搞懂机场套餐的 30 天滚动计费、自然月重置与到期前提前续费叠加规则，避免误算流量清零与过期时间。',
+    description: '搞懂机场套餐的 30 天滚动计费、自然月重置与到期前提前续费叠加规则，清晰区分购买日、到期日与流量重置锚点避免误算。',
     updatedAt: '2026-12-12',
     readTime: '6 分钟',
     openingAnswer:
@@ -212,7 +212,7 @@ export const CLUSTER_AB_ARTICLES: LifecycleArticle[] = [
     keyword: '机场自动续费取消',
     title: '机场自动续费条款在哪里查看？如何确认是否开启？',
     h1: '机场自动续费条款在哪里查看？如何确认是否开启？',
-    description: '担心机场套餐到期后被自动扣款？教你同时检查机场面板内的自动续费开关与第三方支付渠道的免密代扣协议。',
+    description: '担心机场套餐到期后被自动扣款？教你同步核查机场面板内的余额自动续费开关与支付宝、微信、PayPal 等第三方免密代扣协议。',
     updatedAt: '2026-12-12',
     readTime: '5 分钟',
     openingAnswer:

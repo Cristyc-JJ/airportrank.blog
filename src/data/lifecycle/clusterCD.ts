@@ -72,7 +72,7 @@ export const CLUSTER_CD_ARTICLES: LifecycleArticle[] = [
     keyword: '机场公告与客服回复不一致',
     title: '机场官方网站、官方群公告和客服回复不一致怎么办？',
     h1: '机场官方网站、官方群公告和客服回复不一致怎么办？',
-    description: '官网套餐页写着不限设备，群公告或客服却说有限制？梳理信息冲突时的核验优先级与文字凭证留存方法。',
+    description: '官网套餐页写着不限设备，群公告或客服却说有限制？梳理规则冲突时的核验优先级、站内工单书面确认流程与截图留存方法。',
     updatedAt: '2026-12-12',
     readTime: '5 分钟',
     openingAnswer:
@@ -104,7 +104,7 @@ export const CLUSTER_CD_ARTICLES: LifecycleArticle[] = [
     keyword: '机场停止注册',
     title: '机场暂停新用户注册后，老用户应该确认什么？',
     h1: '机场暂停新用户注册后，老用户应该确认什么？',
-    description: '发现常去的机场关闭了新用户注册入口？老用户需重点核对原有账号登录、续费入口、订阅更新与备用方案。',
+    description: '发现常去的机场关闭了新用户注册入口？老用户需重点核对原有账号登录、存量续费通道、订阅更新状态与应急备用方案准备。',
     updatedAt: '2026-12-12',
     readTime: '5 分钟',
     openingAnswer:

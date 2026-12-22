@@ -15,7 +15,7 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
     slug: 'iplc-explained',
     category: '线路与节点',
     title: 'IPLC 是什么？专线架构特点与机场选购核对点',
-    summary: '用通俗语言拆解 IPLC 跨境专线的传输特点、适用场景与选购时的理性核对点。',
+    summary: '用通俗语言拆解 IPLC 跨境专线的传输原理、点对点路径特点、与普通公网中转的差异，以及机场选购时核对倍率与全线/混合架构的实用清单。',
     updatedAt: '2026-12-19',
     readTime: '6 分钟',
     badgeColor: 'lavender',
@@ -49,9 +49,9 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
     slug: 'iepl-explained',
     category: '线路与节点',
     title: 'IEPL 是什么？与 IPLC、普通中转有哪些差异',
-    summary: '梳理 IEPL 以太网专线在机场宣传中的常见含义，以及双入口、多线 IEPL 的阅读方法。',
-    updatedAt: '2026-12-19',
-    readTime: '6 分钟',
+    summary: '梳理 IEPL 国际以太网专线与 IPLC、普通公网中转的常见差异，讲解双入口与 BGP+IEPL 架构的实际意义及机场选购核对步骤。',
+    updatedAt: '2026-12-22',
+    readTime: '7 分钟',
     badgeColor: 'lavender',
     sections: [
       {
@@ -62,10 +62,24 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
         ],
       },
       {
-        heading: '2. 双入口与 BGP + IEPL 的实际意义',
+        heading: '2. IEPL 与 IPLC、普通中转的实用对比',
+        paragraphs: [
+          '从普通用户视角看，三者最直观的差别在于“国内入口到海外落地这一段怎么走”：普通公网中转依赖运营商公网出口转发，成本低但晚高峰更容易波动；IPLC 侧重点对点物理/电路级专线；IEPL 则基于二层以太网专线，在多入口切换与弹性组网上更常见。',
+          '需要特别提醒的是，很多商家会把“少量热门地区用专线、其余地区用普通中转”统称为专线机场。因此下单前不能只看名词标签，还要核对流量倍率、套餐说明与月付试错表现。',
+        ],
+      },
+      {
+        heading: '3. 双入口与 BGP + IEPL 的实际意义',
         paragraphs: [
           '“双入口”意味着当单一国内入口机房出现维护或线路波动时，客户端可切换到备用入口继续转发；“BGP + IEPL”则指入口侧通过 BGP 多线优化电信、联通、移动接入，减少跨网绕行。',
           '需要保持理性的是：任何架构名词都不能替代实测。购买前应先核对月付门槛、流量倍率与设备限制，并在常用宽带晚高峰时段亲自验证。',
+        ],
+      },
+      {
+        heading: '4. 选购 IEPL 机场的常见疑问（FAQ）',
+        paragraphs: [
+          '问：IEPL 一定比普通中转快吗？答：不一定。速度同时受落地节点带宽、共享人数与本地运营商到入口路由影响，晚高峰稳定性通常更值得关注。',
+          '问：标称 IEPL 但月付特别便宜怎么办？答：优先核对是否限制流量倍率（例如 2×–5× 扣费）或仅限极少流量档位；首次购买建议坚持月付并在晚 20:00–23:00 实测。',
         ],
       },
     ],
@@ -78,9 +92,9 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
     slug: 'bgp-explained',
     category: '线路与节点',
     title: 'BGP 是什么？三网接入优化为什么重要',
-    summary: '理解国内电信、联通、移动不同宽带访问同一入口时，BGP 多线带来的接入差异。',
-    updatedAt: '2026-12-19',
-    readTime: '5 分钟',
+    summary: '解释 BGP 多线接入如何改善电信、联通、移动三网访问同一机场入口的延迟与丢包差异，并附普通用户晚高峰宽带对比测试方法。',
+    updatedAt: '2026-12-22',
+    readTime: '6 分钟',
     badgeColor: 'blue',
     sections: [
       {
@@ -91,9 +105,24 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
         ],
       },
       {
-        heading: '2. 普通用户如何核对入口兼容性',
+        heading: '2. 单线入口与 BGP 多线入口的差异',
+        paragraphs: [
+          '单线机房（如仅电信接入）在同网环境下表现尚可，但移动或联通用户连接时往往需要跨网绕行骨干节点，晚高峰丢包与抖动会明显放大。BGP 多线则通过多运营商接入自动选择较优回源路径，对同时拥有家庭宽带与手机流量的用户更友好。',
+          '常见应用场景包括：家中是电信宽带、出门切移动 5G，或者团队成员分布在不同省市运营商网络下。',
+        ],
+      },
+      {
+        heading: '3. 普通用户如何核对入口兼容性',
         paragraphs: [
           '由于公开资料很难列出全部国内入口 IP 的实时负载，最可靠的方法是查看品牌是否提供多入口或 BGP 多线标注，并坚持首单月付（¥15–¥25），在工作日晚 20:00–23:00 分别测试家庭宽带与手机 5G 网络。',
+          '实操排查建议：在同一时间点分别用家庭 Wi-Fi 与手机热点打开同一网页或视频，若热点明显更流畅，通常说明瓶颈在于本地宽带到该入口的跨网路由，而非节点宕机。',
+        ],
+      },
+      {
+        heading: '4. 常见问题（FAQ）',
+        paragraphs: [
+          '问：标注 BGP 多线就一定不卡吗？答：BGP 主要优化的是国内侧接入稳定性，跨境出口与落地节点负载仍会影响整体表现。',
+          '问：跨省市使用同一种宽带体验也会不同吗？答：会。不同省市的运营商国际出口与互联节点不同，所以个人实测比单纯看他人评价更可靠。',
         ],
       },
     ],
@@ -104,8 +133,8 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
   {
     slug: 'clash-guide',
     category: '客户端教程',
-    title: 'Clash 是什么？Clash Verge Rev 与 Mihomo 新手入门',
-    summary: '理清 Clash 生态现状，掌握订阅导入、规则模式与系统代理的正确开启步骤。',
+    title: 'Clash 是什么？Verge Rev 与 Mihomo 入门',
+    summary: '理清原 Clash 停更后的客户端生态，手把手讲解 Clash Verge Rev 与 Mihomo 内核订阅导入、规则分流、系统代理开启及常见报错排查。',
     updatedAt: '2026-12-19',
     readTime: '6 分钟',
     badgeColor: 'mint',
@@ -139,9 +168,9 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
     slug: 'shadowrocket-guide',
     category: '客户端教程',
     title: 'Shadowrocket（小火箭）怎么用？iOS 端配置要点',
-    summary: '针对 iPhone / iPad 用户的 Shadowrocket 订阅导入、节点测速与分流规则基础说明。',
-    updatedAt: '2026-12-19',
-    readTime: '5 分钟',
+    summary: '针对 iPhone / iPad 用户的 Shadowrocket（小火箭）配置指南：涵盖订阅导入、自动更新、Config 分流路由、连通性测速及切网断流排查。',
+    updatedAt: '2026-12-22',
+    readTime: '6 分钟',
     badgeColor: 'mint',
     sections: [
       {
@@ -152,10 +181,24 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
         ],
       },
       {
-        heading: '2. 全局路由与连通性测试要点',
+        heading: '2. 导入后的四项必查设置',
         paragraphs: [
-          '日常使用建议将「全局路由」设为「配置（Config）」，让国内直连与海外代理自动分流；测速时建议选择「连通性测试」而非单纯 Ping，避免部分节点禁 Ping 导致误判离线。',
-          '如果切换 Wi-Fi 与 5G 后短暂断流，可先关闭再开启主开关或切换同地区备用序号节点。',
+          '第一：将「全局路由」保持为「配置（Config）」，不要长期停留在「代理（Proxy）」，以免国内 App 与微信图片也走海外流量导致变慢和超额扣费。第二：进入「设置 → 订阅」开启自动更新，确保机场调整入口后及时同步。',
+          '第三：测速时优先使用「连通性测试（URL Test）」而非单纯 ICMP Ping，避免部分节点禁 Ping 显示超时被误判离线。第四：手动留意节点名称中的倍率标识（如 1×、2×），日常浏览优先选 1× 倍率节点。',
+        ],
+      },
+      {
+        heading: '3. Wi-Fi 与 5G 切换断流及常见报错处理',
+        paragraphs: [
+          '如果从家庭 Wi-Fi 切换到手机 5G 后短暂无网络，可先关闭主开关等待 2 秒再重新打开，或切换到同地区其他序号节点。',
+          '若更新订阅提示超时或解析失败，请先确认已关闭小火箭主开关（在纯直连状态下刷新订阅），并登录机场官网检查套餐是否到期或订阅面板域名是否已变更。',
+        ],
+      },
+      {
+        heading: '4. 常见问题（FAQ）',
+        paragraphs: [
+          '问：为什么小火箭延迟数字显示绿色，但网页还是打不开？答：可能是节点本身出口波动或分流配置冲突，先切换另一地区节点测试，再检查手机系统时间是否自动同步。',
+          '问：同一个机场订阅可以同时在电脑 Clash 和手机小火箭用吗？答：通常可以，但请先确认对应品牌的“同时在线设备数”限制，避免多台设备超出上限被踢下线。',
         ],
       },
     ],
@@ -167,9 +210,9 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
     slug: 'how-to-choose-nodes',
     category: '选购与排障',
     title: '机场节点怎么选？香港、日本、新加坡、美国地区分工',
-    summary: '根据日常检索、流媒体解锁与 AI 工具需求，合理挑选延迟与归属地更匹配的节点。',
-    updatedAt: '2026-12-19',
-    readTime: '5 分钟',
+    summary: '详解香港、台湾、日本、新加坡、美国等常用机场节点的地区分工，按日常检索、流媒体、AI 工具与低倍率场景教你合理挑选节点。',
+    updatedAt: '2026-12-22',
+    readTime: '6 分钟',
     badgeColor: 'peach',
     sections: [
       {
@@ -180,9 +223,24 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
         ],
       },
       {
-        heading: '2. 避开高倍率与拥挤默认节点',
+        heading: '2. 四大常见使用场景的选点建议',
+        paragraphs: [
+          '网页检索与日常办公：优先选香港、新加坡或台湾的低延迟 1× 节点；代码托管与技术文档访问：香港与日本节点通常较为均衡。',
+          'AI 工具与跨区应用：先确认目标平台支持的地区清单，再固定使用单一稳定地区节点（如日本或美国），尽量避免频繁跨国跳 IP 触发风控验证。',
+        ],
+      },
+      {
+        heading: '3. 避开高倍率与拥挤默认节点',
         paragraphs: [
           '列表中排在第一位的「01 号节点」往往默认连接人数最多，晚高峰容易拥挤；建议手动挑选同地区中后段序号或明确标注 1× 倍率的节点，并留意是否标注特殊倍率。',
+          '如果机场提供了客户端规则分组（如“AI 专用”“流媒体”），建议在理解各组实际倍率后再开启自动选择，防止后台大流量同步意外消耗高倍率节点额度。',
+        ],
+      },
+      {
+        heading: '4. 常见问题（FAQ）',
+        paragraphs: [
+          '问：为什么测速延迟很低，但播放视频仍然缓冲？答：延迟只反映握手往返时间，视频流畅度更依赖实时可用带宽与丢包率，遇到缓冲时可尝试换到同地区其他序号或日本/新加坡节点。',
+          '问：有必要经常点“全部测速”吗？答：无需频繁全测，频繁测速既会额外消耗少量流量，也可能被部分节点限流；日常选定 2–3 个稳定常用节点即可。',
         ],
       },
     ],
@@ -194,9 +252,9 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
     slug: 'peak-hour-lag',
     category: '选购与排障',
     title: '晚高峰卡顿怎么办？5 个快速排查步骤',
-    summary: '晚上 20:00–23:00 变慢时，按本地网络、倍率节点、协议与入口顺序逐项定位。',
-    updatedAt: '2026-12-19',
-    readTime: '5 分钟',
+    summary: '晚上 20:00–23:00 机场晚高峰变慢或断流怎么办？按热点对照宽带、刷新订阅、避开热门节点、核查模式与余量的 5 步快速排查。',
+    updatedAt: '2026-12-22',
+    readTime: '6 分钟',
     badgeColor: 'peach',
     sections: [
       {
@@ -207,9 +265,24 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
         ],
       },
       {
-        heading: '2. 长期防卡顿的配置习惯',
+        heading: '2. 判断卡顿来源的对照法',
+        paragraphs: [
+          '若手机热点顺畅、仅家中 Wi-Fi 晚高峰明显卡顿：通常属于本地家庭宽带或路由器无线干扰问题，可尝试重启光猫/路由器、改用 5GHz Wi-Fi 或有线直连复测。',
+          '若 Wi-Fi 与手机热点同时变慢：更可能是当前节点或单一入口拥塞，建议先切换到不同地区的备用节点（例如从香港切至日本或新加坡），并留意官方公告是否正在进行线路维护。',
+        ],
+      },
+      {
+        heading: '3. 长期防卡顿的配置与选购习惯',
         paragraphs: [
           '建议不要把全部预算压在单一年的年付套餐上，可保留主力月付机场 + 一个一次性不限时流量包作为应急备用，在极端晚高峰或单家维护时随时切换。',
+          '在选购阶段，优先关注支持月付试错、标注多入口或 BGP/IPLC/IEPL 架构的品牌，并在首月连续 3 天晚高峰时段做真实日常使用验证。',
+        ],
+      },
+      {
+        heading: '4. 常见问题（FAQ）',
+        paragraphs: [
+          '问：白天很快、一到晚上就卡，是机场限速了吗？答：多数情况不是单独针对个人限速，而是晚 20:00–23:00 为全网流量最高峰，共享入口和跨网路由更容易同时承压。',
+          '问：切换全局模式能解决晚高峰卡顿吗？答：通常不能，反而可能让国内视频和下载也走海外通道，进一步加重节点负担；日常应保持「规则（Rule）/ 配置（Config）」模式。',
         ],
       },
     ],
@@ -221,9 +294,9 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
     slug: 'subscription-failed',
     category: '选购与排障',
     title: '订阅失效或无法更新怎么办？常见原因与处理方法',
-    summary: '遇到 Clash 或小火箭拉取订阅报错时，从系统代理冲突、到期状态与最新面板域名排查。',
-    updatedAt: '2026-12-19',
-    readTime: '5 分钟',
+    summary: 'Clash 或 Shadowrocket 订阅更新失败怎么办？详解关闭旧代理直连刷新、核对套餐余量、更换最新面板域名与客户端兼容排查步骤。',
+    updatedAt: '2026-12-22',
+    readTime: '6 分钟',
     badgeColor: 'blue',
     sections: [
       {
@@ -234,9 +307,23 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
         ],
       },
       {
-        heading: '2. 标准处理步骤',
+        heading: '2. 标准四步处理流程',
         paragraphs: [
           '第一步：先关闭客户端的「系统代理 / TUN / VPN 开关」，在纯直连状态下重试更新订阅；第二步：登录机场官网核对套餐有效期与剩余流量；第三步：在官网面板重新复制最新订阅链接（若面板域名更换，需按新链接重新导入）；第四步：若仍报错，记录报错截图与时间，参考工单模板联系官方客服。',
+        ],
+      },
+      {
+        heading: '3. 常见报错提示对应排查',
+        paragraphs: [
+          '提示「YAML parse error / 格式错误」：常见于机场面板返回了网页拦截页或旧版客户端不支持 VLESS/Hysteria2 新字段，建议先升级 Clash Verge Rev / Mihomo 或 Shadowrocket 至最新版。',
+          '提示「403 / 404 / Token 无效」：通常表示你在面板点击过“重置订阅链接”或原订阅域名已失效，回到官网面板重新复制新地址导入即可。',
+        ],
+      },
+      {
+        heading: '4. 常见问题（FAQ）',
+        paragraphs: [
+          '问：订阅更新成功但节点全部显示超时怎么办？答：先检查电脑/手机系统时间是否与网络时间自动同步，时间偏差超过 1–2 分钟可能导致 TLS/Trojan/VLESS 握手失败。',
+          '问：能把自己的订阅链接发到公开群里让别人帮测吗？答：绝对不要。订阅链接等同于你的节点流量钥匙，泄露后他人可直接消耗你的流量，一旦疑似泄露应立即在面板重置订阅。',
         ],
       },
     ],

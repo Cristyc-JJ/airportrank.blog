@@ -321,10 +321,11 @@ export const BRANDS: BrandRecord[] = [
     urlNote: 'HTTPS 官方入口（已修正原始协议前缀并验证 HTTP 200）',
     shortTagline: 'IEPL 专线标注 · 7 折月付起步 ¥15.4（原价 ¥22）',
     summary:
-      '普通收录品牌。资料标注为 IEPL 专线架构，7 折活动起步口径为 ¥15.4/月（原价 ¥22），具体流量额度与长周期价格待核实。',
+      '云界线（YunJieXian）为机场榜 Rank 普通收录品牌，公开资料将其归类为 IEPL 专线方案，当前已确认的月付参考口径为 7 折起步 ¥15.4/月（原价 ¥22），具体流量 GB 数、倍率与年付档位仍待官方核实。',
     editorialNotes: [
-      '原始给定的入口 URL 含格式笔误（https\\:/），本站已修正为标准 HTTPS 并实测返回 HTTP 200。',
-      '目前公开资料仅明确起步月付 7 折口径（¥15.4/月），详细流量 GB 数、倍率及年付档位均标记为“待核实”。',
+      '入口可用性核验记录：原始档案提供的网址存在协议前缀笔误（https\\:/），编辑部已修正为标准 HTTPS 地址，并在本地核验记录中确认返回 HTTP 200。',
+      '已核实与待核实边界：当前可确认项为「IEPL 专线标注」「7 折月付 ¥15.4（原价 ¥22）」「兼容 Shadowsocks / Trojan 通用订阅」；尚未核实项包括各档位月流量额度、是否存在高倍率节点、设备并发上限以及季/年付价格。',
+      '适用人群与选型提醒：如果你正在对比 15 元档位的 IEPL 专线入门品牌，可将云界线列入备选清单，但务必先注册登录后在官网套餐页确认真实流量，并坚持首单月付试错。',
     ],
     monthlyFrom: 15.4,
     monthlyPriceText: '¥15.4/月起（原价 ¥22，7折口径）',
@@ -338,7 +339,7 @@ export const BRANDS: BrandRecord[] = [
     protocols: ['Shadowsocks', 'Trojan'],
     clients: ['Clash Verge Rev', 'Shadowrocket', 'v2rayN'],
     devices: '多平台兼容',
-    updatedAt: '2026-12-12',
+    updatedAt: '2026-12-22',
     sources: ['参考站公开档案交叉比对'],
     conflictNotice: '具体月流量额度、流量倍率与年付档位公开资料缺失，已标待核实。',
     hasUnverifiedFields: true,
@@ -347,6 +348,7 @@ export const BRANDS: BrandRecord[] = [
     ],
     faqs: [
       { q: '为什么云界线的流量额度标为待核实？', a: '本站严格遵守不虚构未核实数据的原则，参考站仅记录了 IEPL 基础方案的 7 折起步价，未给出明确 GB 数，因此标为待核实。' },
+      { q: '云界线官网链接打不开怎么办？', a: '请确保使用本站修正后的标准 HTTPS 链接访问；若后续品牌更换域名，可先参考站内《域名更换核验指南》再登录老账号核对订单记录。' },
     ],
   },
   {
@@ -361,10 +363,11 @@ export const BRANDS: BrandRecord[] = [
     urlNote: 'HTTPS 官方注册入口（HTTP 200 已核验）',
     shortTagline: '多线 IEPL 标注 · 7 折月付起步 ¥16.1（原价 ¥23）',
     summary:
-      '普通收录品牌。资料标注为多线 IEPL 起步方案，7 折起步价为 ¥16.1/月（原价 ¥23），具体流量与长周期套餐待核实。',
+      '大佬云（DaLaoYun）为机场榜 Rank 普通收录品牌，公开资料标注其主打「多线 IEPL」方案，月付原价口径 ¥23/月、7 折起步价 ¥16.1/月。相比 ¥15.4 档位门槛略高 ¥0.7，具体流量与长周期规则以官网实时页为准。',
     editorialNotes: [
-      '公开资料标注其采用多线 IEPL 架构并支持 Shadowsocks 与 Trojan 通用订阅。',
-      '详细流量档位、倍率及年付/一次性包尚未在公开档案中核实，建议通过官方入口登录后查看实时套餐页。',
+      '架构特点解读：与单一“IEPL 专线”表述不同，大佬云公开资料强调「多线 IEPL」定位，通常用于覆盖不同网络环境下的跨境转发需求，但实际冗余程度与晚高峰表现仍须在本地宽带中亲自验证。',
+      '价格与待核实清单：目前仅收录 7 折起步档 ¥16.1/月（原价 ¥23），略高于同批 ¥15.4 起步品牌；其月流量 GB 数、1×/高倍率规则、同时在线设备数及年付/一次性流量包均尚缺公开跨源证据，保持待核实状态。',
+      '客户端与下单建议：支持 Shadowsocks 与 Trojan 协议，可配合 Clash Verge Rev、Shadowrocket 与 v2rayN 导入通用订阅；新用户下单前应优先确认折扣是一次性首单优惠还是长期续费价。',
     ],
     monthlyFrom: 16.1,
     monthlyPriceText: '¥16.1/月起（原价 ¥23，7折口径）',
@@ -378,7 +381,7 @@ export const BRANDS: BrandRecord[] = [
     protocols: ['Shadowsocks', 'Trojan'],
     clients: ['Clash Verge Rev', 'Shadowrocket', 'v2rayN'],
     devices: '多平台兼容',
-    updatedAt: '2026-12-12',
+    updatedAt: '2026-12-22',
     sources: ['参考站公开档案交叉比对'],
     conflictNotice: '具体流量额度、倍率与年付信息待核实。',
     hasUnverifiedFields: true,
@@ -387,6 +390,7 @@ export const BRANDS: BrandRecord[] = [
     ],
     faqs: [
       { q: '大佬云适合什么客户端？', a: '资料显示兼容 Clash Verge Rev、Shadowrocket 与 v2rayN 等主流开源/第三方订阅客户端。' },
+      { q: '大佬云标注的 ¥16.1 是长期续费价吗？', a: '公开参考口径为原价 ¥23 的 7 折起步价，是否仅限首月新用户折扣请在结算页二次核对。' },
     ],
   },
   {
@@ -401,10 +405,11 @@ export const BRANDS: BrandRecord[] = [
     urlNote: 'HTTPS 官方注册入口（HTTP 200 已核验）',
     shortTagline: 'BGP + IEPL 架构标注 · 7 折月付起步 ¥15.4（原价 ¥22）',
     summary:
-      '普通收录品牌。资料标注采用 BGP + IEPL 入门架构，7 折起步价为 ¥15.4/月（原价 ¥22），具体流量与长周期价格待核实。',
+      '环球梯（HuanQiuTi）在公开资料中采用「BGP + IEPL」组合架构表述，面向电信、联通、移动三网混合接入场景；当前收录 7 折月付起步口径 ¥15.4/月（原价 ¥22），具体流量与长周期档位待核实。',
     editorialNotes: [
-      'BGP 多线接入配合 IEPL 专线是跨网兼容常见的组合标注，具体线路表现仍需购买后在本地网络验证。',
-      '与 07–12 号同批收录品牌一致，详细流量与年付档位保留待核实标记。',
+      '为什么值得关注 BGP 维度：很多跨网用户（例如移动宽带或不同省市电信）在晚高峰遭遇丢包，根源常在国内入口侧路由不佳。环球梯资料侧重标明「BGP + IEPL」组合，理论关注点在于优化三网接入入口。',
+      '已核实信息 vs 缺失字段：已核实项为 HTTPS 官方注册入口可达（HTTP 200）、7 折起步价口径 ¥15.4/月（原价 ¥22）及 Shadowsocks/Trojan 双协议兼容；缺失项为各档位流量 GB 数、流量倍率、节点总数量与年付/不限时方案。',
+      '理性的选购检验方法：即使页面标注 BGP 多线，也建议先月付并在家庭宽带与手机 5G 网络下分别对比同一晚高峰时段（20:00–23:00）的网页加载稳定性。',
     ],
     monthlyFrom: 15.4,
     monthlyPriceText: '¥15.4/月起（原价 ¥22，7折口径）',
@@ -418,7 +423,7 @@ export const BRANDS: BrandRecord[] = [
     protocols: ['Shadowsocks', 'Trojan'],
     clients: ['Clash Verge Rev', 'Shadowrocket', 'v2rayN'],
     devices: '多平台兼容',
-    updatedAt: '2026-12-12',
+    updatedAt: '2026-12-22',
     sources: ['参考站公开档案交叉比对'],
     conflictNotice: '具体流量额度、倍率与年付信息待核实。',
     hasUnverifiedFields: true,
@@ -427,6 +432,7 @@ export const BRANDS: BrandRecord[] = [
     ],
     faqs: [
       { q: '环球梯的 BGP+IEPL 是什么意思？', a: '通常指入口侧利用 BGP 多线优化国内三网接入，跨境段采用 IEPL 专线传输，具体节点分布以官网面板为准。' },
+      { q: '没有公开流量额度前如何和其它机场比性价比？', a: '建议先登录后记下对应价格的实际 GB 数与流量倍率，再前往本站「高性价比机场榜」横向折算每 GB 单价。' },
     ],
   },
   {
@@ -441,10 +447,11 @@ export const BRANDS: BrandRecord[] = [
     urlNote: 'HTTPS 官方注册入口（HTTP 200 已核验）',
     shortTagline: 'IEPL 双入口标注 · 7 折月付起步 ¥15.4（原价 ¥22）',
     summary:
-      '普通收录品牌。资料标注为 IEPL 双入口主线档，7 折起步价为 ¥15.4/月（原价 ¥22），详细流量档位待核实。',
+      '闪电鼠（ShanDianShu）主打「IEPL 双入口」主线架构标注，重点在于为单入口故障或维护场景留出切换路径；参考起步月付为 7 折 ¥15.4/月（原价 ¥22），详细套餐流量与倍率待核实。',
     editorialNotes: [
-      '双入口设计通常用于在单入口拥塞或维护时提供备用接入路径，具体可用入口请以订阅下发列表为准。',
-      '具体月流量、倍率与年付价格目前标为待核实。',
+      '“双入口”对普通用户的实际含义：当某一国内入口机房因网络维护或突发拥塞不可用时，具备双入口配置的订阅通常可以通过更新或切换节点改走备用入口。闪电鼠是本批档案中明确写出「双入口」字样的品牌之一。',
+      '信息透明度说明：目前公开来源已确认其 HTTPS 入口可用（HTTP 200）、¥15.4 起步口径（原价 ¥22）及 Clash Verge Rev / Shadowrocket / v2rayN 兼容，但暂未提供各套餐流量 GB 数、倍率与季/年付明细，编辑部不做主观臆测。',
+      '排查与使用建议：导入订阅后可在节点列表中留意是否真的下发了多组不同入口前缀的地区节点；遇到单组节点断流时，先切换到备用入口组再考虑提交工单。',
     ],
     monthlyFrom: 15.4,
     monthlyPriceText: '¥15.4/月起（原价 ¥22，7折口径）',
@@ -458,7 +465,7 @@ export const BRANDS: BrandRecord[] = [
     protocols: ['Shadowsocks', 'Trojan'],
     clients: ['Clash Verge Rev', 'Shadowrocket', 'v2rayN'],
     devices: '多平台兼容',
-    updatedAt: '2026-12-12',
+    updatedAt: '2026-12-22',
     sources: ['参考站公开档案交叉比对'],
     conflictNotice: '具体流量额度、倍率与年付信息待核实。',
     hasUnverifiedFields: true,
@@ -467,6 +474,7 @@ export const BRANDS: BrandRecord[] = [
     ],
     faqs: [
       { q: '闪电鼠目前有明确流量数吗？', a: '公开参考资料未列出具体 GB 数，已如实标注待核实，请点击官方入口查看实时套餐详情。' },
+      { q: '双入口节点在客户端里怎么切换？', a: '通常在 Clash Verge Rev 或 Shadowrocket 的节点列表里会以不同序号或地区入口标识区分，某一条波动时直接点选另一条即可。' },
     ],
   },
   {
