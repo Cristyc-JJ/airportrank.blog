@@ -2,7 +2,7 @@
 // 用法：node scripts/indexnow-submit.mjs https://airportrank.blog/ https://airportrank.blog/year/2026/ https://airportrank.blog/year/2027/
 
 const HOST = 'airportrank.blog';
-const KEY = '8dd9d52dbed24a5b94b9f042a372c353';
+const KEY = '8e6a7e59c4544190b1a6cb98f8bc093a';
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 
 const urls = process.argv.slice(2);
