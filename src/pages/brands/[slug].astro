@@ -93,8 +93,8 @@ const brandLd = [
       )}
 
       <!-- 章节式杂志正文 -->
-      <div style="display:grid;grid-template-columns:1.35fr 0.65fr;gap:1.4rem;align-items:start;">
-        <article class="rc-card-soft rc-prose" style="padding:1.75rem;">
+      <div class="rc-brand-detail-grid">
+        <article class="rc-card-soft rc-prose" style="padding:1.75rem;min-width:0;">
           <h2 style="margin-top:0;">第一章：品牌定位与编辑部资料摘要</h2>
           <p>{brand.summary}</p>
           {brand.editorialNotes.map((n) => <p>{n}</p>)}
@@ -150,7 +150,7 @@ const brandLd = [
           ))}
         </article>
 
-        <aside class="rc-card-soft" style="padding:1.35rem;display:grid;gap:0.9rem;">
+        <aside class="rc-card-soft" style="padding:1.35rem;display:grid;gap:0.9rem;min-width:0;">
           <h2 style="margin:0;font-size:1.1rem;color:var(--rc-purple-deep);">档案速查卡</h2>
           <div style="font-size:0.88rem;display:grid;gap:0.45rem;">
             <div><strong>线路架构：</strong>{brand.lineType}</div>
@@ -179,9 +179,16 @@ const brandLd = [
   </section>
 
   <style>
+    .rc-brand-detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      gap: 1.4rem;
+      align-items: start;
+    }
+
     @media (max-width: 860px) {
-      .rc-container > div[style*='grid-template-columns:1.35fr'] {
-        grid-template-columns: 1fr !important;
+      .rc-brand-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
       }
     }
   </style>

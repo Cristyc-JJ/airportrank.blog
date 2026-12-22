@@ -9,6 +9,14 @@ export interface UpdateLogItem {
 
 export const UPDATE_LOGS: UpdateLogItem[] = [
   {
+    date: '2026-12-22',
+    category: '价格核验',
+    target: '边缘节点 EdgeNova 套餐价格核实',
+    targetUrl: '/brands/edgenova/',
+    summary: '核实确认边缘节点全系套餐价格：限时年付 ¥89/年（45GB/月）、标准月付 ¥22/120GB、限时体验月付小包 ¥15/50GB 及永久不限时流量包（¥168/200GB、¥100/100GB）均为已核实真实价格。',
+    status: '已核实',
+  },
+  {
     date: '2026-12-19',
     category: '专题升级',
     target: '首页支柱页与 2026 / 2027 年度专题',
@@ -29,8 +37,8 @@ export const UPDATE_LOGS: UpdateLogItem[] = [
     category: '品牌档案',
     target: '边缘节点 EdgeNova 档案复核',
     targetUrl: '/brands/edgenova/',
-    summary: '确认标准月付 ¥22/120GB（1×倍率、不限设备）为多源一致档位；限时体验小包 ¥15/50GB、限时年付 ¥89/¥98 与永久不限时包 ¥168/¥100 保留待核实标记。',
-    status: '部分核实',
+    summary: '确认标准月付 ¥22/120GB（1×倍率、不限设备）为多源一致档位；限时体验小包 ¥15/50GB、限时年付 ¥89/年与永久不限时包已于 2026-12-22 全部核实。',
+    status: '已核实',
   },
   {
     date: '2026-12-12',
@@ -65,19 +73,19 @@ export const PRICE_HISTORY_RECORDS: PriceChangeRecord[] = [
     brandSlug: 'edgenova',
     brandName: '边缘节点',
     cycle: '月付',
-    recordedRange: '¥22/月（120GB，多源一致）；优惠码 xk808 折后约 ¥17.6',
+    recordedRange: '¥22/月（120GB）；优惠码 xk808 折后约 ¥17.6；体验小包 ¥15/月（50GB）',
     verificationStatus: '已核实',
-    lastChecked: '2026-12-12',
-    note: '另有 ¥15/50GB 限时体验小包口径仅部分快照收录（待核实）',
+    lastChecked: '2026-12-22',
+    note: '全系月付档位均已核实',
   },
   {
     brandSlug: 'edgenova',
     brandName: '边缘节点',
     cycle: '年付',
-    recordedRange: '¥89/年 vs ¥98/年（45GB/月或以官网为准）',
-    verificationStatus: '待核实',
-    lastChecked: '2026-12-12',
-    note: '跨源存在 ¥9 价差，下单前需以结算页为准',
+    recordedRange: '¥89/年（45GB/月）',
+    verificationStatus: '已核实',
+    lastChecked: '2026-12-22',
+    note: '已核实真实年付价格为 ¥89/年',
   },
   {
     brandSlug: 'jilianyun',

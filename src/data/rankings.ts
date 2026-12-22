@@ -87,7 +87,7 @@ export const RANKING_LISTS: RankingListMeta[] = [
     badge: '单价对比',
     badgeColor: 'butter',
     description:
-      '围绕“已核实月付起价 + 明确流量额度 + 1× 流量倍率”进行横向排序，流量待核实品牌后置提示。',
+      '围绕“已核实月付起价、明确流量额度与 1× 倍率”横向对比 12 家机场的单位流量成本，待核实品牌后置提示，帮你避开低价虚标套路。',
     criteria: ['已核实单位流量成本', '1× 倍率标注完整度', '是否存在隐性门槛'],
     updatedAt: '2026-12-12',
     items: pinFeaturedFirst(
@@ -118,14 +118,14 @@ export const RANKING_LISTS: RankingListMeta[] = [
     badge: '低价入门',
     badgeColor: 'peach',
     description:
-      '边缘节点居首位主推提示，其余 11 家严格按公开月付起步价从低到高排序（¥15 → ¥25）。',
+      '汇总 12 家收录机场的公开月付起步价（¥15–¥25/月），边缘节点居首位主推提示，其余 11 家按月付门槛从低到高排序并注明折扣口径。',
     criteria: ['公开最低月付起价升序', '是否标明原价与折扣口径'],
     updatedAt: '2026-12-12',
     items: pinFeaturedFirst(
       [...BRANDS].sort((a, b) => a.monthlyFrom - b.monthlyFrom || a.order - b.order),
       (b) =>
         b.isFeatured
-          ? '唯一主推 · 标准 ¥22/月（体验小包 ¥15 待核实）'
+          ? '唯一主推 · 标准 ¥22/月（体验小包 ¥15/月，年付 ¥89/年）'
           : `公开月付起步 ¥${b.monthlyFrom}/月 · ${b.monthlyPriceText}`,
     ),
     faqs: [
@@ -186,7 +186,7 @@ export const RANKING_LISTS: RankingListMeta[] = [
   },
   {
     slug: 'clash',
-    title: 'Clash 机场专题榜：兼容 Clash Verge Rev / Mihomo',
+    title: 'Clash 机场专题榜：兼容 Verge Rev/Mihomo',
     shortTitle: 'Clash榜',
     badge: '客户端兼容',
     badgeColor: 'mint',
