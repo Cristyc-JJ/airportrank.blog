@@ -30,6 +30,7 @@ const edge = BRANDS.find((b) => b.isFeatured)!;
             <a href={`/brands/${edge.slug}/`} class="rc-btn rc-btn-purple">查看边缘节点完整档案</a>
             <a
               href={edge.officialUrl}
+              data-random-urls={edge.officialUrls ? JSON.stringify(edge.officialUrls) : undefined}
               target="_blank"
               rel="noopener noreferrer nofollow"
               class="rc-btn rc-btn-coral"

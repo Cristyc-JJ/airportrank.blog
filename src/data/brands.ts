@@ -25,6 +25,7 @@ export interface BrandRecord {
   logo: string;
   logoAlt: string;
   officialUrl: string;
+  officialUrls?: string[];
   urlNote: string;
   shortTagline: string;
   summary: string;
@@ -59,8 +60,13 @@ export const BRANDS: BrandRecord[] = [
     featuredLabel: '全站唯一主推',
     logo: '/images/brands/edgenova.webp',
     logoAlt: '边缘节点 EdgeNova 品牌徽标',
-    officialUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
-    urlNote: 'HTTPS 官方注册入口（HTTP 200 已核验）',
+    officialUrl: 'https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    officialUrls: [
+      'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9',
+      'https://vip03.edgenovaaff.cc/#/register?code=WWiIvxL9',
+      'https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    ],
+    urlNote: 'HTTPS 官方注册入口（3 组线路随机跳转）',
     shortTagline: '全线 IPLC 专线 · 1× 倍率 · 不限同时在线设备',
     summary:
       '机场榜 Rank 全站唯一主推品牌。公开资料显示其主打全线 IPLC 专线架构、全系 1× 流量倍率与不限同时在线设备数，覆盖月付、季付、半年付、年付及永久不限时流量包。',

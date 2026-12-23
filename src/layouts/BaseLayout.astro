@@ -181,6 +181,28 @@ const allLd = [
       dialog?.addEventListener('click', (e) => {
         if (e.target === dialog) dialog.close();
       });
+
+      const pickRandomUrl = (link: HTMLAnchorElement) => {
+        try {
+          const urls: string[] = JSON.parse(link.dataset.randomUrls || '[]');
+          if (urls.length > 1) {
+            link.href = urls[Math.floor(Math.random() * urls.length)];
+          }
+        } catch {}
+      };
+
+      document.querySelectorAll<HTMLAnchorElement>('a[data-random-urls]').forEach(pickRandomUrl);
+
+      document.addEventListener('click', (e) => {
+        const link = (e.target as Element | null)?.closest('a[data-random-urls]') as HTMLAnchorElement | null;
+        if (link) pickRandomUrl(link);
+      });
+
+      document.addEventListener('auxclick', (e) => {
+        if (e.button !== 1) return;
+        const link = (e.target as Element | null)?.closest('a[data-random-urls]') as HTMLAnchorElement | null;
+        if (link) pickRandomUrl(link);
+      });
     </script>
   </body>
 </html>

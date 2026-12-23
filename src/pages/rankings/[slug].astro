@@ -96,7 +96,7 @@ const rankingLd = [
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.6rem;">
               <span class="rc-tag rc-tag-purple rc-num">{entry.brand.monthlyPriceText}</span>
               <a href={`/brands/${entry.brand.slug}/`} class="rc-btn rc-btn-cream" style="padding:0.45rem 0.9rem;font-size:0.84rem;">查看档案</a>
-              <a href={entry.brand.officialUrl} target="_blank" rel="noopener noreferrer nofollow" class="rc-btn rc-btn-coral" style="padding:0.45rem 0.9rem;font-size:0.84rem;">官方入口 ↗</a>
+              <a href={entry.brand.officialUrl} data-random-urls={entry.brand.officialUrls ? JSON.stringify(entry.brand.officialUrls) : undefined} target="_blank" rel="noopener noreferrer nofollow" class="rc-btn rc-btn-coral" style="padding:0.45rem 0.9rem;font-size:0.84rem;">官方入口 ↗</a>
             </div>
           </article>
         ))}
