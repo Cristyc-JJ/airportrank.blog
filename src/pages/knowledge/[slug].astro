@@ -22,7 +22,12 @@ function formatInline(text: string): string {
     .replace(/`([^`]+)`/g, '<code style="background:var(--rc-lavender);padding:0.1rem 0.35rem;border-radius:6px;font-size:0.88em;">$1</code>');
 }
 
-const relatedArticles = KNOWLEDGE_ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 4);
+const currentIdx = KNOWLEDGE_ARTICLES.findIndex((a) => a.slug === article.slug);
+const ringPool = [
+  ...KNOWLEDGE_ARTICLES.slice(currentIdx + 1),
+  ...KNOWLEDGE_ARTICLES.slice(0, currentIdx),
+];
+const relatedArticles = ringPool.slice(0, 4);
 const relatedBrands = BRANDS.slice(0, 4);
 
 const articleLd: Record<string, unknown>[] = [
@@ -67,7 +72,7 @@ if (article.faqs?.length) {
 ---
 
 <BaseLayout
-  title={`${article.title}｜${SITE.zhName}`}
+  title={`${article.seoTitle ?? article.title}｜${SITE.zhName}`}
   description={article.summary}
   canonicalPath={`/knowledge/${article.slug}/`}
   jsonLd={articleLd}

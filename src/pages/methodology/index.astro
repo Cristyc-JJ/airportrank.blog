@@ -2,41 +2,108 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { UPDATE_LOGS } from '../../data/updates';
 import { SITE } from '../../data/site';
+
+const methodFaqs = [
+  {
+    q: '为什么机场榜 Rank 不公布“全网测速跑分第一名”？',
+    a: '跨境网络受本地宽带运营商（电信/联通/移动）、省市出口路由和晚高峰实时负载影响极大，单一机房测速图无法代表所有读者的真实体验。本站聚焦可交叉核验的公开硬指标（价格、流量、倍率、线路架构、协议兼容与官方入口状态），再配合首单月付实测帮读者做出更靠谱的决策。',
+  },
+  {
+    q: '商业重点推荐（边缘节点）会影响其余 11 家品牌的客观字段展示吗？',
+    a: '不会。本站公开声明全站仅设边缘节点为唯一商业重点推荐，商业展示与客观字段完全分离；其余 11 家品牌按真实月付起价、线路架构、协议与流量字段在各细分榜单独立参与筛选。',
+  },
+  {
+    q: '网站上的价格和链接多久复核一次？',
+    a: '核心品牌档案与官方注册入口会按周期执行 HTTP 可达性巡检与套餐口径复核，并在每个品牌页、榜单页及本页底部更新日志中标注真实的最近核验日期。',
+  },
+];
+
+const methodLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: '2027机场推荐评测标准：7大核验维度、透明评分边界与商业披露说明',
+    description:
+      '系统公开机场榜 Rank 的 7 项机场评测与核验标准，说明价格透明度、1× 倍率、IPLC/IEPL 线路核对、客户端兼容、商业主推披露与持续更新机制。',
+    dateModified: SITE.updatedDate,
+    author: { '@type': 'Organization', name: SITE.zhName, url: SITE.url },
+    publisher: { '@type': 'Organization', name: SITE.zhName, url: SITE.url },
+    mainEntityOfPage: `${SITE.url}/methodology/`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: methodFaqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
 ---
 
 <BaseLayout
-  title={`榜单生成方法论与数据核验标准｜${SITE.zhName}`}
-  description="说明机场榜 Rank 的 7 项评估维度、资料核验机制、待核实标记规则、价格变动日志以及边缘节点唯一商业主推的披露声明。"
+  title={`2027机场推荐评测标准与榜单核验方法论｜${SITE.zhName}`}
+  description="公开机场榜 Rank 的 2027 机场推荐评测标准：涵盖价格透明度、流量倍率、专线架构、客户端兼容、官方入口巡检、商业主推透明声明与全站更新日志。"
   canonicalPath="/methodology/"
+  jsonLd={methodLd}
+  isArticle={true}
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '评测标准与方法论', path: '/methodology/' },
+  ]}
 >
   <section class="rc-section">
-    <div class="rc-container" style="max-width:900px;">
-      <article class="rc-card-soft rc-prose" style="padding:2.1rem;background:#fffdf9;">
-        <span class="rc-tag rc-tag-lemon">榜单方法论与核验规则</span>
-        <h1 style="margin:0.6rem 0 0.8rem;">榜单方法论与数据核验说明</h1>
+    <div class="rc-container" style="max-width:940px;">
+      <article class="rc-card-soft rc-prose" style="padding:2.2rem;background:#fffdf9;">
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.8rem;">
+          <span class="rc-tag rc-tag-lemon">评测标准与方法论</span>
+          <span class="rc-tag rc-tag-mint">复核日期：{SITE.updatedDate}</span>
+        </div>
+        <h1 style="margin:0 0 0.85rem;">2027 机场推荐评测标准与数据核验方法论</h1>
         <p>
-          <strong>核心原则：</strong>机场榜 Rank（{SITE.domain}）是一家以公开品牌档案整理与套餐规则透明对比为核心的资料站。本站严禁使用无实测依据的“毫秒级延迟”“全网第一”“100% 稳定”等宣传话术，也不将商业推荐顺序冒充客观性能排名。
+          大多数读者看机场评测站时，心里其实都有一个疑问：“你们排出来的榜单到底凭什么？是真的逐家核对过，还是谁给钱多谁排第一？”把这套规则提前摊在桌面上讲清楚，就是机场榜 Rank（{SITE.domain}）建立这页评测标准的初衷。
+        </p>
+        <p>
+          我们的底线非常明确：<strong>不伪造未实际执行的测速跑分、不编造虚构的用户好评、不把商业合作伪装成“客观测速第一名”，也不为了把表格填满而乱填未知流量数字。</strong>
         </p>
 
-        <h2>1. 七项公开资料评估维度</h2>
+        <h2>一、2027 年机场推荐的 7 项核心核验维度</h2>
+        <p>
+          每一家进入本站档案库的机场品牌，都必须经过以下七个维度的统一字段拆解与周期复核：
+        </p>
         <ol>
-          <li><strong>价格透明度：</strong>是否清晰写明月付原价、年付价格与优惠码适用条件，拒绝将年付折算月均价伪装成月付价。</li>
-          <li><strong>套餐规则完整度：</strong>是否明确标出每月流量 GB 数、流量倍率（如 1×）与同时在线设备数限制。</li>
-          <li><strong>线路资料完整度：</strong>是否明确标注 IPLC、IEPL、BGP 多线或普通中转架构，以及覆盖地区。</li>
-          <li><strong>客户端兼容性：</strong>是否支持 Clash Verge Rev / Mihomo、Shadowrocket、v2rayN 与 sing-box 等主流客户端。</li>
-          <li><strong>退款与售后规则：</strong>是否提供公开工单、公告频道与可核查的账户/退款规则。</li>
-          <li><strong>信息更新时间：</strong>每家品牌档案与专题页均标注最近核验日期，避免把过期信息包装成最新数据。</li>
-          <li><strong>证据完整程度：</strong>跨来源资料一致的字段标为「已核实」，存在口径差异的字段一律标为「待核实」。</li>
+          <li>
+            <strong>价格与计费周期透明度：</strong>严格区分“真实月付原价”“首单折扣价”与“年付折算月均价”。绝不把 ¥96/年 包装成“低至 ¥8/月”诱导新手误以为单月只需 8 块钱。
+          </li>
+          <li>
+            <strong>流量额度与倍率真实性：</strong>重点核对常用香港、日本、新加坡节点是否为 1× 倍率扣费。同样标称 100GB，全系 1× 与 3× 高倍率节点的实际可用流量相差三倍，这是评测性价比时最硬的指标。
+          </li>
+          <li>
+            <strong>线路架构与入口冗余标注：</strong>区分普通公网中转、IPLC 专线、IEPL 专线、多线 IEPL、双入口与 BGP + IEPL 组合架构，同时提醒读者“全线专线”与“混合中转”的成本和体验差异。
+          </li>
+          <li>
+            <strong>协议与主流客户端兼容性：</strong>核对是否支持标准通用订阅（Shadowsocks、Trojan、V2Ray、VLESS、Hysteria2），能否顺畅导入开源的 <a href="/knowledge/clash-guide/">Clash Verge Rev / Mihomo</a>、正版 <a href="/knowledge/shadowrocket-guide/">Shadowrocket</a> 与 <a href="/knowledge/sing-box-client-guide/">sing-box</a>，拒绝强迫用户装来路不明的闭源壳软件。
+          </li>
+          <li>
+            <strong>同时在线设备数与多终端适配：</strong>核对是否限制 2–3 台设备并发，还是支持多设备或不限同时在线设备数，方便同时挂着手机、电脑和平板的读者提前避坑。
+          </li>
+          <li>
+            <strong>官方注册入口与 HTTPS 可达性巡检：</strong>定期对全部 12 家品牌共 14 条官方注册入口执行实时 HTTP 状态检查（最近巡检日期：{SITE.updatedDate}），并按搜索引擎规范统一标注 <code>rel="nofollow sponsored noopener noreferrer"</code>。
+          </li>
+          <li>
+            <strong>售后工单、域名防失联与风险边界：</strong>核对各品牌工单与服务条款说明，并为读者配套整理了 <a href="/service-lifecycle/">19 篇购买与售后生命周期档案</a>，覆盖掉单、重复扣款、优惠码失效、域名更换与高仿客服识别。
+          </li>
         </ol>
 
-        <h2>2. 唯一商业主推与收录规则</h2>
+        <h2>二、商业主推与普通收录的透明分离规则</h2>
         <p>
-          全站仅设 <strong>边缘节点 EdgeNova</strong> 为唯一商业重点推荐品牌，不设第二主推。其余 11 家机场均作为普通资料收录。在综合榜与各专题中，商业主推标识与客观字段对比严格分离。
+          为了保证读者知情权，机场榜 Rank 在全站公开声明：仅设 <strong><a href="/brands/edgenova/">边缘节点 EdgeNova</a></strong> 为全站唯一商业重点推荐品牌，不设第二、第三商业主推；其余 11 家品牌（极连云、光年梯、速界、快狸、可信云、云界线、大佬云、环球梯、闪电鼠、榴莲云、神行加速）按固定编号 02–12 收录，在 <a href="/rankings/stable/">稳定</a>、<a href="/rankings/value/">性价比</a>、<a href="/rankings/cheap/">便宜</a>、<a href="/rankings/monthly/">月付</a>、<a href="/rankings/dedicated/">专线</a> 与 <a href="/rankings/clash/">Clash 兼容</a> 专题中按各自公开字段独立筛选。
         </p>
 
-        <h2>3. 「待核实」标记与近期更新日志</h2>
+        <h2>三、近期全站档案核验与更新日志</h2>
         <p>
-          当不同公开渠道对同一机场的年付、体验小包或一次性流量包价格存在差异时，本站会同时保留多种口径并标为「待核实」，提醒用户在官网结算页二次核对。近期全站档案核验记录如下：
+          所有页面均标有真实复核日期，不做无实质改动的虚假刷日期。近期核心核验记录如下：
         </p>
         <ul>
           {UPDATE_LOGS.map((u) => (
@@ -46,10 +113,21 @@ import { SITE } from '../../data/site';
           ))}
         </ul>
 
+        <h2>四、关于评测标准的常见疑问（FAQ）</h2>
+        <div style="display:grid;gap:0.65rem;margin-bottom:1.5rem;">
+          {methodFaqs.map((f) => (
+            <details style="background:var(--rc-cream);padding:0.85rem 1rem;border-radius:14px;border:1.5px solid var(--rc-border);">
+              <summary style="font-weight:800;cursor:pointer;">{f.q}</summary>
+              <p style="margin:0.45rem 0 0;font-size:0.9rem;color:#4a4257;">{f.a}</p>
+            </details>
+          ))}
+        </div>
+
         <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.4rem;">
-          <a href="/" class="rc-btn rc-btn-purple">返回机场推荐首页</a>
-          <a href="/rankings/" class="rc-btn rc-btn-cream">查看 7 大榜单专题</a>
-          <a href="/plans/" class="rc-btn rc-btn-cream">套餐价格对比</a>
+          <a href="/year/2027/" class="rc-btn rc-btn-purple">查看 2027 机场推荐总榜</a>
+          <a href="/rankings/comprehensive/" class="rc-btn rc-btn-cream">2027 综合机场排行榜</a>
+          <a href="/knowledge/beginner-airport-guide/" class="rc-btn rc-btn-cream">新手机场推荐指南</a>
+          <a href="/plans/" class="rc-btn rc-btn-coral">套餐价格对比</a>
         </div>
       </article>
     </div>

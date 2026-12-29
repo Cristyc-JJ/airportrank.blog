@@ -11,12 +11,23 @@ const { slug } = Astro.params;
 const ranking = getRankingBySlug(slug!);
 if (!ranking) throw new Error(`Ranking not found: ${slug}`);
 
+function formatInline(text: string): string {
+  const escaped = text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  return escaped
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code style="background:var(--rc-lavender);padding:0.1rem 0.35rem;border-radius:6px;font-size:0.88em;">$1</code>');
+}
+
 const relatedTopics = RANKING_LISTS.filter((r) => r.slug !== ranking.slug).slice(0, 4);
 const rankingLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: ranking.title,
+    description: ranking.description,
     numberOfItems: ranking.items.length,
     itemListElement: ranking.items.map((entry, idx) => ({
       '@type': 'ListItem',
@@ -42,7 +53,7 @@ const rankingLd = [
 ---
 
 <BaseLayout
-  title={`${ranking.title}｜${SITE.zhName}`}
+  title={`${ranking.seoTitle}｜${SITE.zhName}`}
   description={ranking.description}
   canonicalPath={`/rankings/${ranking.slug}/`}
   jsonLd={rankingLd}
@@ -57,14 +68,14 @@ const rankingLd = [
       <header class="rc-card" style="padding:2rem;background:linear-gradient(135deg,#ffffff 0%,var(--rc-lavender) 100%);margin-bottom:1.6rem;">
         <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.6rem;">
           <span class="rc-tag rc-tag-purple">{ranking.badge}</span>
-          <span class="rc-tag rc-tag-mint">更新时间：{ranking.updatedAt}</span>
+          <span class="rc-tag rc-tag-mint">核验更新：{ranking.updatedAt}</span>
           <span class="rc-tag rc-tag-coral">唯一主推：边缘节点</span>
         </div>
         <h1 style="margin:0 0 0.55rem;font-size:clamp(1.6rem,2.8vw,2.25rem);">{ranking.title}</h1>
-        <p style="margin:0 0 1rem;color:#4a4257;"><strong>榜单说明：</strong>{ranking.description}</p>
+        <p style="margin:0 0 1rem;color:#4a4257;"><strong>专题导读：</strong>{ranking.description}</p>
         <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
           {ranking.criteria.map((c) => (
-            <span class="rc-tag rc-tag-lemon">榜单依据：{c}</span>
+            <span class="rc-tag rc-tag-lemon">筛选依据：{c}</span>
           ))}
         </div>
       </header>
@@ -102,10 +113,23 @@ const rankingLd = [
         ))}
       </div>
 
+      <!-- 专题深度选型解析 -->
+      <article class="rc-card-soft rc-prose" style="padding:1.85rem;background:#fffdf9;margin-bottom:1.6rem;">
+        {ranking.editorialSections.map((sec) => (
+          <section style="margin-bottom:1.3rem;">
+            <h2 style="margin-top:0;">{sec.heading}</h2>
+            {sec.paragraphs.map((p) => <p set:html={formatInline(p)} />)}
+          </section>
+        ))}
+        <div style="padding:0.95rem 1.15rem;border-radius:14px;background:var(--rc-lemon-soft);border:1.5px solid var(--rc-lemon);font-size:0.88rem;color:#4a4257;">
+          <strong>风险与理性选购提醒：</strong>{ranking.riskNotice}
+        </div>
+      </article>
+
       <!-- 资料来源、FAQ 与相关专题 -->
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;">
         <div class="rc-card-soft" style="padding:1.35rem;">
-          <h2 style="margin-top:0;font-size:1.15rem;">本专题 FAQ</h2>
+          <h2 style="margin-top:0;font-size:1.15rem;">本专题常见问题（FAQ）</h2>
           {ranking.faqs.map((f) => (
             <details style="margin-bottom:0.65rem;background:var(--rc-cream);padding:0.75rem;border-radius:12px;">
               <summary style="font-weight:800;cursor:pointer;">{f.q}</summary>
@@ -115,10 +139,17 @@ const rankingLd = [
         </div>
 
         <div class="rc-card-soft" style="padding:1.35rem;">
-          <h2 style="margin-top:0;font-size:1.15rem;">资料来源与相关专题</h2>
+          <h2 style="margin-top:0;font-size:1.15rem;">延伸阅读与相关榜单</h2>
           <p style="font-size:0.86rem;color:var(--rc-muted);">
-            资料来源：12 家品牌公开档案交叉比对 · 更新时间：{ranking.updatedAt}。
+            资料来源：12 家品牌公开档案核验 · 更新日期：{ranking.updatedAt}。
           </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.85rem;">
+            {ranking.relatedLinks.map((rl) => (
+              <a href={rl.href} class="rc-btn rc-btn-purple" style="padding:0.4rem 0.85rem;font-size:0.82rem;">
+                {rl.label}
+              </a>
+            ))}
+          </div>
           <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
             {relatedTopics.map((rt) => (
               <a href={`/rankings/${rt.slug}/`} class="rc-btn rc-btn-cream" style="padding:0.4rem 0.85rem;font-size:0.82rem;">

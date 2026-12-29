@@ -20,7 +20,7 @@ export const GET: APIRoute = () => {
     { path: '/knowledge/', lastmod: SITE.updatedDate },
     { path: '/service-lifecycle/', lastmod: SITE.updatedDate },
     { path: '/faq/', lastmod: SITE.updatedDate },
-    { path: '/methodology/', lastmod: '2026-12-19' },
+    { path: '/methodology/', lastmod: SITE.updatedDate },
     { path: '/about/', lastmod: SITE.updatedDate },
     { path: '/sitemap/', lastmod: '2026-12-19' },
   ];
