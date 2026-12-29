@@ -14,14 +14,14 @@ const scenarios = [
     href: '/rankings/value/',
     tag: '高流量 / 低单价',
     logic: '以 1× 流量倍率为基准，对比主力月付档每 GB 折算成本，避免高倍率虚标流量。',
-    picks: '参考：光年梯（¥25/300GB）、极连云、飞速世界',
+    picks: '参考：光年梯（¥18/110GB）、极连云（¥18/100GB）、速界（¥25/150GB）',
   },
   {
     title: '低预算需求（入门门槛）',
     href: '/rankings/cheap/',
     tag: '¥15 起步',
     logic: '筛选月付 ¥15–¥20 区间或提供低门槛年付小包的品牌，适合轻度网页与文本对话。',
-    picks: '参考：快狸（¥15/50GB）、可信云、边缘节点体验档（待核实）',
+    picks: '参考：快狸（¥15/50GB）、可信云（¥15/60GB）、边缘节点体验小包（¥15/50GB，已核实）',
   },
   {
     title: '月付需求（首单低风险试错）',
@@ -49,7 +49,7 @@ const scenarios = [
     href: '/plans/',
     tag: '4K / 大文件',
     logic: '针对高并发流媒体、云盘同步或团队轻量使用，对比 200GB–1000GB 档位与设备限制。',
-    picks: '参考：光年梯（300GB）、边缘节点（200GB–1000GB）',
+    picks: '参考：极连云（200GB–1TB）、光年梯（220GB–900GB）、边缘节点（200GB–1000GB）',
   },
 ];
 ---
@@ -83,6 +83,7 @@ const scenarios = [
               <th>设备限制</th>
               <th>数据核验状态</th>
               <th>最近核验日期</th>
+              <th>购买入口</th>
             </tr>
           </thead>
           <tbody>
@@ -108,6 +109,17 @@ const scenarios = [
                   </span>
                 </td>
                 <td class="rc-num">{b.updatedAt}</td>
+                <td>
+                  <a
+                    href={b.officialUrl}
+                    data-random-urls={b.officialUrls ? JSON.stringify(b.officialUrls) : undefined}
+                    target="_blank"
+                    rel="nofollow sponsored noopener noreferrer"
+                    style="font-weight:800;color:var(--rc-coral-deep);white-space:nowrap;"
+                  >
+                    官方入口 ↗
+                  </a>
+                </td>
               </tr>
             ))}
           </tbody>

@@ -7,16 +7,23 @@ const monthlySorted = [...BRANDS].sort((a, b) => a.monthlyFrom - b.monthlyFrom |
 ---
 
 <BaseLayout
-  title={`机场月付套餐价格汇总表（12家品牌按月起价）｜${SITE.zhName}`}
-  description="汇总 12 家机场品牌月付入门价格（¥15–¥25/月），推荐首单先选月付在本地网络验证晚高峰体验。"
+  title={`2026–2027 机场月付套餐价格汇总表：12 家品牌按月起价与试错指南｜${SITE.zhName}`}
+  description="汇总 12 家机场品牌公开月付起步价格（¥15–¥25/月）、流量额度、线路标注与直达官网入口，帮助新用户低成本按月试错，避开年付折算月均价陷阱。"
   canonicalPath="/plans/monthly/"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '套餐价格', path: '/plans/' },
+    { name: '月付价格榜', path: '/plans/monthly/' },
+  ]}
 >
   <section class="rc-section">
     <div class="rc-container">
       <div class="rc-card" style="padding:1.85rem;background:linear-gradient(135deg,#ffffff 0%,var(--rc-lavender) 100%);margin-bottom:1.5rem;">
         <span class="rc-tag rc-tag-purple">月付价格研究室</span>
-        <h1 style="margin:0.55rem 0 0.45rem;">机场月付套餐价格汇总表（12家品牌）</h1>
-        <p style="margin:0 0 1rem;color:#4a4257;">按已公开月付起步价升序展示，新用户首单建议月付试错。</p>
+        <h1 style="margin:0.55rem 0 0.45rem;">机场月付套餐价格汇总表（12 家品牌按月起价）</h1>
+        <p style="margin:0 0 1rem;color:#4a4257;">
+          按已公开月付起步价升序展示。无论一家机场口碑多好，新用户首单都强烈建议先选月付，把本地电信/联通/移动晚高峰实测的试错成本压在 ¥15–¥25 以内。
+        </p>
         <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
           <a href="/plans/" class="rc-btn rc-btn-cream">全部套餐筛选</a>
           <a href="/plans/monthly/" class="rc-btn rc-btn-purple">月付价格榜</a>
@@ -25,7 +32,7 @@ const monthlySorted = [...BRANDS].sort((a, b) => a.monthlyFrom - b.monthlyFrom |
         </div>
       </div>
 
-      <div class="rc-table-wrap">
+      <div class="rc-table-wrap" style="margin-bottom:1.6rem;">
         <table class="rc-table">
           <thead>
             <tr>
@@ -34,12 +41,12 @@ const monthlySorted = [...BRANDS].sort((a, b) => a.monthlyFrom - b.monthlyFrom |
               <th>月付入门口径</th>
               <th>流量范围</th>
               <th>线路资料</th>
-              <th>档案</th>
+              <th>操作入口</th>
             </tr>
           </thead>
           <tbody>
             {monthlySorted.map((b, i) => (
-              <tr>
+              <tr style={b.isFeatured ? 'background:#fff6f3;' : undefined}>
                 <td class="rc-num">#{String(i + 1).padStart(2, '0')}</td>
                 <td>
                   <strong>{b.zhName}</strong>
@@ -48,12 +55,37 @@ const monthlySorted = [...BRANDS].sort((a, b) => a.monthlyFrom - b.monthlyFrom |
                 <td class="rc-num">{b.monthlyPriceText}</td>
                 <td>{b.trafficRange}</td>
                 <td>{b.lineType}</td>
-                <td><a href={`/brands/${b.slug}/`} style="color:var(--rc-purple);font-weight:800;">查看档案</a></td>
+                <td>
+                  <div style="display:flex;flex-wrap:wrap;gap:0.55rem;">
+                    <a href={`/brands/${b.slug}/`} style="color:var(--rc-purple);font-weight:800;">查看档案</a>
+                    <a
+                      href={b.officialUrl}
+                      data-random-urls={b.officialUrls ? JSON.stringify(b.officialUrls) : undefined}
+                      target="_blank"
+                      rel="nofollow sponsored noopener noreferrer"
+                      style="color:var(--rc-coral-deep);font-weight:800;"
+                    >
+                      官方入口 ↗
+                    </a>
+                  </div>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+
+      <article class="rc-card-soft rc-prose" style="padding:1.75rem;background:#fffdf9;">
+        <h2 style="margin-top:0;">按月付选机场时，比价格更值得盯紧的三件事</h2>
+        <p>
+          很多读者看到表格里 ¥15、¥15.4、¥18、¥22 几个数字，容易直接挑最便宜的下单。但真正影响首月体验的往往是下面三个细节：
+        </p>
+        <ul>
+          <li><strong>看清楚是“已核实流量”还是“仅披露折扣起步价”：</strong>像快狸（¥15/50GB）、可信云（¥15/60GB）、边缘节点（体验小包 ¥15/50GB、主力 ¥22/120GB）、极连云（¥18/100GB）、光年梯（¥18/110GB）与速界（¥25/150GB）都已公开明确流量；而标着“7 折起步、待核实”的品牌，下单前一定要先点进官网面板确认真实 GB 数和倍率。</li>
+          <li><strong>确认 7 折口径是否仅限首月：</strong>部分 7 折新人优惠只生效一次，次月续费会恢复 ¥22–¥24 原价。如果打算长期续费，建议按原价评估月均预算。</li>
+          <li><strong>首月连测三天晚高峰再决定续费：</strong>买完月付后，照着 <a href="/knowledge/clash-guide/">Clash Verge Rev 教程</a> 或 <a href="/knowledge/shadowrocket-guide/">小火箭教程</a> 配好规则模式，在工作日晚 20:00–23:00 实测三天。想了解更系统的选型逻辑，可以接着读 <a href="/year/2027/">2027 机场推荐专题</a> 或 <a href="/guides/2026-2027-airport-guide/">四步选购指南</a>。</li>
+        </ul>
+      </article>
     </div>
   </section>
 </BaseLayout>

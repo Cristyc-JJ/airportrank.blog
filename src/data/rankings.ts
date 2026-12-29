@@ -34,9 +34,9 @@ export const RANKING_LISTS: RankingListMeta[] = [
     badge: '年度总榜',
     badgeColor: 'blue',
     description:
-      '按本站固定档案顺序（01–12）完整呈现 12 家收录品牌。边缘节点为全站唯一主推，其余 11 家为普通资料收录。',
+      '按机场榜 Rank 固定档案顺序（01–12）完整呈现 12 家收录品牌，含月付起价、专线标注、客户端兼容与待核实提示；边缘节点为唯一主推，其余 11 家为普通资料收录。',
     criteria: ['档案完整度', '套餐周期丰富度', '协议与客户端覆盖', '唯一主推与普通收录清晰区分'],
-    updatedAt: '2026-12-12',
+    updatedAt: '2026-12-29',
     items: BRANDS.map((b) => ({
       brand: b,
       rankReason: b.isFeatured
@@ -61,9 +61,9 @@ export const RANKING_LISTS: RankingListMeta[] = [
     badge: '专线优先',
     badgeColor: 'mint',
     description:
-      '优先筛选公开资料中明确标注 IPLC / IEPL / 多线融合专线的品牌，并保留边缘节点首位主推席位。',
+      '优先筛选公开资料中明确标注 IPLC、IEPL、BGP 多线或双入口冗余架构的机场品牌，适合晚高峰办公与开发者横向对比，并保留边缘节点首位主推席位。',
     criteria: ['IPLC / IEPL 专线架构标注', '多入口冗余标注', '1× 标准倍率透明度'],
-    updatedAt: '2026-12-12',
+    updatedAt: '2026-12-29',
     items: pinFeaturedFirst(
       [...BRANDS].sort((a, b) => Number(b.isDedicatedLine) - Number(a.isDedicatedLine) || a.order - b.order),
       (b) =>
@@ -142,9 +142,9 @@ export const RANKING_LISTS: RankingListMeta[] = [
     badge: '按月试错',
     badgeColor: 'blue',
     description:
-      '全部 12 家品牌均支持月付入门。本榜按月付档位信息完整度与起步价格整理，帮助新用户低风险按月试错。',
+      '汇总 12 家收录机场的公开月付起步价（¥15–¥25/月），按月付档位信息完整度与低风险试错门槛整理，帮助新用户先花小预算在本地宽带晚高峰实测验证。',
     criteria: ['月付档位公开完整度', '月付起步门槛'],
-    updatedAt: '2026-12-12',
+    updatedAt: '2026-12-29',
     items: pinFeaturedFirst(
       [...BRANDS].sort((a, b) => {
         const aCount = a.plans.filter((p) => p.billingCycle === '月付').length;
@@ -170,9 +170,9 @@ export const RANKING_LISTS: RankingListMeta[] = [
     badge: '跨境专线',
     badgeColor: 'lavender',
     description:
-      '仅筛选公开资料中明确标注 IPLC、IEPL 或 BGP+IEPL 专线的品牌，共收录 9 家符合条件的档案。',
+      '仅筛选公开资料中明确标注 IPLC、IEPL、多线 IEPL 或 BGP+IEPL 跨境专线的 9 家机场品牌，横向对比月付起价、倍率透明度与官方直达入口。',
     criteria: ['明确标注 IPLC 或 IEPL 专线', '是否注明双入口或智能选路'],
-    updatedAt: '2026-12-12',
+    updatedAt: '2026-12-29',
     items: pinFeaturedFirst(
       BRANDS.filter((b) => b.isDedicatedLine),
       (b) => `专线标注：${b.lineType} · ${b.monthlyPriceText}`,

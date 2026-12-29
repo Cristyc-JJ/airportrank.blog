@@ -5,6 +5,8 @@ interface LabRow {
   brandName: string;
   brandSlug: string;
   isFeatured: boolean;
+  officialUrl: string;
+  officialUrls?: string[];
   planName: string;
   cycle: '月付' | '年付' | '一次性';
   priceText: string;
@@ -23,6 +25,8 @@ const rows: LabRow[] = BRANDS.flatMap((b) =>
       brandName: b.zhName,
       brandSlug: b.slug,
       isFeatured: b.isFeatured,
+      officialUrl: b.officialUrl,
+      officialUrls: b.officialUrls,
       planName: p.name,
       cycle: p.billingCycle as '月付' | '年付' | '一次性',
       priceText: p.priceText,
@@ -90,6 +94,7 @@ const rows: LabRow[] = BRANDS.flatMap((b) =>
               <th>倍率</th>
               <th>限制/备注</th>
               <th>核验状态</th>
+              <th>购买入口</th>
             </tr>
           </thead>
           <tbody id="rc-lab-tbody">
@@ -116,6 +121,17 @@ const rows: LabRow[] = BRANDS.flatMap((b) =>
                   <span class={`rc-tag ${r.status === '已核实' ? 'rc-tag-mint' : 'rc-tag-lemon'}`}>
                     {r.status}
                   </span>
+                </td>
+                <td>
+                  <a
+                    href={r.officialUrl}
+                    data-random-urls={r.officialUrls ? JSON.stringify(r.officialUrls) : undefined}
+                    target="_blank"
+                    rel="nofollow sponsored noopener noreferrer"
+                    style="font-weight:800;color:var(--rc-coral-deep);white-space:nowrap;"
+                  >
+                    官网入口 ↗
+                  </a>
                 </td>
               </tr>
             ))}

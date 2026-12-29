@@ -8,16 +8,23 @@ const annualPending = BRANDS.filter((b) => !annualExplicit.includes(b));
 ---
 
 <BaseLayout
-  title={`机场年付套餐榜：限时年付档与跨源价差标注｜${SITE.zhName}`}
-  description="对比已公开明确年付价格的机场品牌（边缘节点、极连云、光年梯、速界、可信云），并保留跨源价差待核实标注。"
+  title={`2026–2027 机场年付套餐榜：已核实限时年付档与风险核对清单｜${SITE.zhName}`}
+  description="对比 12 家机场已公开明确年付价格的品牌（边缘节点 ¥89/年、光年梯 ¥89/年、可信云 ¥96/年、极连云 ¥96/年体验档、速界 ¥255/年），附年付风控与避坑提示。"
   canonicalPath="/plans/annual/"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '套餐价格', path: '/plans/' },
+    { name: '年付套餐榜', path: '/plans/annual/' },
+  ]}
 >
   <section class="rc-section">
     <div class="rc-container">
       <div class="rc-card" style="padding:1.85rem;background:linear-gradient(135deg,#ffffff 0%,var(--rc-mint-soft) 100%);margin-bottom:1.5rem;">
         <span class="rc-tag rc-tag-mint">年付套餐研究室</span>
-        <h1 style="margin:0.55rem 0 0.45rem;">机场年付套餐榜</h1>
-        <p style="margin:0 0 1rem;color:#4a4257;">优先展示已公布明确年付金额的品牌（5 家），其余 7 家标注待核实或以官网为准。</p>
+        <h1 style="margin:0.55rem 0 0.45rem;">机场年付套餐榜（已核实档位与待核实清单）</h1>
+        <p style="margin:0 0 1rem;color:#4a4257;">
+          优先展示已公布明确年付金额的品牌（{annualExplicit.length} 家），其余 {annualPending.length} 家因公开资料未披露年付细节，如实标注待核实或以官网为准。
+        </p>
         <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
           <a href="/plans/" class="rc-btn rc-btn-cream">全部套餐筛选</a>
           <a href="/plans/monthly/" class="rc-btn rc-btn-cream">月付价格榜</a>
@@ -26,7 +33,7 @@ const annualPending = BRANDS.filter((b) => !annualExplicit.includes(b));
         </div>
       </div>
 
-      <div class="rc-table-wrap">
+      <div class="rc-table-wrap" style="margin-bottom:1.6rem;">
         <table class="rc-table">
           <thead>
             <tr>
@@ -34,11 +41,12 @@ const annualPending = BRANDS.filter((b) => !annualExplicit.includes(b));
               <th>年付参考价格</th>
               <th>月付起价对比</th>
               <th>核验备注</th>
+              <th>官方入口</th>
             </tr>
           </thead>
           <tbody>
             {[...annualExplicit, ...annualPending].map((b) => (
-              <tr>
+              <tr style={b.isFeatured ? 'background:#fff6f3;' : undefined}>
                 <td>
                   <a href={`/brands/${b.slug}/`} style="font-weight:900;color:var(--rc-purple);">{b.zhName}</a>
                   {b.isFeatured && <span class="rc-tag rc-tag-coral" style="margin-left:6px;">唯一主推</span>}
@@ -46,11 +54,34 @@ const annualPending = BRANDS.filter((b) => !annualExplicit.includes(b));
                 <td class="rc-num">{b.annualPriceText}</td>
                 <td class="rc-num">{b.monthlyPriceText}</td>
                 <td>{b.conflictNotice ?? '以官网实时结算页为准'}</td>
+                <td>
+                  <a
+                    href={b.officialUrl}
+                    data-random-urls={b.officialUrls ? JSON.stringify(b.officialUrls) : undefined}
+                    target="_blank"
+                    rel="nofollow sponsored noopener noreferrer"
+                    style="color:var(--rc-coral-deep);font-weight:800;white-space:nowrap;"
+                  >
+                    官网入口 ↗
+                  </a>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+
+      <article class="rc-card-soft rc-prose" style="padding:1.75rem;background:#fffdf9;">
+        <h2 style="margin-top:0;">买年付套餐前，老编辑必须提醒的三条底线</h2>
+        <p>
+          年付最大的诱惑是折合月均价很低——比如边缘节点限时年付 ¥89/年（45GB/月）、光年梯限时年付 ¥89/年（50GB/月）、可信云小流量年付 ¥96/年（60GB/月）、极连云限时体验年付 ¥96/年（60GB/月），折算下来每月才 ¥7–¥8。但越是便宜的年付，越不能在没试过的情况下直接冲动下单：
+        </p>
+        <ul>
+          <li><strong>底线一：先用月付跑满至少 2–4 周再转年付。</strong>先确认这家机场在你本地宽带的晚高峰（20:00–23:00）不抽风、客服工单有人回，再考虑锁定一年周期。</li>
+          <li><strong>底线二：看清年付包的“每月重置流量”是否够用。</strong>百元以内的限时年付包，月流量通常在 45GB–60GB 之间，非常适合轻度查资料、AI 对话和社交软件，但如果你经常看 4K 视频，还是月付主力档（120GB–300GB）更合适。</li>
+          <li><strong>底线三：保留付款凭证与到期日记录。</strong>下单后顺手用本站 <a href="/service-lifecycle/#lifecycle-tools">到期日计算与工单工具</a> 记下续费周期，同时留意 <a href="/service-lifecycle/auto-renewal-check/">自动续费核查指南</a> 与 <a href="/service-lifecycle/refund-materials-and-limits/">退款政策边界说明</a>。</li>
+        </ul>
+      </article>
     </div>
   </section>
 </BaseLayout>

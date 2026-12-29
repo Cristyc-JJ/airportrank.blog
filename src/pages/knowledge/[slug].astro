@@ -12,16 +12,58 @@ const { slug } = Astro.params;
 const article = getKnowledgeBySlug(slug!);
 if (!article) throw new Error(`Article not found: ${slug}`);
 
-const relatedArticles = KNOWLEDGE_ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 3);
-const relatedBrands = BRANDS.slice(0, 3);
-const articleLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: article.title,
-  description: article.summary,
-  dateModified: article.updatedAt,
-  author: { '@type': 'Organization', name: SITE.zhName },
-};
+function formatInline(text: string): string {
+  const escaped = text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  return escaped
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code style="background:var(--rc-lavender);padding:0.1rem 0.35rem;border-radius:6px;font-size:0.88em;">$1</code>');
+}
+
+const relatedArticles = KNOWLEDGE_ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 4);
+const relatedBrands = BRANDS.slice(0, 4);
+
+const articleLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.title,
+    description: article.summary,
+    dateModified: article.updatedAt,
+    author: { '@type': 'Organization', name: SITE.zhName, url: SITE.url },
+    publisher: { '@type': 'Organization', name: SITE.zhName, url: SITE.url },
+    mainEntityOfPage: `${SITE.url}/knowledge/${article.slug}/`,
+  },
+];
+
+if (article.isHowTo && article.howToSteps?.length) {
+  articleLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: article.title,
+    description: article.summary,
+    step: article.howToSteps.map((s, idx) => ({
+      '@type': 'HowToStep',
+      position: idx + 1,
+      name: s.name,
+      text: s.text,
+    })),
+  });
+}
+
+if (article.faqs?.length) {
+  articleLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: article.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
 ---
 
 <BaseLayout
@@ -48,16 +90,45 @@ const articleLd = {
           <span class="rc-tag rc-tag-lemon">阅读约 {article.readTime}</span>
         </div>
         <h1 style="margin:0 0 0.8rem;">{article.title}</h1>
-        <p style="font-size:1.02rem;">{article.summary}</p>
+        <p style="font-size:1.02rem;color:#4a4257;">{article.summary}</p>
+
+        {article.isHowTo && article.howToSteps && (
+          <div style="margin:1.2rem 0 1.5rem;padding:1.1rem 1.25rem;border-radius:16px;background:var(--rc-lavender);border:1.5px solid var(--rc-purple);">
+            <strong style="display:block;margin-bottom:0.5rem;color:var(--rc-purple-deep);">速览操作步骤</strong>
+            <ol style="margin:0;padding-left:1.25rem;display:grid;gap:0.35rem;font-size:0.9rem;">
+              {article.howToSteps.map((s) => (
+                <li><strong>{s.name}：</strong>{s.text}</li>
+              ))}
+            </ol>
+          </div>
+        )}
 
         {article.sections.map((sec, idx) => (
           <section id={`sec-${idx + 1}`}>
             <h2>{sec.heading}</h2>
-            {sec.paragraphs.map((p) => <p>{p}</p>)}
+            {sec.paragraphs.map((p) => <p set:html={formatInline(p)} />)}
           </section>
         ))}
 
-        <div style="margin-top:2rem;padding-top:1.2rem;border-top:2px dashed var(--rc-border);display:flex;flex-wrap:wrap;gap:0.65rem;">
+        {article.faqs && article.faqs.length > 0 && (
+          <section id="sec-faq" style="margin-top:1.8rem;">
+            <h2>常见问题解答（FAQ）</h2>
+            <div style="display:grid;gap:0.65rem;">
+              {article.faqs.map((f) => (
+                <details style="background:var(--rc-cream);border:1.5px solid var(--rc-border);border-radius:14px;padding:0.85rem 1rem;">
+                  <summary style="font-weight:800;cursor:pointer;">{f.q}</summary>
+                  <p style="margin:0.5rem 0 0;font-size:0.92rem;color:#4a4257;">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <div style="margin-top:1.6rem;padding:0.95rem 1.15rem;border-radius:14px;background:var(--rc-lemon-soft);border:1.5px solid var(--rc-lemon);font-size:0.86rem;color:#4a4257;">
+          <strong>编辑与资料说明：</strong>本文由机场榜 Rank 编辑部整理撰写，内容基于公开协议文档、主流客户端实操机制与站内 12 家品牌公开档案，不虚构任何未实测的网络跑分或速度结论。最近复核日期：{article.updatedAt}。
+        </div>
+
+        <div style="margin-top:1.6rem;padding-top:1.2rem;border-top:2px dashed var(--rc-border);display:flex;flex-wrap:wrap;gap:0.65rem;">
           {article.relatedLinks.map((l) => (
             <a href={l.href} class="rc-btn rc-btn-purple">{l.label}</a>
           ))}
@@ -69,10 +140,13 @@ const articleLd = {
       <aside class="rc-read-aside">
         <div class="rc-card-soft" style="padding:1.25rem;">
           <h2 style="margin:0 0 0.65rem;font-size:1rem;">文章目录</h2>
-          <ul style="margin:0;padding-left:1.1rem;display:grid;gap:0.4rem;font-size:0.88rem;">
+          <ul style="margin:0;padding-left:1.1rem;display:grid;gap:0.4rem;font-size:0.86rem;">
             {article.sections.map((sec, idx) => (
               <li><a href={`#sec-${idx + 1}`} style="color:var(--rc-purple);font-weight:700;">{sec.heading}</a></li>
             ))}
+            {article.faqs && article.faqs.length > 0 && (
+              <li><a href="#sec-faq" style="color:var(--rc-purple);font-weight:700;">常见问题解答（FAQ）</a></li>
+            )}
           </ul>
         </div>
 
@@ -81,19 +155,20 @@ const articleLd = {
           <div style="display:grid;gap:0.45rem;font-size:0.88rem;">
             {relatedBrands.map((b) => (
               <a href={`/brands/${b.slug}/`} style="font-weight:800;color:var(--rc-ink);">
-                #{String(b.order).padStart(2, '0')} {b.zhName}（{b.enName}）→
+                #{String(b.order).padStart(2, '0')} {b.zhName}（{b.enName}）{b.isFeatured ? ' ★' : ''} →
               </a>
             ))}
           </div>
         </div>
 
         <div class="rc-card-soft" style="padding:1.25rem;">
-          <h2 style="margin:0 0 0.65rem;font-size:1rem;">延伸阅读</h2>
+          <h2 style="margin:0 0 0.65rem;font-size:1rem;">延伸阅读与专题</h2>
           <div style="display:grid;gap:0.5rem;font-size:0.86rem;">
             {relatedArticles.map((ra) => (
               <a href={`/knowledge/${ra.slug}/`} style="color:var(--rc-purple-deep);font-weight:700;">{ra.title}</a>
             ))}
-            <a href="/faq/" style="color:var(--rc-coral-deep);font-weight:800;">查看 FAQ 常见问题 →</a>
+            <a href="/year/2027/" style="color:var(--rc-coral-deep);font-weight:800;">查看 2027 机场推荐专题 →</a>
+            <a href="/faq/" style="color:var(--rc-purple);font-weight:800;">查看 FAQ 常见问题 →</a>
           </div>
         </div>
       </aside>

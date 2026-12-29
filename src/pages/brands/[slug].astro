@@ -15,9 +15,12 @@ const brandLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: `${brand.zhName}（${brand.enName}）怎么样？套餐价格、线路资料与购买前注意事项`,
+    headline: `${brand.zhName}（${brand.enName}）怎么样？2026–2027 套餐价格、线路资料与选购注意事项`,
+    description: brand.summary,
     dateModified: brand.updatedAt,
-    author: { '@type': 'Organization', name: SITE.zhName },
+    author: { '@type': 'Organization', name: SITE.zhName, url: SITE.url },
+    publisher: { '@type': 'Organization', name: SITE.zhName, url: SITE.url },
+    mainEntityOfPage: `${SITE.url}/brands/${brand.slug}/`,
   },
   ...(brand.faqs.length
     ? [
@@ -36,10 +39,11 @@ const brandLd = [
 ---
 
 <BaseLayout
-  title={`${brand.zhName}怎么样？套餐价格、线路资料与注意事项｜${SITE.zhName}`}
-  description={brand.summary}
+  title={`${brand.zhName}（${brand.enName}）怎么样？套餐价格、线路资料与避坑提示｜${SITE.zhName}`}
+  description={`${brand.zhName}（${brand.enName}）独立品牌档案：${brand.lineType}，月付 ${brand.monthlyPriceText}，支持 ${brand.protocols.join('/')}，含完整套餐表、优缺点分析、客服与核验记录。`}
   canonicalPath={`/brands/${brand.slug}/`}
   jsonLd={brandLd}
+  isArticle={true}
   breadcrumbs={[
     { name: '首页', path: '/' },
     { name: '品牌档案', path: '/brands/' },
@@ -77,7 +81,13 @@ const brandLd = [
             </div>
           </div>
 
-          <a href={brand.officialUrl} data-random-urls={brand.officialUrls ? JSON.stringify(brand.officialUrls) : undefined} target="_blank" rel="noopener noreferrer nofollow" class="rc-btn rc-btn-coral">
+          <a
+            href={brand.officialUrl}
+            data-random-urls={brand.officialUrls ? JSON.stringify(brand.officialUrls) : undefined}
+            target="_blank"
+            rel="nofollow sponsored noopener noreferrer"
+            class="rc-btn rc-btn-coral"
+          >
             前往官方注册入口 ↗
           </a>
         </div>
@@ -115,7 +125,10 @@ const brandLd = [
               <tbody>
                 {brand.plans.map((p) => (
                   <tr>
-                    <td style="font-weight:700;">{p.name}</td>
+                    <td style="font-weight:700;">
+                      {p.name}
+                      {p.note && <div style="font-size:0.76rem;font-weight:500;color:var(--rc-muted);">{p.note}</div>}
+                    </td>
                     <td>{p.billingCycle}</td>
                     <td class="rc-num">{p.priceText}</td>
                     <td class="rc-num">{p.traffic}</td>
@@ -131,17 +144,36 @@ const brandLd = [
             </table>
           </div>
 
-          <h2>第三章：数据核验记录与适用场景建议</h2>
+          <h2>第三章：客观优缺点与适用人群</h2>
+          <p><strong>适用人群参考：</strong>{brand.suitableFor}</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1rem 0 1.4rem;">
+            <div style="background:var(--rc-mint-soft);padding:1rem 1.15rem;border-radius:14px;border:1.5px solid var(--rc-border);">
+              <strong style="display:block;margin-bottom:0.45rem;color:var(--rc-ink);">公开资料亮点</strong>
+              <ul style="margin:0;padding-left:1.15rem;font-size:0.9rem;">
+                {brand.pros.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+            <div style="background:var(--rc-lemon-soft);padding:1rem 1.15rem;border-radius:14px;border:1.5px solid var(--rc-border);">
+              <strong style="display:block;margin-bottom:0.45rem;color:var(--rc-ink);">局限与核对提醒</strong>
+              <ul style="margin:0;padding-left:1.15rem;font-size:0.9rem;">
+                {brand.cons.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          </div>
+
+          <h2>第四章：客服、退款政策与客户端适配核验</h2>
           <ul>
-            <li><strong>核验状态：</strong>{brand.hasUnverifiedFields ? '部分待核实（存在跨源口径差异，下单前请以官方结算页为准）' : '已核实'}（最近核验：{brand.updatedAt}）</li>
+            <li><strong>核验状态：</strong>{brand.hasUnverifiedFields ? '部分待核实（存在跨源口径差异或缺失字段，下单前请以官方结算页为准）' : '全系主力档位已核实'}（最近核验：{brand.updatedAt}）</li>
             <li><strong>官方入口核对：</strong>{brand.urlNote}</li>
+            <li><strong>客服渠道：</strong>{brand.supportChannel}</li>
+            <li><strong>退款政策：</strong>{brand.refundPolicy}</li>
             <li><strong>资料来源：</strong>{brand.sources.join('、')}</li>
-            <li><strong>协议与客户端兼容：</strong>支持 {brand.protocols.join(' / ')} 协议，兼容 {brand.clients.join('、')}；同时在线设备规则：{brand.devices}。</li>
+            <li><strong>协议与客户端兼容：</strong>支持 {brand.protocols.join(' / ')} 协议，兼容 {brand.clients.join('、')}；同时在线设备规则：{brand.devices}。配置教程可参考 <a href="/knowledge/clash-guide/">Clash Verge Rev 入门教程</a> 与 <a href="/knowledge/shadowrocket-guide/">Shadowrocket 配置指南</a>。</li>
             <li><strong>节点覆盖地区：</strong>{brand.regions.join('、')}。</li>
-            <li><strong>理性使用提示：</strong>本站不虚构任何测速延迟或跑分成绩。建议先按月付档位（{brand.monthlyPriceText}）在本地宽带晚高峰（20:00–23:00）验证后再决定是否长期续费；如需横向对比，可前往 <a href="/plans/">套餐价格研究室</a> 或 <a href="/guides/2026-2027-airport-guide/">四步选购方法论</a>。</li>
+            <li><strong>理性使用提示：</strong>本站不虚构任何测速延迟或跑分成绩。建议先按月付档位（{brand.monthlyPriceText}）在本地宽带晚高峰（20:00–23:00）验证后再决定是否长期续费；如需横向对比，可前往 <a href="/year/2027/">2027 机场推荐专题</a>、<a href="/plans/">套餐价格研究室</a> 或 <a href="/guides/2026-2027-airport-guide/">四步选购方法论</a>。</li>
           </ul>
 
-          <h2>第四章：常见问题与选购提示</h2>
+          <h2>第五章：常见问题与选购提示</h2>
           {brand.faqs.map((f) => (
             <details style="margin-bottom:0.7rem;background:var(--rc-cream);padding:0.85rem;border-radius:14px;border:1.5px solid var(--rc-border);">
               <summary style="font-weight:800;cursor:pointer;">{f.q}</summary>
@@ -158,6 +190,7 @@ const brandLd = [
             <div><strong>设备规则：</strong>{brand.devices}</div>
             <div><strong>月付起价：</strong>{brand.monthlyPriceText}</div>
             <div><strong>年付参考：</strong>{brand.annualPriceText}</div>
+            <div><strong>一次性包：</strong>{brand.onetimePriceText}</div>
           </div>
           <div>
             <strong style="font-size:0.85rem;">节点地区：</strong>
@@ -172,6 +205,17 @@ const brandLd = [
               {brand.clients.map((c) => <span class="rc-tag rc-tag-lemon">{c}</span>)}
             </div>
           </div>
+          <a
+            href={brand.officialUrl}
+            data-random-urls={brand.officialUrls ? JSON.stringify(brand.officialUrls) : undefined}
+            target="_blank"
+            rel="nofollow sponsored noopener noreferrer"
+            class="rc-btn rc-btn-coral"
+            style="width:100%;"
+          >
+            前往 {brand.zhName} 官方入口 ↗
+          </a>
+          <a href="/year/2027/" class="rc-btn rc-btn-purple" style="width:100%;">对比 2027 机场推荐榜</a>
           <a href="/brands/" class="rc-btn rc-btn-cream" style="width:100%;">返回 12 家收藏册</a>
         </aside>
       </div>

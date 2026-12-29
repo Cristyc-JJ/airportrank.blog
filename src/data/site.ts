@@ -5,7 +5,7 @@ export const SITE = {
   enName: 'AirportRank',
   titleSuffix: '机场榜 Rank',
   tagline: '2026–2027 机场推荐排行榜与品牌资料对比站',
-  updatedDate: '2026-12-12',
+  updatedDate: '2026-12-29',
   mascotName: '团团 Ranky',
   description:
     '机场榜 Rank（airportrank.blog）是 2026–2027 机场推荐排行榜与品牌资料对比站，持续整理 12 家机场品牌档案、套餐价格对比、线路百科与选购指南。',

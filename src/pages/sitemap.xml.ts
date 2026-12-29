@@ -7,21 +7,21 @@ import { LIFECYCLE_ARTICLES } from '../data/lifecycle';
 
 export const GET: APIRoute = () => {
   const staticEntries: { path: string; lastmod: string }[] = [
-    { path: '/', lastmod: '2026-12-19' },
+    { path: '/', lastmod: SITE.updatedDate },
     { path: '/year/2026/', lastmod: '2026-12-19' },
-    { path: '/year/2027/', lastmod: '2026-12-19' },
-    { path: '/guides/2026-2027-airport-guide/', lastmod: '2026-12-19' },
-    { path: '/rankings/', lastmod: '2026-12-19' },
+    { path: '/year/2027/', lastmod: SITE.updatedDate },
+    { path: '/guides/2026-2027-airport-guide/', lastmod: SITE.updatedDate },
+    { path: '/rankings/', lastmod: SITE.updatedDate },
     { path: '/brands/', lastmod: SITE.updatedDate },
     { path: '/plans/', lastmod: SITE.updatedDate },
-    { path: '/plans/monthly/', lastmod: '2026-12-19' },
+    { path: '/plans/monthly/', lastmod: SITE.updatedDate },
     { path: '/plans/annual/', lastmod: SITE.updatedDate },
-    { path: '/plans/onetime/', lastmod: '2026-12-19' },
+    { path: '/plans/onetime/', lastmod: SITE.updatedDate },
     { path: '/knowledge/', lastmod: SITE.updatedDate },
     { path: '/service-lifecycle/', lastmod: SITE.updatedDate },
-    { path: '/faq/', lastmod: '2026-12-19' },
+    { path: '/faq/', lastmod: SITE.updatedDate },
     { path: '/methodology/', lastmod: '2026-12-19' },
-    { path: '/about/', lastmod: '2026-12-19' },
+    { path: '/about/', lastmod: SITE.updatedDate },
     { path: '/sitemap/', lastmod: '2026-12-19' },
   ];
 

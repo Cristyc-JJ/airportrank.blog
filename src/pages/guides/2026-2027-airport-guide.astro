@@ -7,16 +7,24 @@ const featured = BRANDS.find((b) => b.isFeatured)!;
 
 const guideFaqs = [
   {
-    q: '新手第一次购买机场应该注意什么？',
-    a: '优先确认三点：1）选支持月付的品牌在本地宽带晚高峰（20:00–23:00）实测；2）核对流量倍率是否为 1×；3）确认自己常用客户端（Clash Verge Rev / Mihomo / Shadowrocket）在官方兼容列表内。',
+    q: '新手第一次买机场，最容易踩的三个坑是什么？',
+    a: '第一是冲着低价折扣首单直接买年付，结果晚高峰不合本地宽带胃口；第二是没看流量倍率，把 3× 倍率的 100GB 当成 1× 来买；第三是在搜索引擎广告里下载了来路不明的“魔改 Clash”，既不安全又不支持新协议。',
   },
   {
-    q: '机场年付和月付哪个更适合新用户？',
-    a: '新用户首单强烈建议月付（¥15–¥25 左右）。月付可以将单次试错风险压到最低，确认当地电信/联通/移动三网体验稳定后，再考虑季付或年付。',
+    q: '机场年付和月付哪个更划算？什么时候才适合买年付？',
+    a: '账面上年付折合月均价确实更低（例如边缘节点限时年付 ¥89/年、可信云小包 ¥96/年），但前提是你已经用月付在自己家宽带和手机 5G 的晚高峰稳定跑满至少 1 个月。首次接触任何一家品牌，都应该先月付试错。',
   },
   {
-    q: '机场跑路风险应该如何判断？',
-    a: '没有任何网站能保证某个商家永远不跑路。理性降低风险的方法是：不盲目入手大额多年付、保留官方公告渠道与订单凭证、关注域名变更与客服真伪核验清单，并保留一个不限时流量包作备用。',
+    q: '怎么判断一家机场会不会跑路？有没有绝对安全的品牌？',
+    a: '说实话，没有任何榜单或测评站能替商家担保“永不跑路”。真正靠谱的风控不是听信口头承诺，而是靠自己的配置习惯把损失压到最低：不大额囤多年付、保留官方公告与订单号、把主力月付和一次性不限时备用包分开搭配。',
+  },
+  {
+    q: '为什么同一家机场，朋友用着飞快、我用却经常卡顿？',
+    a: '常见原因是本地运营商跨网路由差异（电信、联通、移动在不同省市连到同一个国内入口机房的表现可能天差地别），或者是客户端误开了全局模式、选到了最拥挤的 01 号节点。可以先用手机热点对照宽带测试定位原因。',
+  },
+  {
+    q: '机场榜 Rank 里的“待核实”是什么意思？会影响正常使用吗？',
+    a: '“待核实”是编辑部对公开信息完整度的标注，表示该品牌在外部参考资料中缺失明确 GB 数、倍率或存在不同时期价格口径差异。购买前点进官方注册页看清实时结算页说明即可，本站坚持不编造未核实数字。',
   },
 ];
 
@@ -24,9 +32,24 @@ const guideLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: '机场怎么选择：2026–2027 四步核验法与选购避坑清单',
-    dateModified: SITE.updatedDate,
-    author: { '@type': 'Organization', name: SITE.zhName },
+    headline: '机场怎么选择？2026–2027 四步核验选购方法论与避坑完全指南',
+    description:
+      '系统拆解机场选购的真实决策顺序：从日常流量估算、首单月付晚高峰实测、1× 流量倍率与年付折算陷阱、IPLC/IEPL/BGP 线路辨析到客户端与售后风险控制。',
+    dateModified: '2026-12-29',
+    author: { '@type': 'Organization', name: SITE.zhName, url: SITE.url },
+    publisher: { '@type': 'Organization', name: SITE.zhName, url: SITE.url },
+    mainEntityOfPage: `${SITE.url}/guides/2026-2027-airport-guide/`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: '2026–2027 机场选购四步核验法',
+    step: [
+      { '@type': 'HowToStep', position: 1, name: '按真实场景估算每月流量需求', text: '根据网页检索、AI 工具、高清视频与多设备同步习惯，将需求归类为轻度（50–100GB）、主力（120–300GB）或低频不限时备用。' },
+      { '@type': 'HowToStep', position: 2, name: '坚持首单月付并在晚高峰本地实测', text: '将首次试错成本控制在 ¥15–¥25 左右，在工作日晚 20:00–23:00 分别使用家庭宽带与手机 5G 验证稳定性。' },
+      { '@type': 'HowToStep', position: 3, name: '核对 1× 倍率、年付折算与待核实项', text: '区分真实月付原价与年付月均价，确认主力节点是否为 1× 扣费，并核查设备并发上限与跨源价差。' },
+      { '@type': 'HowToStep', position: 4, name: '确认正版客户端兼容与售后防失联凭证', text: '核对 Clash Verge Rev、Shadowrocket 等开源/正版客户端兼容协议，下单后留存订单号与官方公告渠道。' },
+    ],
   },
   {
     '@context': 'https://schema.org',
@@ -41,76 +64,128 @@ const guideLd = [
 ---
 
 <BaseLayout
-  title={`机场怎么选择？2026–2027选购方法论与避坑清单｜${SITE.zhName}`}
-  description="机场怎么选择？从真实流量评估、首单月付试错、1×流量倍率核对、IPLC/IEPL线路辨析到跑路风险控制，整理可落地的机场选购方法论与避坑清单。"
+  title={`机场怎么选择？2026–2027四步核验选购方法论与避坑完全指南｜${SITE.zhName}`}
+  description="机场怎么选择不踩坑？从每月真实流量估算、首单月付晚高峰实测、1×倍率与年付折算陷阱、IPLC/IEPL/BGP线路差异到客户端与售后风险控制，一文讲透完整选购方法论。"
   canonicalPath="/guides/2026-2027-airport-guide/"
   jsonLd={guideLd}
   isArticle={true}
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '2026–2027 选购指南', path: '/guides/2026-2027-airport-guide/' },
+  ]}
 >
   <section class="rc-section">
-    <div class="rc-container" style="max-width:900px;">
+    <div class="rc-container" style="max-width:940px;">
       <article class="rc-card-soft rc-prose" style="padding:2.2rem;background:#fffdf9;">
-        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.8rem;">
-          <span class="rc-tag rc-tag-purple">机场选购方法论</span>
-          <span class="rc-tag rc-tag-mint">更新日期：{SITE.updatedDate}</span>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.85rem;">
+          <span class="rc-tag rc-tag-purple">支柱选购方法论</span>
+          <span class="rc-tag rc-tag-mint">更新日期：2026-12-29</span>
+          <span class="rc-tag rc-tag-lemon">阅读约 14 分钟</span>
         </div>
-        <h1 style="margin:0 0 0.85rem;">机场怎么选择：四步核验法与选购避坑清单</h1>
+
+        <h1 style="margin:0 0 0.9rem;">机场怎么选择？2026–2027 四步核验法与避坑完全指南</h1>
+
         <p>
-          <strong>核心结论（Answer First）：</strong>挑选机场最稳妥的顺序不是看宣传图上的“毫秒级延迟”，而是按 <strong>“评估月流量 → 选月付在晚高峰实测 → 核对 1× 倍率与跨源价差 → 确认客户端与售后规则”</strong> 四步执行。对于 2026 与 2027 年的年度品牌整理，可分别查看 <a href="/year/2026/">2026 年度专题</a> 与 <a href="/year/2027/">2027 年度专题</a>。
+          挑机场最让人头疼的地方，其实不是“找不到推荐”，而是“推荐太多、个个都说自己最好”。随便搜一圈，你会看到满屏的“秒开 4K”“全线专线”“低至 5 元起”，真掏钱买回来却发现不是晚高峰转圈，就是扣费倍率暗藏猫腻，或者买完一个月连官网都找不着了。
+        </p>
+        <p>
+          这篇文章不替任何商家喊口号，也不堆砌虚无缥缈的测速跑分，而是把长期整理 12 家品牌档案与售后案例沉淀下来的经验，拆成一套普通人照着做就不会走偏的<strong>四步核验选购法</strong>。如果你已经清楚选购逻辑、只想直接看今年品牌对比，可以同步对照 <a href="/year/2027/">2027 机场推荐年度专题</a> 或 <a href="/year/2026/">2026 年度回顾</a>。
         </p>
 
-        <h2>第一步：按使用场景估算每月真实流量</h2>
+        <h2>第一步：别急着看榜单，先算出自己每月到底用多少流量</h2>
         <p>
-          不同使用习惯对流量的消耗差距很大，购买前先用 7 天手机/电脑实际用量做估算，避免为用不完的大流量包多花钱：
+          很多新手第一次买机场，习惯性地按“越多越好”去选 500GB 甚至 1TB 的大流量包，结果月底一看后台只用了 28GB，剩下九成流量全部清零。反过来，也有人买了 50GB 小包，结果周末连刷两天 4K 视频再同步一次网盘，半个月就耗光了。买之前先按自己的日常习惯对号入座，预算能省下一大截：
         </p>
         <ul>
-          <li><strong>轻度检索与 AI 对话（50GB–100GB/月）：</strong>日常网页查询、学术资料、GitHub 与文字型 AI 工具，入门档位即可满足，可参考快狸（¥15/50GB）、可信云（¥15/60GB）或边缘节点标准档。</li>
-          <li><strong>流媒体与日常办公（120GB–300GB/月）：</strong>含 1080P/4K 视频播放、云盘同步与多设备日常在线，建议关注 120GB–300GB 主力月付档（如边缘节点 ¥22/120GB、光年梯 ¥25/300GB）。</li>
-          <li><strong>低频备用场景（不限时流量包）：</strong>如果已有主力机场，仅需断线备用，一次性不限时流量包比按月扣费更划算，可对比 <a href="/plans/onetime/">不限时流量包汇总表</a>。</li>
+          <li>
+            <strong>轻度检索与 AI 对话（每月 30GB–80GB）：</strong>平时主要用来 Google 搜资料、看技术文档、逛 GitHub、刷文字和图片为主的社交平台，或者日常使用文字对话型 AI 工具。这类场景对流量消耗非常低，选 50GB–100GB 的入门月付档就绰绰有余。可以参考 <a href="/brands/kuaili/">快狸（¥15/50GB）</a>、<a href="/brands/kosing/">可信云（¥15/60GB）</a> 或 <a href="/brands/edgenova/">边缘节点体验小包（¥15/50GB）</a>。
+          </li>
+          <li>
+            <strong>主力办公 + 1080P/4K 流媒体（每月 120GB–300GB）：</strong>每天下班看一两小时 YouTube 或 Netflix 高清视频，同时电脑和手机都挂着客户端，偶尔下载大文件或同步海外云盘。1 小时 1080P 视频大约消耗 1.5GB–2.5GB，4K 视频则在 5GB–7GB 左右。这类主力人群建议直接看 120GB–300GB 档位，例如 <a href="/brands/edgenova/">边缘节点标准档（¥22/120GB，1×倍率）</a>、<a href="/brands/jilianyun/">极连云进阶档（¥32/200GB）</a>、<a href="/brands/lightyear/">光年梯晋级版（¥34/220GB）</a> 或 <a href="/brands/speedworld/">速界极速版（¥25/150GB）</a>。
+          </li>
+          <li>
+            <strong>高频大文件 / 团队多设备（每月 400GB 以上）：</strong>适合长期下载数据集、多设备高强度影音或轻量团队共享，选购时除了看总 GB 数，更要盯紧<strong>同时在线设备数</strong>和<strong>是否限速</strong>，避免流量没用完先触发并发限制。
+          </li>
+          <li>
+            <strong>低频应急与第二备用通道（一次性不限时流量包）：</strong>如果你每月用量不到 15GB，或者手里已经有一家主力机场、只想配一个防断线备胎，按月清零的套餐就不划算，直接看 <a href="/plans/onetime/">一次性不限时流量包榜</a>（目前明确核实收录了边缘节点与极连云的不限时方案）更省心。
+          </li>
         </ul>
 
-        <h2>第二步：首单坚持月付，在本地宽带晚高峰验证</h2>
+        <h2>第二步：首单死守“月付试错”，在晚高峰用本地网络验货</h2>
         <p>
-          电信、联通、移动三大运营商在不同省市的国际出口路由策略差异明显，同一家机场在朋友的联通宽带上流畅，在你的移动宽带晚高峰（20:00–23:00）也可能出现抖动。因此：
+          如果整篇文章你只能记住一句话，请记住这句：<strong>无论一家机场口碑多好、年付打折多狠，你第一次买它都只买一个月。</strong>
+        </p>
+        <p>
+          原因不是怀疑商家，而是国内网络环境本身的客观差异。电信、联通、移动三大运营商在不同省市的国际出口路由、跨网互联质量差别极大。同一家机场，广东电信用户晚上九点丝滑如水，换到北方移动宽带可能每五分钟丢一次包。别人的测速图和好评，只能证明“在他的网络里那一刻好用”，永远替代不了你家里宽带的真实测试。
+        </p>
+        <p>
+          拿到首月订阅后，建议在连续三个工作日的 <strong>20:00–23:00 晚高峰</strong> 做一次真实场景验货：
+        </p>
+        <ol>
+          <li>用家里 Wi-Fi 打开常访问的海外文档、AI 工具和 1080P 视频，看首屏响应干不干脆、拖动进度条会不会长时间转圈；</li>
+          <li>把手机 Wi-Fi 关掉切到 5G 蜂窝网络，用同一条节点再测一次，排除跨网路由问题（原理可参考 <a href="/knowledge/bgp-explained/">BGP 三网接入解析</a>）；</li>
+          <li>刻意避开最拥挤的 01 号节点，多试几条香港、日本、新加坡的中后段序号节点，观察整体节点池的健康度。</li>
+        </ol>
+        <p>
+          花 ¥15–¥25 跑满一个月，如果晚高峰一直稳稳当当，下个月再考虑季付、半年付或年付，心里完全有底；要是不合胃口，到期直接换下一家，试错成本不过一杯奶茶钱。
+        </p>
+
+        <h2>第三步：拆穿价格表里最常见的四个文字陷阱</h2>
+        <p>
+          看懂套餐报价，比盲目比低价重要得多。以下四个坑是新手最容易中招的地方：
         </p>
         <ul>
-          <li>无论某家品牌在榜单上的口碑如何，<strong>首次购买务必选择月付</strong>，把单次试错成本控制在 ¥15–¥25 区间。</li>
-          <li>重点测试时段为工作日晚 20:00–23:00，同时测试家庭 Wi-Fi 与手机 5G 网络切换时的断线重连表现。</li>
-          <li>下单前先核对设备同时在线数限制（例如部分品牌限 3–5 台设备，边缘节点标注不限同时在线设备数）。</li>
+          <li>
+            <strong>陷阱一：拿“年付折算月均价”冒充月付价。</strong>页面大字写着“低至 ¥7.4/月”，点进去才发现必须一次掏 ¥89 买一年，单月买其实要 ¥15 或 ¥22。机场榜 Rank 所有对比表都把月付与年付彻底拆开展示，就是为了防止这种视觉误导。
+          </li>
+          <li>
+            <strong>陷阱二：低价高倍率。</strong>流量倍率（Multiplier）决定了你用 1GB 实际扣除多少套餐额度。比如某机场标称 ¥12/150GB，但好用一点的香港专线节点全标着 3× 倍率，那你的真实可用流量只有 50GB，折合每 GB 成本反而比全系 1× 倍率的 ¥22/120GB 套餐更贵。
+          </li>
+          <li>
+            <strong>陷阱三：把“首单 7 折”当成长期续费价。</strong>很多品牌的新人优惠码或 7 折口径只限首月首单，第二个月续费会按原价结算。如果你打算长期使用，一定要按原价而不是首单折扣价去核算年度预算。
+          </li>
+          <li>
+            <strong>陷阱四：混淆“全线专线”和“混合中转”。</strong>同样写着 IPLC / IEPL，全线节点都走专线和“仅两三条热门节点走专线、其余全是普通公网”在成本和晚高峰体验上完全是两码事。想深入了解线路差异，可以延伸阅读 <a href="/knowledge/iplc-explained/">IPLC 详解</a> 与 <a href="/knowledge/iepl-explained/">IEPL 详解</a>。
+          </li>
         </ul>
 
-        <h2>第三步：核对流量倍率、年付折算陷阱与「待核实」标记</h2>
+        <h2>第四步：核对客户端生态、账号安全与售后边界</h2>
         <p>
-          部分商家宣传“每月 200GB 只需 10 元”，但实际部分高负载节点采用 2× 或 3× 倍率扣费，实际可用流量直接缩水一半以上。此外，还要注意“年付折算月均价”与“真实月付价格”的区别——本站所有对比表均严格拆开展示月付与年付，绝不将年付折算价伪装成月付原价。
+          套餐选得再好，如果客户端不好用、或者遇到扣款/域名问题没人管，体验一样会大打折扣。下单前顺手确认三件事：
         </p>
+        <ul>
+          <li>
+            <strong>优先选支持开源/主流通用客户端的机场：</strong>桌面端认准基于 Mihomo 内核的 <a href="/knowledge/clash-guide/">Clash Verge Rev</a>，iOS 端认准正版 <a href="/knowledge/shadowrocket-guide/">Shadowrocket</a>，Android 端可用 Clash Meta for Android 或 sing-box。尽量避开那些强制要求安装来路不明的闭源“专属客户端”的站点。
+          </li>
+          <li>
+            <strong>保护好订阅链接与订单凭证：</strong>订阅链接等同于你的流量钥匙，切勿发给陌生人或贴进公开群；每次付款后顺手截一张含订单号与时间的账单图留底。
+          </li>
+          <li>
+            <strong>提前了解常见售后与风控场景：</strong>如果日后遇到付款已扣但未开通、重复扣款、优惠码失效、域名更换或者分不清官方 Telegram 客服真伪，本站专门整理了 <a href="/service-lifecycle/">19 篇购买与售后生命周期档案</a> 以及在线到期日计算与工单模板，直接照着排查就行。
+          </li>
+        </ul>
+
+        <h2>关于本站唯一主推与 12 家收录品牌的透明说明</h2>
         <p>
-          在阅读机场榜 Rank 的 12 家品牌档案时，请特别关注标有<strong>「待核实」</strong>的字段：这代表不同公开快照对活动价或流量额度存在口径差异，购买前请务必在官方注册结算页二次确认。
+          为了避免读者把商业展示误当成客观测速第一名，机场榜 Rank 在全站公开声明：<strong>{featured.zhName}（{featured.enName}）</strong> 为本站唯一商业重点推荐品牌（{featured.shortTagline}，标准月付 ¥22/120GB、限时体验小包 ¥15/50GB、限时年付 ¥89/年及永久不限时流量包均已核实）；其余 11 家品牌均按统一字段独立收录，各自在 <a href="/rankings/stable/">稳定</a>、<a href="/rankings/value/">性价比</a>、<a href="/rankings/cheap/">便宜</a>、<a href="/rankings/monthly/">月付</a>、<a href="/rankings/dedicated/">IPLC/IEPL 专线</a> 与 <a href="/rankings/clash/">Clash 兼容</a> 专题中参与横向筛选。<strong>商业重点推荐不等于客观性能排名</strong>，所有缺失或跨源冲突字段均如实标明「待核实」。
         </p>
 
-        <h2>第四步：确认客户端兼容与售后/域名核验规则</h2>
-        <p>
-          目前主流电脑与移动端客户端以 <strong>Clash Verge Rev（Mihomo 内核）、Shadowrocket、v2rayN 与 sing-box</strong> 为主。订阅链接导入前请确认协议支持（Shadowsocks / Trojan / VLESS / Hysteria2），并收藏官方最新公告入口。若遇到付款未到账、域名更换或工单沟通问题，可直接查阅 <a href="/service-lifecycle/">购买与售后生命周期档案（19篇）</a>。
-        </p>
-
-        <h2>编辑部重点推荐与客观资料声明</h2>
-        <p>
-          在本站的公开收录规则中，<strong>{featured.zhName}（{featured.enName}）</strong>为全站唯一商业重点推荐品牌（{featured.shortTagline}），覆盖月付、季付、半年付、年付及不限时流量包；其余 11 家机场均作为普通资料收录。需要明确的是：<strong>商业重点推荐不代表客观性能排名</strong>，所有品牌档案均按统一字段核验展示。
-        </p>
-
-        <h2>常见选购疑问（FAQ）</h2>
-        {guideFaqs.map((f) => (
-          <details style="margin-bottom:0.7rem;background:var(--rc-cream);padding:0.85rem 1rem;border-radius:14px;border:1.5px solid var(--rc-border);">
-            <summary style="font-weight:800;cursor:pointer;">{f.q}</summary>
-            <p style="margin:0.5rem 0 0;font-size:0.9rem;color:#4a4257;">{f.a}</p>
-          </details>
-        ))}
+        <h2>高频选购疑问解答（FAQ）</h2>
+        <div style="display:grid;gap:0.7rem;margin-bottom:1.5rem;">
+          {guideFaqs.map((f) => (
+            <details style="background:var(--rc-cream);padding:0.9rem 1.05rem;border-radius:14px;border:1.5px solid var(--rc-border);">
+              <summary style="font-weight:800;cursor:pointer;">{f.q}</summary>
+              <p style="margin:0.5rem 0 0;font-size:0.92rem;color:#4a4257;">{f.a}</p>
+            </details>
+          ))}
+        </div>
 
         <div style="display:flex;flex-wrap:wrap;gap:0.65rem;margin-top:1.5rem;">
-          <a href="/" class="rc-btn rc-btn-purple">返回机场推荐首页</a>
-          <a href="/year/2026/" class="rc-btn rc-btn-cream">2026 年度专题</a>
-          <a href="/year/2027/" class="rc-btn rc-btn-cream">2027 年度专题</a>
-          <a href="/plans/" class="rc-btn rc-btn-cream">套餐价格计算器</a>
-          <a href="/brands/edgenova/" class="rc-btn rc-btn-coral">查看边缘节点档案</a>
+          <a href="/" class="rc-btn rc-btn-purple">返回机场推荐总榜首页</a>
+          <a href="/year/2027/" class="rc-btn rc-btn-coral">查看 2027 机场推荐专题</a>
+          <a href="/plans/" class="rc-btn rc-btn-cream">打开套餐价格筛选器</a>
+          <a href="/brands/edgenova/" class="rc-btn rc-btn-cream">查看边缘节点完整档案</a>
+          <a href="/service-lifecycle/" class="rc-btn rc-btn-cream">购买与售后档案（19 篇）</a>
         </div>
       </article>
     </div>

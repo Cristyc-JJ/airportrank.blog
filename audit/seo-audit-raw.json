@@ -3,6 +3,7 @@
     "totalPages": 63,
     "sitemapUrlCount": 62,
     "uniqueSitemapLastmods": [
+      "2026-12-29",
       "2026-12-19",
       "2026-12-12"
     ],
@@ -16,144 +17,21 @@
     "jsonLdErrors": [],
     "thinPagesUnder1000Chars": [
       {
-        "url": "/about/",
-        "chars": 609
-      },
-      {
-        "url": "/knowledge/bgp-explained/",
-        "chars": 649
-      },
-      {
-        "url": "/knowledge/clash-guide/",
-        "chars": 858
-      },
-      {
-        "url": "/knowledge/how-to-choose-nodes/",
-        "chars": 633
-      },
-      {
-        "url": "/knowledge/iepl-explained/",
-        "chars": 752
-      },
-      {
-        "url": "/knowledge/",
-        "chars": 807
-      },
-      {
-        "url": "/knowledge/iplc-explained/",
-        "chars": 922
-      },
-      {
-        "url": "/knowledge/peak-hour-lag/",
-        "chars": 608
-      },
-      {
-        "url": "/knowledge/shadowrocket-guide/",
-        "chars": 680
-      },
-      {
-        "url": "/knowledge/subscription-failed/",
-        "chars": 629
-      },
-      {
-        "url": "/plans/annual/",
-        "chars": 818
-      },
-      {
-        "url": "/plans/monthly/",
-        "chars": 895
-      },
-      {
-        "url": "/plans/onetime/",
-        "chars": 518
-      },
-      {
-        "url": "/rankings/",
-        "chars": 468
-      },
-      {
-        "url": "/service-lifecycle/abnormal-login-response/",
-        "chars": 925
-      },
-      {
-        "url": "/service-lifecycle/account-deletion-checklist/",
-        "chars": 837
-      },
-      {
-        "url": "/service-lifecycle/announcement-vs-support-conflict/",
-        "chars": 868
-      },
-      {
-        "url": "/service-lifecycle/auto-renewal-check/",
-        "chars": 921
-      },
-      {
         "url": "/service-lifecycle/brand-rebrand-verification/",
-        "chars": 799
-      },
-      {
-        "url": "/service-lifecycle/change-account-email-prep/",
-        "chars": 860
-      },
-      {
-        "url": "/service-lifecycle/domain-change-verification/",
-        "chars": 950
-      },
-      {
-        "url": "/service-lifecycle/duplicate-charge-check/",
-        "chars": 999
-      },
-      {
-        "url": "/service-lifecycle/expired-plan-account-status/",
-        "chars": 847
-      },
-      {
-        "url": "/service-lifecycle/order-account-subscription-link/",
-        "chars": 926
-      },
-      {
-        "url": "/service-lifecycle/payment-currency-mismatch/",
-        "chars": 970
-      },
-      {
-        "url": "/service-lifecycle/plan-dates-calculation/",
-        "chars": 975
+        "chars": 964
       },
       {
         "url": "/service-lifecycle/plan-downgrade-timing/",
-        "chars": 831
-      },
-      {
-        "url": "/service-lifecycle/promo-code-invalid/",
-        "chars": 954
-      },
-      {
-        "url": "/service-lifecycle/refund-materials-and-limits/",
-        "chars": 914
+        "chars": 996
       },
       {
         "url": "/service-lifecycle/registration-paused-existing-users/",
-        "chars": 829
-      },
-      {
-        "url": "/service-lifecycle/support-ticket-template/",
-        "chars": 906
+        "chars": 994
       }
     ],
     "lowInlinkPagesUnder3": [],
     "missingAltImgs": [],
-    "highSimilarityPairs": [
-      {
-        "a": "/brands/huanqiuti/",
-        "b": "/brands/shandianshu/",
-        "similarity": 0.375
-      },
-      {
-        "a": "/brands/huanqiuti/",
-        "b": "/brands/yunjiexian/",
-        "similarity": 0.286
-      }
-    ],
+    "highSimilarityPairs": [],
     "cannibalizationSummary": {
       "机场推荐": [
         "/",
@@ -210,10 +88,10 @@
     },
     {
       "urlPath": "/about/",
-      "title": "关于机场榜 Rank：资料整理方法、收录规则与纠错方式｜机场榜 Rank",
+      "title": "关于机场榜 Rank：编辑原则、资料核验标准与收录规则｜机场榜 Rank",
       "titleLen": 36,
-      "desc": "了解机场榜 Rank（airportrank.blog）的内容定位、资料整理方法、12 家品牌收录规则与纠错方式。",
-      "descLen": 57,
+      "desc": "了解机场榜 Rank（airportrank.blog）的站点定位、12 家品牌公开档案核验流程、商业主推透明声明、待核实字段原则以及内容纠错更新机制。",
+      "descLen": 76,
       "canonical": "https://airportrank.blog/about/",
       "expectedCanonical": "https://airportrank.blog/about/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -225,7 +103,7 @@
       "h1": "关于机场榜 Rank（AirportRank）",
       "h2Count": 4,
       "h3Count": 3,
-      "chars": 609,
+      "chars": 1076,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
@@ -240,10 +118,10 @@
     },
     {
       "urlPath": "/brands/dalaoyun/",
-      "title": "大佬云怎么样？套餐价格、线路资料与注意事项｜机场榜 Rank",
-      "titleLen": 30,
-      "desc": "普通收录品牌。资料标注为多线 IEPL 起步方案，7 折起步价为 ¥16.1/月（原价 ¥23），具体流量与长周期套餐待核实。",
-      "descLen": 63,
+      "title": "大佬云（DaLaoYun）怎么样？套餐价格、线路资料与避坑提示｜机场榜 Rank",
+      "titleLen": 40,
+      "desc": "大佬云（DaLaoYun）独立品牌档案：多线 IEPL（资料标注），月付 ¥16.1/月起（原价 ¥23，7折口径），支持 Shadowsocks/Trojan，含完整套餐表、优缺点分析、客服与核验记录。",
+      "descLen": 102,
       "canonical": "https://airportrank.blog/brands/dalaoyun/",
       "expectedCanonical": "https://airportrank.blog/brands/dalaoyun/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -253,13 +131,13 @@
       "lang": "zh-CN",
       "h1Count": 1,
       "h1": "大佬云（DaLaoYun）套餐价格、线路资料与注意事项",
-      "h2Count": 5,
+      "h2Count": 6,
       "h3Count": 3,
-      "chars": 1052,
+      "chars": 1718,
       "imgCount": 1,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 25,
+      "outLinkCount": 27,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -268,14 +146,14 @@
         "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 26
+      "inLinks": 29
     },
     {
       "urlPath": "/brands/edgenova/",
-      "title": "边缘节点怎么样？套餐价格、线路资料与注意事项｜机场榜 Rank",
-      "titleLen": 31,
-      "desc": "机场榜 Rank 全站唯一主推品牌。公开资料显示其主打全线 IPLC 专线架构、全系 1× 流量倍率与不限同时在线设备数，覆盖月付、季付、半年付、年付及永久不限时流量包。",
-      "descLen": 85,
+      "title": "边缘节点（EdgeNova）怎么样？套餐价格、线路资料与避坑提示｜机场榜 Rank",
+      "titleLen": 41,
+      "desc": "边缘节点（EdgeNova）独立品牌档案：全线 IPLC 专线，月付 ¥22/月起（体验小包 ¥15/月；优惠码 xk808 折后约 ¥17.6），支持 Shadowsocks/Trojan/V2Ray，含完整套餐表、优缺点分析、客服与核验记录。",
+      "descLen": 123,
       "canonical": "https://airportrank.blog/brands/edgenova/",
       "expectedCanonical": "https://airportrank.blog/brands/edgenova/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -285,13 +163,13 @@
       "lang": "zh-CN",
       "h1Count": 1,
       "h1": "边缘节点（EdgeNova）套餐价格、线路资料与注意事项",
-      "h2Count": 5,
+      "h2Count": 6,
       "h3Count": 3,
-      "chars": 1747,
+      "chars": 2762,
       "imgCount": 1,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 25,
+      "outLinkCount": 27,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -300,14 +178,14 @@
         "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 318
+      "inLinks": 325
     },
     {
       "urlPath": "/brands/huanqiuti/",
-      "title": "环球梯怎么样？套餐价格、线路资料与注意事项｜机场榜 Rank",
-      "titleLen": 30,
-      "desc": "普通收录品牌。资料标注采用 BGP + IEPL 入门架构，7 折起步价为 ¥15.4/月（原价 ¥22），具体流量与长周期价格待核实。",
-      "descLen": 68,
+      "title": "环球梯（HuanQiuTi）怎么样？套餐价格、线路资料与避坑提示｜机场榜 Rank",
+      "titleLen": 41,
+      "desc": "环球梯（HuanQiuTi）独立品牌档案：BGP + IEPL（资料标注），月付 ¥15.4/月起（原价 ¥22，7折口径），支持 Shadowsocks/Trojan，含完整套餐表、优缺点分析、客服与核验记录。",
+      "descLen": 106,
       "canonical": "https://airportrank.blog/brands/huanqiuti/",
       "expectedCanonical": "https://airportrank.blog/brands/huanqiuti/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -317,13 +195,13 @@
       "lang": "zh-CN",
       "h1Count": 1,
       "h1": "环球梯（HuanQiuTi）套餐价格、线路资料与注意事项",
-      "h2Count": 5,
+      "h2Count": 6,
       "h3Count": 3,
-      "chars": 1054,
+      "chars": 1758,
       "imgCount": 1,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 25,
+      "outLinkCount": 27,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -332,7 +210,7 @@
         "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 26
+      "inLinks": 29
     },
     {
       "urlPath": "/brands/",
@@ -351,7 +229,7 @@
       "h1": "12 家机场品牌评测与档案目录",
       "h2Count": 1,
       "h3Count": 4,
-      "chars": 1523,
+      "chars": 1542,
       "imgCount": 12,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
@@ -362,14 +240,14 @@
         "BreadcrumbList"
       ],
       "ldErrors": 0,
-      "inLinks": 394
+      "inLinks": 395
     },
     {
       "urlPath": "/brands/jilianyun/",
-      "title": "极连云怎么样？套餐价格、线路资料与注意事项｜机场榜 Rank",
-      "titleLen": 30,
-      "desc": "普通收录品牌。资料显示极连云提供 ¥18/月（100GB）起的四档月付套餐，并配备 ¥96/年限时体验年付以及 ¥399/600GB 不限时流量包。",
-      "descLen": 74,
+      "title": "极连云（JilianCloud）怎么样？套餐价格、线路资料与避坑提示｜机场榜 Rank",
+      "titleLen": 43,
+      "desc": "极连云（JilianCloud）独立品牌档案：IEPL 专线（资料标注），月付 ¥18/月起（100GB），支持 V2Ray/Trojan/Shadowsocks，含完整套餐表、优缺点分析、客服与核验记录。",
+      "descLen": 103,
       "canonical": "https://airportrank.blog/brands/jilianyun/",
       "expectedCanonical": "https://airportrank.blog/brands/jilianyun/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -379,13 +257,13 @@
       "lang": "zh-CN",
       "h1Count": 1,
       "h1": "极连云（JilianCloud）套餐价格、线路资料与注意事项",
-      "h2Count": 5,
+      "h2Count": 6,
       "h3Count": 3,
-      "chars": 1206,
+      "chars": 1833,
       "imgCount": 1,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 25,
+      "outLinkCount": 27,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -394,14 +272,14 @@
         "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 169
+      "inLinks": 173
     },
     {
       "urlPath": "/brands/kosing/",
-      "title": "可信云怎么样？套餐价格、线路资料与注意事项｜机场榜 Rank",
-      "titleLen": 30,
-      "desc": "普通收录品牌。可信云提供 ¥15/月（60GB）与 ¥96/年（60GB/月）两档小流量入门方案，同时向上覆盖 150GB–600GB 月付档。",
-      "descLen": 72,
+      "title": "可信云（Kosing Cloud）怎么样？套餐价格、线路资料与避坑提示｜机场榜 Rank",
+      "titleLen": 44,
+      "desc": "可信云（Kosing Cloud）独立品牌档案：中转 / 多线架构（资料标注），月付 ¥15/月起（60GB），支持 VLESS/Trojan，含完整套餐表、优缺点分析、客服与核验记录。",
+      "descLen": 93,
       "canonical": "https://airportrank.blog/brands/kosing/",
       "expectedCanonical": "https://airportrank.blog/brands/kosing/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -411,13 +289,13 @@
       "lang": "zh-CN",
       "h1Count": 1,
       "h1": "可信云（Kosing Cloud）套餐价格、线路资料与注意事项",
-      "h2Count": 5,
+      "h2Count": 6,
       "h3Count": 3,
-      "chars": 1102,
+      "chars": 1676,
       "imgCount": 1,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 25,
+      "outLinkCount": 27,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -426,14 +304,14 @@
         "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 31
+      "inLinks": 34
     },
     {
       "urlPath": "/brands/kuaili/",
-      "title": "快狸怎么样？套餐价格、线路资料与注意事项｜机场榜 Rank",
-      "titleLen": 29,
-      "desc": "普通收录品牌。快狸以低门槛月付为特点，提供 ¥15（50GB）、¥22（100GB）、¥35（250GB）与 ¥95（500GB）四档月付方案。",
-      "descLen": 72,
+      "title": "快狸（KuaiLi）怎么样？套餐价格、线路资料与避坑提示｜机场榜 Rank",
+      "titleLen": 37,
+      "desc": "快狸（KuaiLi）独立品牌档案：中转 / 优化线路（资料标注），月付 ¥15/月起（50GB），支持 V2Ray/Shadowsocks，含完整套餐表、优缺点分析、客服与核验记录。",
+      "descLen": 91,
       "canonical": "https://airportrank.blog/brands/kuaili/",
       "expectedCanonical": "https://airportrank.blog/brands/kuaili/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -443,13 +321,13 @@
       "lang": "zh-CN",
       "h1Count": 1,
       "h1": "快狸（KuaiLi）套餐价格、线路资料与注意事项",
-      "h2Count": 5,
+      "h2Count": 6,
       "h3Count": 3,
-      "chars": 1072,
+      "chars": 1556,
       "imgCount": 1,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 25,
+      "outLinkCount": 27,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -458,14 +336,14 @@
         "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 31
+      "inLinks": 34
     },
     {
       "urlPath": "/brands/lightyear/",
-      "title": "光年梯怎么样？套餐价格、线路资料与注意事项｜机场榜 Rank",
-      "titleLen": 30,
-      "desc": "普通收录品牌。光年梯公开资料覆盖 ¥18/月（110GB）至 ¥130/月（900GB）四档月付、¥89 限时年付，并支持 VLESS 与 Hysteria2 等较新协议。",
-      "descLen": 86,
+      "title": "光年梯（Lightyear）怎么样？套餐价格、线路资料与避坑提示｜机场榜 Rank",
+      "titleLen": 41,
+      "desc": "光年梯（Lightyear）独立品牌档案：多线融合 / 专线（资料标注），月付 ¥18/月起（110GB），支持 VLESS/Trojan/Hysteria2，含完整套餐表、优缺点分析、客服与核验记录。",
+      "descLen": 101,
       "canonical": "https://airportrank.blog/brands/lightyear/",
       "expectedCanonical": "https://airportrank.blog/brands/lightyear/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -475,13 +353,13 @@
       "lang": "zh-CN",
       "h1Count": 1,
       "h1": "光年梯（Lightyear）套餐价格、线路资料与注意事项",
-      "h2Count": 5,
+      "h2Count": 6,
       "h3Count": 3,
-      "chars": 1220,
+      "chars": 1893,
       "imgCount": 1,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 25,
+      "outLinkCount": 27,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -490,14 +368,14 @@
         "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 169
+      "inLinks": 172
     },
     {
       "urlPath": "/brands/liulianyun/",
-      "title": "榴莲云怎么样？套餐价格、线路资料与注意事项｜机场榜 Rank",
-      "titleLen": 30,
-      "desc": "普通收录品牌。资料标注为 IPLC / IEPL 组合方案，7 折起步价为 ¥16.8/月（原价 ¥24），入口按要求保留原始 HTTP 地址。",
-      "descLen": 72,
+      "title": "榴莲云（LiuLianYun）怎么样？套餐价格、线路资料与避坑提示｜机场榜 Rank",
+      "titleLen": 42,
+      "desc": "榴莲云（LiuLianYun）独立品牌档案：IPLC / IEPL 组合（资料标注），月付 ¥16.8/月起（原价 ¥24，7折口径），支持 Shadowsocks/Trojan，含完整套餐表、优缺点分析、客服与核验记录。",
+      "descLen": 111,
       "canonical": "https://airportrank.blog/brands/liulianyun/",
       "expectedCanonical": "https://airportrank.blog/brands/liulianyun/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -507,13 +385,13 @@
       "lang": "zh-CN",
       "h1Count": 1,
       "h1": "榴莲云（LiuLianYun）套餐价格、线路资料与注意事项",
-      "h2Count": 5,
+      "h2Count": 6,
       "h3Count": 3,
-      "chars": 1101,
+      "chars": 1581,
       "imgCount": 1,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 25,
+      "outLinkCount": 27,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -522,14 +400,14 @@
         "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 26
+      "inLinks": 29
     },
     {
       "urlPath": "/brands/shandianshu/",
-      "title": "闪电鼠怎么样？套餐价格、线路资料与注意事项｜机场榜 Rank",
-      "titleLen": 30,
-      "desc": "普通收录品牌。资料标注为 IEPL 双入口主线档，7 折起步价为 ¥15.4/月（原价 ¥22），详细流量档位待核实。",
-      "descLen": 59,
+      "title": "闪电鼠（ShanDianShu）怎么样？套餐价格、线路资料与避坑提示｜机场榜 Rank",
+      "titleLen": 43,
+      "desc": "闪电鼠（ShanDianShu）独立品牌档案：IEPL 双入口（资料标注），月付 ¥15.4/月起（原价 ¥22，7折口径），支持 Shadowsocks/Trojan，含完整套餐表、优缺点分析、客服与核验记录。",
+      "descLen": 106,
       "canonical": "https://airportrank.blog/brands/shandianshu/",
       "expectedCanonical": "https://airportrank.blog/brands/shandianshu/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -539,13 +417,13 @@
       "lang": "zh-CN",
       "h1Count": 1,
       "h1": "闪电鼠（ShanDianShu）套餐价格、线路资料与注意事项",
-      "h2Count": 5,
+      "h2Count": 6,
       "h3Count": 3,
-      "chars": 1006,
+      "chars": 1711,
       "imgCount": 1,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 25,
+      "outLinkCount": 27,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -554,14 +432,14 @@
         "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 26
+      "inLinks": 29
     },
     {
       "urlPath": "/brands/shenxing/",
-      "title": "神行加速怎么样？套餐价格、线路资料与注意事项｜机场榜 Rank",
-      "titleLen": 31,
-      "desc": "普通收录品牌。资料标注为 IEPL 智能选路方案，7 折起步价为 ¥16.1/月（原价 ¥23），具体流量与长周期价格待核实。",
-      "descLen": 63,
+      "title": "神行加速（ShenXing）怎么样？套餐价格、线路资料与避坑提示｜机场榜 Rank",
+      "titleLen": 41,
+      "desc": "神行加速（ShenXing）独立品牌档案：IEPL 智能选路（资料标注），月付 ¥16.1/月起（原价 ¥23，7折口径），支持 Shadowsocks/Trojan，含完整套餐表、优缺点分析、客服与核验记录。",
+      "descLen": 105,
       "canonical": "https://airportrank.blog/brands/shenxing/",
       "expectedCanonical": "https://airportrank.blog/brands/shenxing/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -571,13 +449,13 @@
       "lang": "zh-CN",
       "h1Count": 1,
       "h1": "神行加速（ShenXing）套餐价格、线路资料与注意事项",
-      "h2Count": 5,
+      "h2Count": 6,
       "h3Count": 3,
-      "chars": 1052,
+      "chars": 1503,
       "imgCount": 1,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 25,
+      "outLinkCount": 27,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -586,14 +464,14 @@
         "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 26
+      "inLinks": 29
     },
     {
       "urlPath": "/brands/speedworld/",
-      "title": "速界怎么样？套餐价格、线路资料与注意事项｜机场榜 Rank",
-      "titleLen": 29,
-      "desc": "普通收录品牌。速界的月付、季付、半年付、年付价格体系在参考资料中较为完整，常规起步档为 ¥25/月（150GB），另有活动起步 ¥15 口径待核实。",
-      "descLen": 74,
+      "title": "速界（SpeedWorld）怎么样？套餐价格、线路资料与避坑提示｜机场榜 Rank",
+      "titleLen": 41,
+      "desc": "速界（SpeedWorld）独立品牌档案：多线中转 / 专线（资料标注），月付 ¥25/月起（150GB；活动起步 ¥15 待核实），支持 V2Ray/Trojan，含完整套餐表、优缺点分析、客服与核验记录。",
+      "descLen": 104,
       "canonical": "https://airportrank.blog/brands/speedworld/",
       "expectedCanonical": "https://airportrank.blog/brands/speedworld/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -603,13 +481,13 @@
       "lang": "zh-CN",
       "h1Count": 1,
       "h1": "速界（SpeedWorld）套餐价格、线路资料与注意事项",
-      "h2Count": 5,
+      "h2Count": 6,
       "h3Count": 3,
-      "chars": 1186,
+      "chars": 1708,
       "imgCount": 1,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 25,
+      "outLinkCount": 27,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -618,14 +496,14 @@
         "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 28
+      "inLinks": 40
     },
     {
       "urlPath": "/brands/yunjiexian/",
-      "title": "云界线怎么样？套餐价格、线路资料与注意事项｜机场榜 Rank",
-      "titleLen": 30,
-      "desc": "普通收录品牌。资料标注为 IEPL 专线架构，7 折活动起步口径为 ¥15.4/月（原价 ¥22），具体流量额度与长周期价格待核实。",
-      "descLen": 66,
+      "title": "云界线（YunJieXian）怎么样？套餐价格、线路资料与避坑提示｜机场榜 Rank",
+      "titleLen": 42,
+      "desc": "云界线（YunJieXian）独立品牌档案：IEPL 专线（资料标注），月付 ¥15.4/月起（原价 ¥22，7折口径），支持 Shadowsocks/Trojan，含完整套餐表、优缺点分析、客服与核验记录。",
+      "descLen": 104,
       "canonical": "https://airportrank.blog/brands/yunjiexian/",
       "expectedCanonical": "https://airportrank.blog/brands/yunjiexian/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -635,13 +513,13 @@
       "lang": "zh-CN",
       "h1Count": 1,
       "h1": "云界线（YunJieXian）套餐价格、线路资料与注意事项",
-      "h2Count": 5,
+      "h2Count": 6,
       "h3Count": 3,
-      "chars": 1108,
+      "chars": 1834,
       "imgCount": 1,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 25,
+      "outLinkCount": 27,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -650,7 +528,7 @@
         "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 26
+      "inLinks": 29
     },
     {
       "urlPath": "/faq/",
@@ -669,7 +547,7 @@
       "h1": "机场选购与使用常见问题（FAQ）",
       "h2Count": 5,
       "h3Count": 3,
-      "chars": 1290,
+      "chars": 1365,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
@@ -685,10 +563,10 @@
     },
     {
       "urlPath": "/guides/2026-2027-airport-guide/",
-      "title": "机场怎么选择？2026–2027选购方法论与避坑清单｜机场榜 Rank",
-      "titleLen": 35,
-      "desc": "机场怎么选择？从真实流量评估、首单月付试错、1×流量倍率核对、IPLC/IEPL线路辨析到跑路风险控制，整理可落地的机场选购方法论与避坑清单。",
-      "descLen": 71,
+      "title": "机场怎么选择？2026–2027四步核验选购方法论与避坑完全指南｜机场榜 Rank",
+      "titleLen": 41,
+      "desc": "机场怎么选择不踩坑？从每月真实流量估算、首单月付晚高峰实测、1×倍率与年付折算陷阱、IPLC/IEPL/BGP线路差异到客户端与售后风险控制，一文讲透完整选购方法论。",
+      "descLen": 83,
       "canonical": "https://airportrank.blog/guides/2026-2027-airport-guide/",
       "expectedCanonical": "https://airportrank.blog/guides/2026-2027-airport-guide/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -697,23 +575,24 @@
       "twitterCard": true,
       "lang": "zh-CN",
       "h1Count": 1,
-      "h1": "机场怎么选择：四步核验法与选购避坑清单",
+      "h1": "机场怎么选择？2026–2027 四步核验法与避坑完全指南",
       "h2Count": 6,
       "h3Count": 3,
-      "chars": 1832,
+      "chars": 3671,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 26,
+      "outLinkCount": 34,
       "ldTypes": [
         "Organization",
         "WebSite",
         "BreadcrumbList",
         "Article",
+        "HowTo",
         "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 205
+      "inLinks": 225
     },
     {
       "urlPath": "/",
@@ -732,7 +611,7 @@
       "h1": "机场推荐：2026–2027年度机场排行榜与品牌评测",
       "h2Count": 12,
       "h3Count": 19,
-      "chars": 8633,
+      "chars": 9651,
       "imgCount": 25,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
@@ -749,10 +628,10 @@
     },
     {
       "urlPath": "/knowledge/bgp-explained/",
-      "title": "BGP 是什么？三网接入优化为什么重要｜机场榜 Rank",
-      "titleLen": 28,
-      "desc": "理解国内电信、联通、移动不同宽带访问同一入口时，BGP 多线带来的接入差异。",
-      "descLen": 38,
+      "title": "BGP 是什么？为什么同一家机场，电信、联通、移动体验差这么多？｜机场榜 Rank",
+      "titleLen": 41,
+      "desc": "解释 BGP 多线接入在机场入口侧的真实作用：为什么朋友用着飞快的机场你用却晚高峰丢包？教你用宽带与 5G 对照法 3 分钟定位跨网瓶颈。",
+      "descLen": 69,
       "canonical": "https://airportrank.blog/knowledge/bgp-explained/",
       "expectedCanonical": "https://airportrank.blog/knowledge/bgp-explained/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -761,29 +640,30 @@
       "twitterCard": true,
       "lang": "zh-CN",
       "h1Count": 1,
-      "h1": "BGP 是什么？三网接入优化为什么重要",
-      "h2Count": 5,
+      "h1": "BGP 是什么？为什么同一家机场，电信、联通、移动体验差这么多？",
+      "h2Count": 9,
       "h3Count": 3,
-      "chars": 649,
+      "chars": 2607,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 31,
       "ldTypes": [
         "Organization",
         "WebSite",
         "BreadcrumbList",
-        "Article"
+        "Article",
+        "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 11
+      "inLinks": 14
     },
     {
       "urlPath": "/knowledge/clash-guide/",
-      "title": "Clash 是什么？Clash Verge Rev 与 Mihomo 新手入门｜机场榜 Rank",
-      "titleLen": 48,
-      "desc": "理清 Clash 生态现状，掌握订阅导入、规则模式与系统代理的正确开启步骤。",
-      "descLen": 38,
+      "title": "Clash 是什么？2026–2027 Clash Verge Rev 与 Mihomo 上手配置与避坑指南｜机场榜 Rank",
+      "titleLen": 63,
+      "desc": "理清原 Clash 停更后的桌面客户端现状，从正版下载、导入订阅、规则分流、系统代理与 TUN 模式区别，到常见 YAML 报错与流量偷跑排查，手把手带你配好 Clash Verge Rev。",
+      "descLen": 96,
       "canonical": "https://airportrank.blog/knowledge/clash-guide/",
       "expectedCanonical": "https://airportrank.blog/knowledge/clash-guide/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -792,29 +672,31 @@
       "twitterCard": true,
       "lang": "zh-CN",
       "h1Count": 1,
-      "h1": "Clash 是什么？Clash Verge Rev 与 Mihomo 新手入门",
-      "h2Count": 6,
+      "h1": "Clash 是什么？2026–2027 Clash Verge Rev 与 Mihomo 上手配置与避坑指南",
+      "h2Count": 9,
       "h3Count": 3,
-      "chars": 858,
+      "chars": 3892,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 29,
+      "outLinkCount": 31,
       "ldTypes": [
         "Organization",
         "WebSite",
         "BreadcrumbList",
-        "Article"
+        "Article",
+        "HowTo",
+        "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 8
+      "inLinks": 49
     },
     {
       "urlPath": "/knowledge/how-to-choose-nodes/",
-      "title": "机场节点怎么选？香港、日本、新加坡、美国地区分工｜机场榜 Rank",
-      "titleLen": 33,
-      "desc": "根据日常检索、流媒体解锁与 AI 工具需求，合理挑选延迟与归属地更匹配的节点。",
-      "descLen": 39,
+      "title": "机场节点怎么选？香港、台湾、日本、新加坡、美国地区真实分工与避坑指南｜机场榜 Rank",
+      "titleLen": 43,
+      "desc": "别再盲目盯着最低延迟选香港 01！按日常检索、AI 工具、流媒体解锁、开发文档与低倍率避堵五大真实场景，拆解各地区节点的分工逻辑与手动挑点技巧。",
+      "descLen": 72,
       "canonical": "https://airportrank.blog/knowledge/how-to-choose-nodes/",
       "expectedCanonical": "https://airportrank.blog/knowledge/how-to-choose-nodes/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -823,29 +705,30 @@
       "twitterCard": true,
       "lang": "zh-CN",
       "h1Count": 1,
-      "h1": "机场节点怎么选？香港、日本、新加坡、美国地区分工",
-      "h2Count": 5,
+      "h1": "机场节点怎么选？香港、台湾、日本、新加坡、美国地区真实分工与避坑指南",
+      "h2Count": 8,
       "h3Count": 3,
-      "chars": 633,
+      "chars": 2448,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 31,
       "ldTypes": [
         "Organization",
         "WebSite",
         "BreadcrumbList",
-        "Article"
+        "Article",
+        "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 4
+      "inLinks": 5
     },
     {
       "urlPath": "/knowledge/iepl-explained/",
-      "title": "IEPL 是什么？与 IPLC、普通中转有哪些差异｜机场榜 Rank",
-      "titleLen": 34,
-      "desc": "梳理 IEPL 以太网专线在机场宣传中的常见含义，以及双入口、多线 IEPL 的阅读方法。",
-      "descLen": 45,
+      "title": "IEPL 是什么？和 IPLC、普通中转到底有什么区别，选机场怎么看？｜机场榜 Rank",
+      "titleLen": 44,
+      "desc": "把 IEPL 国际以太网专线讲明白：从二层传输机制到“双入口”“BGP + IEPL”的实际意义，帮你分清 IPLC、IEPL 与公网中转的选购边界，避免被营销名词绕晕。",
+      "descLen": 85,
       "canonical": "https://airportrank.blog/knowledge/iepl-explained/",
       "expectedCanonical": "https://airportrank.blog/knowledge/iepl-explained/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -854,22 +737,23 @@
       "twitterCard": true,
       "lang": "zh-CN",
       "h1Count": 1,
-      "h1": "IEPL 是什么？与 IPLC、普通中转有哪些差异",
-      "h2Count": 5,
+      "h1": "IEPL 是什么？和 IPLC、普通中转到底有什么区别，选机场怎么看？",
+      "h2Count": 8,
       "h3Count": 3,
-      "chars": 752,
+      "chars": 3060,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 30,
       "ldTypes": [
         "Organization",
         "WebSite",
         "BreadcrumbList",
-        "Article"
+        "Article",
+        "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 11
+      "inLinks": 15
     },
     {
       "urlPath": "/knowledge/",
@@ -888,7 +772,7 @@
       "h1": "机场知识库与教程中心",
       "h2Count": 8,
       "h3Count": 3,
-      "chars": 807,
+      "chars": 1264,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
@@ -903,10 +787,10 @@
     },
     {
       "urlPath": "/knowledge/iplc-explained/",
-      "title": "IPLC 是什么？专线架构特点与机场选购核对点｜机场榜 Rank",
-      "titleLen": 32,
-      "desc": "用通俗语言拆解 IPLC 跨境专线的传输特点、适用场景与选购时的理性核对点。",
-      "descLen": 38,
+      "title": "IPLC 是什么？专线架构特点、真实成本与机场选购核对清单｜机场榜 Rank",
+      "titleLen": 38,
+      "desc": "拆解 IPLC 国际私用出租线路的底层传输路径，说清它和普通公网中转在晚高峰、延迟波动、流量倍率与月付成本上的真实差别，并附一套下单前就能直接对照的核验清单。",
+      "descLen": 79,
       "canonical": "https://airportrank.blog/knowledge/iplc-explained/",
       "expectedCanonical": "https://airportrank.blog/knowledge/iplc-explained/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -915,29 +799,30 @@
       "twitterCard": true,
       "lang": "zh-CN",
       "h1Count": 1,
-      "h1": "IPLC 是什么？专线架构特点与机场选购核对点",
-      "h2Count": 6,
+      "h1": "IPLC 是什么？专线架构特点、真实成本与机场选购核对清单",
+      "h2Count": 9,
       "h3Count": 3,
-      "chars": 922,
+      "chars": 3766,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 30,
       "ldTypes": [
         "Organization",
         "WebSite",
         "BreadcrumbList",
-        "Article"
+        "Article",
+        "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 11
+      "inLinks": 13
     },
     {
       "urlPath": "/knowledge/peak-hour-lag/",
-      "title": "晚高峰卡顿怎么办？5 个快速排查步骤｜机场榜 Rank",
-      "titleLen": 27,
-      "desc": "晚上 20:00–23:00 变慢时，按本地网络、倍率节点、协议与入口顺序逐项定位。",
-      "descLen": 42,
+      "title": "晚上 8 点到 11 点机场晚高峰卡顿怎么办？5 步快速定位根因与防卡方案｜机场榜 Rank",
+      "titleLen": 46,
+      "desc": "白天丝滑、一到晚上八点就转圈断流？教你用热点对照宽带、直连刷新订阅、避开热门 01 节点、核查全局模式与余量 5 步法，3 分钟找出真正卡在哪，并附长期防卡选型建议。",
+      "descLen": 83,
       "canonical": "https://airportrank.blog/knowledge/peak-hour-lag/",
       "expectedCanonical": "https://airportrank.blog/knowledge/peak-hour-lag/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -946,29 +831,31 @@
       "twitterCard": true,
       "lang": "zh-CN",
       "h1Count": 1,
-      "h1": "晚高峰卡顿怎么办？5 个快速排查步骤",
-      "h2Count": 5,
+      "h1": "晚上 8 点到 11 点机场晚高峰卡顿怎么办？5 步快速定位根因与防卡方案",
+      "h2Count": 8,
       "h3Count": 3,
-      "chars": 608,
+      "chars": 2679,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 31,
       "ldTypes": [
         "Organization",
         "WebSite",
         "BreadcrumbList",
-        "Article"
+        "Article",
+        "HowTo",
+        "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 4
+      "inLinks": 7
     },
     {
       "urlPath": "/knowledge/shadowrocket-guide/",
-      "title": "Shadowrocket（小火箭）怎么用？iOS 端配置要点｜机场榜 Rank",
-      "titleLen": 39,
-      "desc": "针对 iPhone / iPad 用户的 Shadowrocket 订阅导入、节点测速与分流规则基础说明。",
-      "descLen": 53,
+      "title": "Shadowrocket（小火箭）怎么用？iOS 端导入订阅、分流配置与防断流实战｜机场榜 Rank",
+      "titleLen": 50,
+      "desc": "写给 iPhone 与 iPad 用户的 Shadowrocket（小火箭）完整配置指南：涵盖正版更新提醒、订阅自动同步、Config 分流路由、URL 连通性测速以及 Wi-Fi 切 5G 断流处理。",
+      "descLen": 101,
       "canonical": "https://airportrank.blog/knowledge/shadowrocket-guide/",
       "expectedCanonical": "https://airportrank.blog/knowledge/shadowrocket-guide/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -977,29 +864,31 @@
       "twitterCard": true,
       "lang": "zh-CN",
       "h1Count": 1,
-      "h1": "Shadowrocket（小火箭）怎么用？iOS 端配置要点",
-      "h2Count": 5,
+      "h1": "Shadowrocket（小火箭）怎么用？iOS 端导入订阅、分流配置与防断流实战",
+      "h2Count": 8,
       "h3Count": 3,
-      "chars": 680,
+      "chars": 2946,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 32,
       "ldTypes": [
         "Organization",
         "WebSite",
         "BreadcrumbList",
-        "Article"
+        "Article",
+        "HowTo",
+        "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 5
+      "inLinks": 25
     },
     {
       "urlPath": "/knowledge/subscription-failed/",
-      "title": "订阅失效或无法更新怎么办？常见原因与处理方法｜机场榜 Rank",
-      "titleLen": 31,
-      "desc": "遇到 Clash 或小火箭拉取订阅报错时，从系统代理冲突、到期状态与最新面板域名排查。",
-      "descLen": 43,
+      "title": "订阅失效或无法更新怎么办？Clash / 小火箭常见报错原因与 4 步排查法｜机场榜 Rank",
+      "titleLen": 47,
+      "desc": "Clash Verge Rev 或 Shadowrocket 提示订阅更新失败、超时、YAML 格式错误或 403/404？手把手带你用直连刷新、核对有效期、检查新域名与重置订阅四步搞定，并附防泄露安全提醒。",
+      "descLen": 104,
       "canonical": "https://airportrank.blog/knowledge/subscription-failed/",
       "expectedCanonical": "https://airportrank.blog/knowledge/subscription-failed/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -1008,22 +897,24 @@
       "twitterCard": true,
       "lang": "zh-CN",
       "h1Count": 1,
-      "h1": "订阅失效或无法更新怎么办？常见原因与处理方法",
-      "h2Count": 5,
+      "h1": "订阅失效或无法更新怎么办？Clash / 小火箭常见报错原因与 4 步排查法",
+      "h2Count": 8,
       "h3Count": 3,
-      "chars": 629,
+      "chars": 2802,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 33,
       "ldTypes": [
         "Organization",
         "WebSite",
         "BreadcrumbList",
-        "Article"
+        "Article",
+        "HowTo",
+        "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 4
+      "inLinks": 24
     },
     {
       "urlPath": "/methodology/",
@@ -1042,7 +933,7 @@
       "h1": "榜单方法论与数据核验说明",
       "h2Count": 3,
       "h3Count": 3,
-      "chars": 1406,
+      "chars": 1684,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
@@ -1053,14 +944,14 @@
         "BreadcrumbList"
       ],
       "ldErrors": 0,
-      "inLinks": 66
+      "inLinks": 67
     },
     {
       "urlPath": "/plans/annual/",
-      "title": "机场年付套餐榜：限时年付档与跨源价差标注｜机场榜 Rank",
-      "titleLen": 29,
-      "desc": "对比已公开明确年付价格的机场品牌（边缘节点、极连云、光年梯、速界、可信云），并保留跨源价差待核实标注。",
-      "descLen": 51,
+      "title": "2026–2027 机场年付套餐榜：已核实限时年付档与风险核对清单｜机场榜 Rank",
+      "titleLen": 42,
+      "desc": "对比 12 家机场已公开明确年付价格的品牌（边缘节点 ¥89/年、光年梯 ¥89/年、可信云 ¥96/年、极连云 ¥96/年体验档、速界 ¥255/年），附年付风控与避坑提示。",
+      "descLen": 88,
       "canonical": "https://airportrank.blog/plans/annual/",
       "expectedCanonical": "https://airportrank.blog/plans/annual/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -1069,14 +960,14 @@
       "twitterCard": true,
       "lang": "zh-CN",
       "h1Count": 1,
-      "h1": "机场年付套餐榜",
-      "h2Count": 0,
+      "h1": "机场年付套餐榜（已核实档位与待核实清单）",
+      "h2Count": 1,
       "h3Count": 3,
-      "chars": 818,
+      "chars": 1317,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 37,
+      "outLinkCount": 39,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -1102,7 +993,7 @@
       "h1": "机场套餐价格研究室",
       "h2Count": 1,
       "h3Count": 3,
-      "chars": 1860,
+      "chars": 2306,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
@@ -1113,14 +1004,14 @@
         "BreadcrumbList"
       ],
       "ldErrors": 0,
-      "inLinks": 301
+      "inLinks": 303
     },
     {
       "urlPath": "/plans/monthly/",
-      "title": "机场月付套餐价格汇总表（12家品牌按月起价）｜机场榜 Rank",
-      "titleLen": 31,
-      "desc": "汇总 12 家机场品牌月付入门价格（¥15–¥25/月），推荐首单先选月付在本地网络验证晚高峰体验。",
-      "descLen": 50,
+      "title": "2026–2027 机场月付套餐价格汇总表：12 家品牌按月起价与试错指南｜机场榜 Rank",
+      "titleLen": 46,
+      "desc": "汇总 12 家机场品牌公开月付起步价格（¥15–¥25/月）、流量额度、线路标注与直达官网入口，帮助新用户低成本按月试错，避开年付折算月均价陷阱。",
+      "descLen": 73,
       "canonical": "https://airportrank.blog/plans/monthly/",
       "expectedCanonical": "https://airportrank.blog/plans/monthly/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -1129,28 +1020,28 @@
       "twitterCard": true,
       "lang": "zh-CN",
       "h1Count": 1,
-      "h1": "机场月付套餐价格汇总表（12家品牌）",
-      "h2Count": 0,
+      "h1": "机场月付套餐价格汇总表（12 家品牌按月起价）",
+      "h2Count": 1,
       "h3Count": 3,
-      "chars": 895,
+      "chars": 1508,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 37,
+      "outLinkCount": 39,
       "ldTypes": [
         "Organization",
         "WebSite",
         "BreadcrumbList"
       ],
       "ldErrors": 0,
-      "inLinks": 5
+      "inLinks": 6
     },
     {
       "urlPath": "/plans/onetime/",
-      "title": "机场一次性流量包榜：不限时备用流量对比｜机场榜 Rank",
-      "titleLen": 28,
-      "desc": "整理支持一次性不限时流量包的机场品牌（边缘节点 EdgeNova 与极连云），适合低频刚需与第二备用通道。",
-      "descLen": 53,
+      "title": "2026–2027 机场一次性不限时流量包榜：低频备用与第二通道对比｜机场榜 Rank",
+      "titleLen": 43,
+      "desc": "整理明确支持一次性不限时流量包的机场品牌（边缘节点 EdgeNova ¥100/100GB、¥168/200GB 与极连云 ¥399/600GB），详解不限时包适用场景、避坑要点与官方直达入口。",
+      "descLen": 97,
       "canonical": "https://airportrank.blog/plans/onetime/",
       "expectedCanonical": "https://airportrank.blog/plans/onetime/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -1159,10 +1050,10 @@
       "twitterCard": true,
       "lang": "zh-CN",
       "h1Count": 1,
-      "h1": "机场一次性流量包（不限时）榜单",
+      "h1": "机场一次性流量包（不限时）榜单与备用指南",
       "h2Count": 3,
       "h3Count": 3,
-      "chars": 518,
+      "chars": 1031,
       "imgCount": 2,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
@@ -1173,14 +1064,14 @@
         "BreadcrumbList"
       ],
       "ldErrors": 0,
-      "inLinks": 6
+      "inLinks": 8
     },
     {
       "urlPath": "/rankings/cheap/",
       "title": "便宜机场专题榜：低预算起步套餐整理｜机场榜 Rank",
       "titleLen": 26,
-      "desc": "边缘节点居首位主推提示，其余 11 家严格按公开月付起步价从低到高排序（¥15 → ¥25）。",
-      "descLen": 47,
+      "desc": "汇总 12 家收录机场的公开月付起步价（¥15–¥25/月），边缘节点居首位主推提示，其余 11 家按月付门槛从低到高排序并注明折扣口径。",
+      "descLen": 69,
       "canonical": "https://airportrank.blog/rankings/cheap/",
       "expectedCanonical": "https://airportrank.blog/rankings/cheap/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -1192,7 +1083,7 @@
       "h1": "便宜机场专题榜：低预算起步套餐整理",
       "h2Count": 14,
       "h3Count": 3,
-      "chars": 1320,
+      "chars": 1354,
       "imgCount": 12,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
@@ -1205,12 +1096,12 @@
         "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 200
+      "inLinks": 203
     },
     {
       "urlPath": "/rankings/clash/",
-      "title": "Clash 机场专题榜：兼容 Clash Verge Rev / Mihomo｜机场榜 Rank",
-      "titleLen": 48,
+      "title": "Clash 机场专题榜：兼容 Verge Rev/Mihomo｜机场榜 Rank",
+      "titleLen": 40,
       "desc": "整理兼容 Clash Verge Rev / Mihomo 通用订阅协议的品牌，按支持新协议（VLESS / Hysteria2 / Trojan）与档案完整度排序。",
       "descLen": 83,
       "canonical": "https://airportrank.blog/rankings/clash/",
@@ -1221,10 +1112,10 @@
       "twitterCard": true,
       "lang": "zh-CN",
       "h1Count": 1,
-      "h1": "Clash 机场专题榜：兼容 Clash Verge Rev / Mihomo",
+      "h1": "Clash 机场专题榜：兼容 Verge Rev/Mihomo",
       "h2Count": 14,
       "h3Count": 3,
-      "chars": 1805,
+      "chars": 1802,
       "imgCount": 12,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
@@ -1237,14 +1128,14 @@
         "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 132
+      "inLinks": 134
     },
     {
       "urlPath": "/rankings/comprehensive/",
       "title": "综合机场排名总览（01–12品牌档案）｜机场榜 Rank",
       "titleLen": 28,
-      "desc": "按本站固定档案顺序（01–12）完整呈现 12 家收录品牌。边缘节点为全站唯一主推，其余 11 家为普通资料收录。",
-      "descLen": 57,
+      "desc": "按机场榜 Rank 固定档案顺序（01–12）完整呈现 12 家收录品牌，含月付起价、专线标注、客户端兼容与待核实提示；边缘节点为唯一主推，其余 11 家为普通资料收录。",
+      "descLen": 85,
       "canonical": "https://airportrank.blog/rankings/comprehensive/",
       "expectedCanonical": "https://airportrank.blog/rankings/comprehensive/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -1256,7 +1147,7 @@
       "h1": "综合机场排名总览（01–12品牌档案）",
       "h2Count": 14,
       "h3Count": 3,
-      "chars": 1563,
+      "chars": 1596,
       "imgCount": 12,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
@@ -1275,8 +1166,8 @@
       "urlPath": "/rankings/dedicated/",
       "title": "IPLC / IEPL 专线机场专题榜：架构标注与套餐门槛｜机场榜 Rank",
       "titleLen": 38,
-      "desc": "仅筛选公开资料中明确标注 IPLC、IEPL 或 BGP+IEPL 专线的品牌，共收录 9 家符合条件的档案。",
-      "descLen": 55,
+      "desc": "仅筛选公开资料中明确标注 IPLC、IEPL、多线 IEPL 或 BGP+IEPL 跨境专线的 9 家机场品牌，横向对比月付起价、倍率透明度与官方直达入口。",
+      "descLen": 78,
       "canonical": "https://airportrank.blog/rankings/dedicated/",
       "expectedCanonical": "https://airportrank.blog/rankings/dedicated/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -1288,7 +1179,7 @@
       "h1": "IPLC / IEPL 专线机场专题榜：架构标注与套餐门槛",
       "h2Count": 11,
       "h3Count": 3,
-      "chars": 1181,
+      "chars": 1214,
       "imgCount": 9,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
@@ -1301,14 +1192,14 @@
         "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 196
+      "inLinks": 199
     },
     {
       "urlPath": "/rankings/",
-      "title": "机场排行榜与排名专题中心：7大维度榜单｜机场榜 Rank",
-      "titleLen": 28,
-      "desc": "机场榜 Rank 汇集综合机场排名、稳定机场专题、高性价比机场、便宜机场专题、月付机场专题、IPLC/IEPL 专线专题与 Clash 机场专题。",
-      "descLen": 73,
+      "title": "2026–2027 机场排行榜专题中心：7 大维度细分榜单与选型入口｜机场榜 Rank",
+      "titleLen": 43,
+      "desc": "机场榜 Rank 汇集综合机场排名、稳定机场专题、高性价比机场、便宜入门机场、月付试错、IPLC/IEPL 专线与 Clash 兼容 7 大维度榜单，按真实公开字段横向筛选。",
+      "descLen": 87,
       "canonical": "https://airportrank.blog/rankings/",
       "expectedCanonical": "https://airportrank.blog/rankings/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -1318,13 +1209,13 @@
       "lang": "zh-CN",
       "h1Count": 1,
       "h1": "机场排行榜与品牌排名专题中心",
-      "h2Count": 1,
+      "h2Count": 2,
       "h3Count": 11,
-      "chars": 468,
+      "chars": 1061,
       "imgCount": 8,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 25,
+      "outLinkCount": 26,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -1337,8 +1228,8 @@
       "urlPath": "/rankings/monthly/",
       "title": "月付机场专题榜：支持月付试错的品牌汇总｜机场榜 Rank",
       "titleLen": 28,
-      "desc": "全部 12 家品牌均支持月付入门。本榜按月付档位信息完整度与起步价格整理，帮助新用户低风险按月试错。",
-      "descLen": 50,
+      "desc": "汇总 12 家收录机场的公开月付起步价（¥15–¥25/月），按月付档位信息完整度与低风险试错门槛整理，帮助新用户先花小预算在本地宽带晚高峰实测验证。",
+      "descLen": 75,
       "canonical": "https://airportrank.blog/rankings/monthly/",
       "expectedCanonical": "https://airportrank.blog/rankings/monthly/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -1350,7 +1241,7 @@
       "h1": "月付机场专题榜：支持月付试错的品牌汇总",
       "h2Count": 14,
       "h3Count": 3,
-      "chars": 1329,
+      "chars": 1359,
       "imgCount": 12,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
@@ -1363,14 +1254,14 @@
         "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 136
+      "inLinks": 138
     },
     {
       "urlPath": "/rankings/stable/",
       "title": "稳定机场专题榜：专线架构与多入口冗余筛选｜机场榜 Rank",
       "titleLen": 29,
-      "desc": "优先筛选公开资料中明确标注 IPLC / IEPL / 多线融合专线的品牌，并保留边缘节点首位主推席位。",
-      "descLen": 52,
+      "desc": "优先筛选公开资料中明确标注 IPLC、IEPL、BGP 多线或双入口冗余架构的机场品牌，适合晚高峰办公与开发者横向对比，并保留边缘节点首位主推席位。",
+      "descLen": 74,
       "canonical": "https://airportrank.blog/rankings/stable/",
       "expectedCanonical": "https://airportrank.blog/rankings/stable/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -1382,7 +1273,7 @@
       "h1": "稳定机场专题榜：专线架构与多入口冗余筛选",
       "h2Count": 14,
       "h3Count": 3,
-      "chars": 1217,
+      "chars": 1244,
       "imgCount": 12,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
@@ -1395,14 +1286,14 @@
         "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 201
+      "inLinks": 205
     },
     {
       "urlPath": "/rankings/value/",
       "title": "高性价比机场专题榜：单位流量成本与1×倍率对比｜机场榜 Rank",
       "titleLen": 32,
-      "desc": "围绕“已核实月付起价 + 明确流量额度 + 1× 流量倍率”进行横向排序，流量待核实品牌后置提示。",
-      "descLen": 49,
+      "desc": "围绕“已核实月付起价、明确流量额度与 1× 倍率”横向对比 12 家机场的单位流量成本，待核实品牌后置提示，帮你避开低价虚标套路。",
+      "descLen": 65,
       "canonical": "https://airportrank.blog/rankings/value/",
       "expectedCanonical": "https://airportrank.blog/rankings/value/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -1414,7 +1305,7 @@
       "h1": "高性价比机场专题榜：单位流量成本与1×倍率对比",
       "h2Count": 14,
       "h3Count": 3,
-      "chars": 1230,
+      "chars": 1251,
       "imgCount": 12,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
@@ -1427,7 +1318,7 @@
         "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 200
+      "inLinks": 202
     },
     {
       "urlPath": "/service-lifecycle/abnormal-login-response/",
@@ -1446,11 +1337,11 @@
       "h1": "机场账号出现异常登录提醒，应该按照什么顺序处理？",
       "h2Count": 7,
       "h3Count": 3,
-      "chars": 925,
+      "chars": 1090,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 30,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -1478,11 +1369,11 @@
       "h1": "机场账号注销之前，需要确认哪些未完成事项？",
       "h2Count": 7,
       "h3Count": 3,
-      "chars": 837,
+      "chars": 1002,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 30,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -1497,8 +1388,8 @@
       "urlPath": "/service-lifecycle/announcement-vs-support-conflict/",
       "title": "机场官方网站、官方群公告和客服回复不一致怎么办？｜机场榜 Rank",
       "titleLen": 33,
-      "desc": "官网套餐页写着不限设备，群公告或客服却说有限制？梳理信息冲突时的核验优先级与文字凭证留存方法。",
-      "descLen": 47,
+      "desc": "官网套餐页写着不限设备，群公告或客服却说有限制？梳理规则冲突时的核验优先级、站内工单书面确认流程与截图留存方法。",
+      "descLen": 56,
       "canonical": "https://airportrank.blog/service-lifecycle/announcement-vs-support-conflict/",
       "expectedCanonical": "https://airportrank.blog/service-lifecycle/announcement-vs-support-conflict/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -1510,11 +1401,11 @@
       "h1": "机场官方网站、官方群公告和客服回复不一致怎么办？",
       "h2Count": 7,
       "h3Count": 3,
-      "chars": 868,
+      "chars": 1033,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 30,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -1529,8 +1420,8 @@
       "urlPath": "/service-lifecycle/auto-renewal-check/",
       "title": "机场自动续费条款在哪里查看？如何确认是否开启？｜机场榜 Rank",
       "titleLen": 32,
-      "desc": "担心机场套餐到期后被自动扣款？教你同时检查机场面板内的自动续费开关与第三方支付渠道的免密代扣协议。",
-      "descLen": 49,
+      "desc": "担心机场套餐到期后被自动扣款？教你同步核查机场面板内的余额自动续费开关与支付宝、微信、PayPal 等第三方免密代扣协议。",
+      "descLen": 61,
       "canonical": "https://airportrank.blog/service-lifecycle/auto-renewal-check/",
       "expectedCanonical": "https://airportrank.blog/service-lifecycle/auto-renewal-check/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -1542,11 +1433,11 @@
       "h1": "机场自动续费条款在哪里查看？如何确认是否开启？",
       "h2Count": 7,
       "h3Count": 3,
-      "chars": 921,
+      "chars": 1086,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 30,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -1555,7 +1446,7 @@
         "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 8
+      "inLinks": 9
     },
     {
       "urlPath": "/service-lifecycle/brand-rebrand-verification/",
@@ -1574,11 +1465,11 @@
       "h1": "机场品牌更名后，如何核对历史入口和原有服务？",
       "h2Count": 7,
       "h3Count": 3,
-      "chars": 799,
+      "chars": 964,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 30,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -1606,11 +1497,11 @@
       "h1": "机场账号更换绑定邮箱前，需要准备哪些信息？",
       "h2Count": 7,
       "h3Count": 3,
-      "chars": 860,
+      "chars": 1025,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 30,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -1638,11 +1529,11 @@
       "h1": "机场官网更换域名后，如何确认新旧网站之间的关系？",
       "h2Count": 7,
       "h3Count": 3,
-      "chars": 950,
+      "chars": 1115,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 30,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -1651,14 +1542,14 @@
         "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 11
+      "inLinks": 12
     },
     {
       "urlPath": "/service-lifecycle/duplicate-charge-check/",
       "title": "机场重复扣款怎么办？订单号、付款时间与凭证整理方法｜机场榜 Rank",
       "titleLen": 34,
-      "desc": "购买机场套餐时疑似被扣款两次？教你区分银行预授权冻结与真实重复扣款，并整理清晰的订单对账凭证。",
-      "descLen": 47,
+      "desc": "购买机场套餐时疑似被扣款两次？教你区分银行预授权冻结与真实重复扣款，按商户单号与面板订单记录整理清晰的对账退差凭证。",
+      "descLen": 58,
       "canonical": "https://airportrank.blog/service-lifecycle/duplicate-charge-check/",
       "expectedCanonical": "https://airportrank.blog/service-lifecycle/duplicate-charge-check/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -1670,11 +1561,11 @@
       "h1": "机场重复扣款怎么办？订单号、付款时间与凭证整理方法",
       "h2Count": 7,
       "h3Count": 3,
-      "chars": 999,
+      "chars": 1164,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 30,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -1702,11 +1593,11 @@
       "h1": "机场套餐过期后，账户和剩余权益应该如何确认？",
       "h2Count": 7,
       "h3Count": 3,
-      "chars": 847,
+      "chars": 1012,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 30,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -1734,7 +1625,7 @@
       "h1": "机场购买与服务生命周期档案",
       "h2Count": 5,
       "h3Count": 9,
-      "chars": 2890,
+      "chars": 2939,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
@@ -1745,7 +1636,7 @@
         "BreadcrumbList"
       ],
       "ldErrors": 0,
-      "inLinks": 531
+      "inLinks": 554
     },
     {
       "urlPath": "/service-lifecycle/order-account-subscription-link/",
@@ -1764,11 +1655,11 @@
       "h1": "机场订单号、账户与订阅记录之间有什么关系？",
       "h2Count": 7,
       "h3Count": 3,
-      "chars": 926,
+      "chars": 1091,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 30,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -1777,7 +1668,7 @@
         "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 11
+      "inLinks": 12
     },
     {
       "urlPath": "/service-lifecycle/paid-but-not-activated/",
@@ -1796,11 +1687,11 @@
       "h1": "机场付款成功却没有开通服务：订单状态应该怎样核对？",
       "h2Count": 7,
       "h3Count": 3,
-      "chars": 1231,
+      "chars": 1396,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 30,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -1828,11 +1719,11 @@
       "h1": "机场支付页面和实际扣款金额不一致，可能涉及哪些费用？",
       "h2Count": 7,
       "h3Count": 3,
-      "chars": 970,
+      "chars": 1135,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 30,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -1847,8 +1738,8 @@
       "urlPath": "/service-lifecycle/plan-dates-calculation/",
       "title": "机场套餐的购买日期、到期日期和续订日期有什么区别？｜机场榜 Rank",
       "titleLen": 34,
-      "desc": "搞懂机场套餐的 30 天滚动计费、自然月重置与到期前提前续费叠加规则，避免误算流量清零与过期时间。",
-      "descLen": 49,
+      "desc": "搞懂机场套餐的 30 天滚动计费、自然月重置与到期前提前续费叠加规则，清晰区分购买日、到期日与流量重置锚点避免误算。",
+      "descLen": 58,
       "canonical": "https://airportrank.blog/service-lifecycle/plan-dates-calculation/",
       "expectedCanonical": "https://airportrank.blog/service-lifecycle/plan-dates-calculation/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -1860,11 +1751,11 @@
       "h1": "机场套餐的购买日期、到期日期和续订日期有什么区别？",
       "h2Count": 7,
       "h3Count": 3,
-      "chars": 975,
+      "chars": 1140,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 30,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -1892,11 +1783,11 @@
       "h1": "机场套餐降级后，新套餐从什么时候开始生效？",
       "h2Count": 7,
       "h3Count": 3,
-      "chars": 831,
+      "chars": 996,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 30,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -1924,11 +1815,11 @@
       "h1": "机场优惠码为什么显示无效？有效期、使用范围和适用条件",
       "h2Count": 7,
       "h3Count": 3,
-      "chars": 954,
+      "chars": 1119,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 30,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -1956,11 +1847,11 @@
       "h1": "机场退款申请需要准备哪些订单与支付材料？",
       "h2Count": 7,
       "h3Count": 3,
-      "chars": 914,
+      "chars": 1079,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 30,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -1969,14 +1860,14 @@
         "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 10
+      "inLinks": 11
     },
     {
       "urlPath": "/service-lifecycle/registration-paused-existing-users/",
       "title": "机场暂停新用户注册后，老用户应该确认什么？｜机场榜 Rank",
       "titleLen": 30,
-      "desc": "发现常去的机场关闭了新用户注册入口？老用户需重点核对原有账号登录、续费入口、订阅更新与备用方案。",
-      "descLen": 48,
+      "desc": "发现常去的机场关闭了新用户注册入口？老用户需重点核对原有账号登录、存量续费通道、订阅更新状态与应急备用方案准备。",
+      "descLen": 56,
       "canonical": "https://airportrank.blog/service-lifecycle/registration-paused-existing-users/",
       "expectedCanonical": "https://airportrank.blog/service-lifecycle/registration-paused-existing-users/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -1988,11 +1879,11 @@
       "h1": "机场暂停新用户注册后，老用户应该确认什么？",
       "h2Count": 7,
       "h3Count": 3,
-      "chars": 829,
+      "chars": 994,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 30,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -2020,11 +1911,11 @@
       "h1": "机场客服工单怎么写？如何准确描述订单与服务问题？",
       "h2Count": 7,
       "h3Count": 3,
-      "chars": 906,
+      "chars": 1071,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 30,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -2033,7 +1924,7 @@
         "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 11
+      "inLinks": 12
     },
     {
       "urlPath": "/service-lifecycle/telegram-support-verification/",
@@ -2052,11 +1943,11 @@
       "h1": "机场Telegram客服账号如何核实官方身份？",
       "h2Count": 7,
       "h3Count": 3,
-      "chars": 1006,
+      "chars": 1171,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 28,
+      "outLinkCount": 30,
       "ldTypes": [
         "Organization",
         "WebSite",
@@ -2084,7 +1975,7 @@
       "h1": "HTML 站点地图",
       "h2Count": 9,
       "h3Count": 3,
-      "chars": 3181,
+      "chars": 3273,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
@@ -2114,7 +2005,7 @@
       "h1": "2026机场推荐：年度品牌档案与套餐价格回顾",
       "h2Count": 4,
       "h3Count": 3,
-      "chars": 2652,
+      "chars": 2988,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
@@ -2126,14 +2017,14 @@
         "Article"
       ],
       "ldErrors": 0,
-      "inLinks": 133
+      "inLinks": 132
     },
     {
       "urlPath": "/year/2027/",
-      "title": "2027机场推荐选购指南：选型标准、套餐核验与关注品牌｜机场榜 Rank",
-      "titleLen": 36,
-      "desc": "2027机场推荐专题：聚焦 2027 年机场选择 5 大核心标准、12 家品牌最新核验状态、新用户首单月付指南与值得关注的专线及性价比品牌。",
-      "descLen": 70,
+      "title": "2027机场推荐：12家机场品牌核验对比、选型标准与避坑指南｜机场榜 Rank",
+      "titleLen": 39,
+      "desc": "2027机场推荐核心专题：汇总 12 家机场最新核验月付/年付/不限时套餐、IPLC/IEPL 专线架构与客户端兼容情况，按轻度、主力、专线与备用场景给出可落地的 2027 选型路线。",
+      "descLen": 92,
       "canonical": "https://airportrank.blog/year/2027/",
       "expectedCanonical": "https://airportrank.blog/year/2027/",
       "robotsMeta": "index, follow, max-image-preview:large",
@@ -2142,22 +2033,24 @@
       "twitterCard": true,
       "lang": "zh-CN",
       "h1Count": 1,
-      "h1": "2027机场推荐：年度选购标准、核验要点与关注品牌",
-      "h2Count": 3,
-      "h3Count": 3,
-      "chars": 1138,
+      "h1": "2027机场推荐：12家品牌最新核验对比、选型标准与避坑指南",
+      "h2Count": 6,
+      "h3Count": 8,
+      "chars": 6210,
       "imgCount": 0,
       "missingAlt": 0,
       "emptyAltNonDecorative": 0,
-      "outLinkCount": 29,
+      "outLinkCount": 40,
       "ldTypes": [
         "Organization",
         "WebSite",
         "BreadcrumbList",
-        "Article"
+        "Article",
+        "ItemList",
+        "FAQPage"
       ],
       "ldErrors": 0,
-      "inLinks": 133
+      "inLinks": 211
     }
   ]
 }

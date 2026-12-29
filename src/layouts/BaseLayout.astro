@@ -38,12 +38,16 @@ const orgAndSiteLd = [
     name: SITE.zhName,
     alternateName: SITE.enName,
     url: SITE.url,
+    description: SITE.description,
+    logo: new URL('/assets/illustrations/ranky-idle.svg', SITE.url).toString(),
   },
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: SITE.zhName,
+    alternateName: SITE.enName,
     url: SITE.url,
+    inLanguage: 'zh-CN',
     description,
   },
 ];

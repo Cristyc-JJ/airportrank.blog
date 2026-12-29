@@ -5,8 +5,8 @@ import { SITE } from '../../data/site';
 ---
 
 <BaseLayout
-  title={`机场排行榜与排名专题中心：7大维度榜单｜${SITE.zhName}`}
-  description="机场榜 Rank 汇集综合机场排名、稳定机场专题、高性价比机场、便宜机场专题、月付机场专题、IPLC/IEPL 专线专题与 Clash 机场专题。"
+  title={`2026–2027 机场排行榜专题中心：7 大维度细分榜单与选型入口｜${SITE.zhName}`}
+  description="机场榜 Rank 汇集综合机场排名、稳定机场专题、高性价比机场、便宜入门机场、月付试错、IPLC/IEPL 专线与 Clash 兼容 7 大维度榜单，按真实公开字段横向筛选。"
   canonicalPath="/rankings/"
 >
   <section class="rc-section" style="padding-bottom:0.5rem;">
@@ -14,12 +14,32 @@ import { SITE } from '../../data/site';
       <div class="rc-card" style="padding:2rem;background:linear-gradient(135deg,#ffffff 0%,var(--rc-lavender) 100%);">
         <span class="rc-tag rc-tag-purple">排行榜专题总览</span>
         <h1 style="margin:0.6rem 0 0.5rem;font-size:clamp(1.6rem,3vw,2.3rem);">机场排行榜与品牌排名专题中心</h1>
-        <p style="margin:0;color:#4a4257;max-width:68ch;">
-          每个榜单专题对应不同的选型需求与公开字段依据。全站仅 <strong>边缘节点 EdgeNova</strong> 为唯一主推机场，其余 11 家按各自可核验资料参与专题整理。
+        <p style="margin:0;color:#4a4257;max-width:72ch;">
+          每个榜单专题对应不同的选型需求与公开字段依据。全站仅 <strong>边缘节点 EdgeNova</strong> 为唯一商业重点推荐品牌，其余 11 家按各自可核验资料参与细分筛选，商业展示不冒充客观测速名次。
         </p>
       </div>
     </div>
   </section>
 
   <RankingTopicMap />
+
+  <section class="rc-section" style="padding-top:0.5rem;">
+    <div class="rc-container">
+      <article class="rc-card-soft rc-prose" style="padding:1.85rem;background:#fffdf9;">
+        <h2 style="margin-top:0;">不知道先点哪个榜单？按你的真实目标对号入座</h2>
+        <p>
+          很多读者一进榜单中心会习惯从头翻到尾，其实完全没必要。不同人的预算、宽带运营商和客户端习惯差别很大，先想清楚自己最在意哪一件事，再进对应专题效率高得多：
+        </p>
+        <ul>
+          <li><strong>如果你是第一次买机场、怕踩坑：</strong>直接先看 <a href="/rankings/monthly/">月付机场专题</a> 和 <a href="/year/2027/">2027 机场推荐年度专题</a>，把首单试错预算压在 ¥15–¥25 以内。</li>
+          <li><strong>如果你每天晚上 8 点到 11 点需要稳定办公或写代码：</strong>优先进 <a href="/rankings/stable/">稳定机场专题</a> 与 <a href="/rankings/dedicated/">IPLC / IEPL 专线专题</a>，重点核对全线专线标注与 1× 倍率。</li>
+          <li><strong>如果你预算紧、每月只用来查资料和聊文字 AI：</strong>看 <a href="/rankings/cheap/">便宜入门专题</a> 与 <a href="/rankings/value/">高性价比专题</a>，对照每 GB 真实单价，避开高倍率文字游戏。</li>
+          <li><strong>如果你习惯在电脑用 Clash Verge Rev / Mihomo：</strong>进 <a href="/rankings/clash/">Clash 机场专题</a> 核对 VLESS、Trojan、Hysteria2 协议支持，再顺手看一眼 <a href="/knowledge/clash-guide/">Clash 上手配置教程</a>。</li>
+        </ul>
+        <p>
+          所有 7 大专题的排序依据、待核实标记规则以及跨源价差处理方式，都在 <a href="/methodology/">榜单方法论</a> 中公开透明说明；如果你想按流量和价格区间自由筛选，也可以直接打开 <a href="/plans/">套餐价格研究室</a>。需要特别提醒的是，任何公开榜单都只能帮你筛掉信息不透明或明显不合预算的选项，最终是否适配你所在省市的电信、联通或移动宽带，仍然建议先用月付在晚高峰亲自验证。
+        </p>
+      </article>
+    </div>
+  </section>
 </BaseLayout>

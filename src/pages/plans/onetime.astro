@@ -7,16 +7,23 @@ const onetimeBrands = BRANDS.filter((b) => b.plans.some((p) => p.billingCycle ==
 ---
 
 <BaseLayout
-  title={`机场一次性流量包榜：不限时备用流量对比｜${SITE.zhName}`}
-  description="整理支持一次性不限时流量包的机场品牌（边缘节点 EdgeNova 与极连云），适合低频刚需与第二备用通道。"
+  title={`2026–2027 机场一次性不限时流量包榜：低频备用与第二通道对比｜${SITE.zhName}`}
+  description="整理明确支持一次性不限时流量包的机场品牌（边缘节点 EdgeNova ¥100/100GB、¥168/200GB 与极连云 ¥399/600GB），详解不限时包适用场景、避坑要点与官方直达入口。"
   canonicalPath="/plans/onetime/"
+  breadcrumbs={[
+    { name: '首页', path: '/' },
+    { name: '套餐价格', path: '/plans/' },
+    { name: '一次性流量包榜', path: '/plans/onetime/' },
+  ]}
 >
   <section class="rc-section">
     <div class="rc-container">
       <div class="rc-card" style="padding:1.85rem;background:linear-gradient(135deg,#ffffff 0%,var(--rc-lemon-soft) 100%);margin-bottom:1.5rem;">
         <span class="rc-tag rc-tag-lemon">一次性流量包研究室</span>
-        <h1 style="margin:0.55rem 0 0.45rem;">机场一次性流量包（不限时）榜单</h1>
-        <p style="margin:0 0 1rem;color:#4a4257;">不按月重置的流量包适合低频备用，目前公开资料明确收录 2 家品牌。</p>
+        <h1 style="margin:0.55rem 0 0.45rem;">机场一次性流量包（不限时）榜单与备用指南</h1>
+        <p style="margin:0 0 1rem;color:#4a4257;">
+          不按自然月清零的一次性流量包，非常适合低频查询用户以及为主力机场配一套“防断线备胎”。目前公开资料中明确核实收录 {onetimeBrands.length} 家品牌。
+        </p>
         <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
           <a href="/plans/" class="rc-btn rc-btn-cream">全部套餐筛选</a>
           <a href="/plans/monthly/" class="rc-btn rc-btn-cream">月付价格榜</a>
@@ -25,32 +32,50 @@ const onetimeBrands = BRANDS.filter((b) => b.plans.some((p) => p.billingCycle ==
         </div>
       </div>
 
-      <div class="rc-card-soft" style="padding:1.45rem;margin-bottom:1.4rem;">
-        <h2 style="margin-top:0;font-size:1.15rem;">什么情况适合选一次性不限时流量包？</h2>
-        <p style="margin:0 0 0.6rem;font-size:0.92rem;color:#4a4257;">
-          一次性流量包通常不按自然月清零，适合以下三类场景：1）已有主力月付机场，但需要第二通道防止晚高峰或单家维护断线；2）每月实际使用量低于 15GB 的极轻度查询用户；3）出差或短期备用。
-        </p>
-        <p style="margin:0;font-size:0.88rem;color:var(--rc-muted);">
-          注意：购买前需确认不限时包是否受月付过期或长期未登录清理规则影响，详情可参考 <a href="/service-lifecycle/expired-plan-account-status/" style="color:var(--rc-purple);font-weight:700;">套餐过期后账户与剩余权益处理指南</a>。
-        </p>
-      </div>
-
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem;margin-bottom:1.6rem;">
         {onetimeBrands.map((b) => (
-          <article class="rc-card" style="padding:1.45rem;">
-            <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem;">
+          <article class="rc-card" style="padding:1.45rem;display:flex;flex-direction:column;gap:0.7rem;">
+            <div style="display:flex;align-items:center;gap:0.8rem;">
               <img src={b.logo} alt={b.logoAlt} width="48" height="48" style="border-radius:12px;border:1.5px solid var(--rc-border);padding:4px;" />
               <div>
-                <h2 style="margin:0;font-size:1.2rem;">{b.zhName}</h2>
+                <h2 style="margin:0;font-size:1.2rem;">{b.zhName}（{b.enName}）</h2>
                 {b.isFeatured ? <span class="rc-tag rc-tag-coral">唯一主推</span> : <span class="rc-tag rc-tag-purple">普通收录</span>}
               </div>
             </div>
-            <p style="font-weight:800;">不限时套餐：{b.onetimePriceText}</p>
-            <p style="font-size:0.9rem;color:#4a4257;">{b.summary}</p>
-            <a href={`/brands/${b.slug}/`} class="rc-btn rc-btn-purple" style="width:100%;">查看 {b.zhName} 完整档案</a>
+            <p style="margin:0;font-weight:800;color:var(--rc-purple-deep);">不限时套餐：{b.onetimePriceText}</p>
+            <p style="margin:0;font-size:0.86rem;color:var(--rc-muted);">线路与倍率：{b.lineType} · {b.multiplier} · {b.devices}</p>
+            <p style="margin:0;font-size:0.9rem;color:#4a4257;">{b.summary}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.55rem;margin-top:auto;">
+              <a href={`/brands/${b.slug}/`} class="rc-btn rc-btn-purple" style="flex:1;">查看完整档案</a>
+              <a
+                href={b.officialUrl}
+                data-random-urls={b.officialUrls ? JSON.stringify(b.officialUrls) : undefined}
+                target="_blank"
+                rel="nofollow sponsored noopener noreferrer"
+                class="rc-btn rc-btn-coral"
+                style="flex:1;"
+              >
+                官方入口 ↗
+              </a>
+            </div>
           </article>
         ))}
       </div>
+
+      <article class="rc-card-soft rc-prose" style="padding:1.75rem;background:#fffdf9;">
+        <h2 style="margin-top:0;">什么情况适合买一次性不限时流量包？</h2>
+        <p>
+          和按月清零的月付/年付不同，一次性流量包的核心优势在于<strong>“用多少扣多少，不用就一直留着”</strong>。以下三类读者入手不限时流量包最划算：
+        </p>
+        <ul>
+          <li><strong>主力机场的第二备用通道：</strong>哪怕你现在用的主力专线平时很稳，一年也难免碰上一两次机房割接或临时波动。花 ¥100–¥168 备一个边缘节点 100GB/200GB 永久不限时包，平时不开一分流量不耗，急用开会或查资料时秒切顶上，性价比极高。</li>
+          <li><strong>每月用量低于 10–15GB 的极轻度用户：</strong>只是偶尔查学术文献、收海外邮件或登一下 GitHub，买按月扣费的套餐每个月都在浪费，100GB 不限时包够用大半年甚至一年以上。</li>
+          <li><strong>经常出差或短途应急使用：</strong>不固定使用频率，按实际消耗计费比每个月记着续费省心得多。</li>
+        </ul>
+        <p>
+          <strong>下单前必须核对的两个细节：</strong>第一，确认节点倍率是不是 1×（高倍率会让不限时包缩水）；第二，核对官方面板是否对“长期未登录”或“与月付混买时的叠加覆盖规则”有特殊说明，可参考 <a href="/service-lifecycle/expired-plan-account-status/">套餐过期与账户权益处理指南</a> 和 <a href="/year/2027/">2027 机场推荐专题</a>。如果不确定自己每月大概会用多少 GB，建议先用 <a href="/plans/monthly/">月付套餐</a> 跑满 30 天记下真实流量，再决定是否加购不限时备用包。
+        </p>
+      </article>
     </div>
   </section>
 </BaseLayout>
