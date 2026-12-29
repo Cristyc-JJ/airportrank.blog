@@ -301,6 +301,7 @@ export const CLUSTER_AB_ARTICLES: LifecycleArticle[] = [
     ],
     faqs: [
       { q: '降级后原来的高级节点还能用吗？', a: '新低价套餐生效后，若该档位有节点权限分组限制，原本仅限旗舰档的专属节点将无法继续连接。' },
+      { q: '提前降级会被直接清空剩余天数吗？', a: '不少常见面板在跨档位新购时会弹窗提示“覆盖当前订阅”，因此最稳妥的做法是等到当前周期最后一天或到期后再购买低价档位。' },
     ],
     relatedSlugs: ['plan-dates-calculation', 'expired-plan-account-status', 'order-account-subscription-link'],
   },

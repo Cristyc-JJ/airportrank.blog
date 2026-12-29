@@ -127,6 +127,7 @@ export const CLUSTER_CD_ARTICLES: LifecycleArticle[] = [
     ],
     faqs: [
       { q: '暂停新注册期间，老用户的邀请码还能给朋友用吗？', a: '通常全面关闭注册时邀请链接也会同步失效，仅少数“仅限邀请制”模式例外。' },
+      { q: '关闭新注册后，老用户的订阅链接需要重新导入吗？', a: '只要老账号套餐仍在有效期内且官方未更换订阅域名，原有客户端订阅链接通常可继续正常拉取节点。' },
     ],
     relatedSlugs: ['expired-plan-account-status', 'domain-change-verification', 'brand-rebrand-verification'],
   },
@@ -158,7 +159,8 @@ export const CLUSTER_CD_ARTICLES: LifecycleArticle[] = [
       '若新站声称“承接了原品牌但数据全部丢失、要求重新充值激活”，需高度谨慎核实真实性。',
     ],
     faqs: [
-      { q: '品牌更名后我之前的推广返利或账户余额还在吗？', a: '正规平滑更名通常会同步保留余额与订单，若发现异常可凭历史记录提交工单核对。' },
+      { q: '品牌更名后我之前的推广返利或账户余额还在吗？', a: '正规平滑更名通常会同步保留余额、邀请关系与历史订单，若登录后发现异常可凭原订单号提交工单核对。' },
+      { q: '更名后客户端里的旧订阅链接一定要换吗？', a: '如果新品牌同时停用了旧订阅域名，就需要在新面板重新复制订阅地址导入；若仅更换展示名称，先直连点击更新订阅测试是否正常即可。' },
     ],
     relatedSlugs: ['domain-change-verification', 'registration-paused-existing-users', 'order-account-subscription-link'],
   },
