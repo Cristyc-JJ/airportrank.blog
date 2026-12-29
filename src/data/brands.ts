@@ -186,7 +186,7 @@ export const BRANDS: BrandRecord[] = [
     isFeatured: false,
     logo: '/images/brands/lightyear.webp',
     logoAlt: '光年梯 Lightyear 品牌徽标',
-    officialUrl: 'https://gnt001.gntvipaff.cc/#/?code=MGibKzrz',
+    officialUrl: 'https://vip01.gntvipaff.cc/#/?code=Clci9BtX',
     urlNote: 'HTTPS 官方注册入口（2026-12-29 实测 HTTP 200）',
     shortTagline: 'VLESS / Hysteria2 协议支持 · ¥18/110GB 起步',
     summary:

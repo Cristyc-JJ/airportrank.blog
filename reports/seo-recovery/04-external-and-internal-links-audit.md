@@ -10,7 +10,7 @@
 | 边缘节点 (02) | `https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9` | **200** | `nofollow sponsored noopener noreferrer` | 正常 |
 | 边缘节点 (03) | `https://vip03.edgenovaaff.cc/#/register?code=WWiIvxL9` | **200** | `nofollow sponsored noopener noreferrer` | 正常 |
 | 极连云 | `https://vipmjj01.jlyvipaff.com/#/?code=Uc4Y2yl5` | **200** | `nofollow sponsored noopener noreferrer` | 正常 |
-| 光年梯 | `https://gnt001.gntvipaff.cc/#/?code=MGibKzrz` | **200** | `nofollow sponsored noopener noreferrer` | 正常 |
+| 光年梯 | `https://vip01.gntvipaff.cc/#/?code=Clci9BtX` | **200** | `nofollow sponsored noopener noreferrer` | 正常 |
 | 速界 | `https://wudaogang.speedworldaff.com/#/register?code=HOJbbjuY` | **200** | `nofollow sponsored noopener noreferrer` | 正常 |
 | 快狸 | `https://yj2081.kuailiaff.com/#/register?code=531W9eSU` | **200** | `nofollow sponsored noopener noreferrer` | 正常 |
 | 可信云 | `https://shadow_vps.kosingaff.com/#/register?code=R2ekQaIx` | **200** | `nofollow sponsored noopener noreferrer` | 正常 |
