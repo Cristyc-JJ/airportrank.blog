@@ -12,8 +12,10 @@ import { FAQ_CATEGORIES } from '../data/faq';
 import { UPDATE_LOGS } from '../data/updates';
 import { SITE } from '../data/site';
 
-const lineArticles = KNOWLEDGE_ARTICLES.filter((a) => a.category === '线路与节点' || a.category === '协议百科');
-const guideArticles = KNOWLEDGE_ARTICLES.filter((a) => a.category !== '线路与节点');
+const lineArticles = KNOWLEDGE_ARTICLES.filter((a) => a.category === '线路与节点' || a.category === '协议百科').slice(0, 5);
+const growthArticles = KNOWLEDGE_ARTICLES.filter((a) =>
+  ['beginner-airport-guide', 'ai-tools-airport-guide', 'android-client-guide', 'traffic-multiplier-explained', 'monthly-vs-annual-vs-onetime', 'clash-guide'].includes(a.slug),
+);
 const faqPreview = FAQ_CATEGORIES.slice(0, 2).flatMap((c) => c.items.slice(0, 2));
 const recentUpdates = UPDATE_LOGS.slice(0, 4);
 
@@ -130,11 +132,11 @@ const homeJsonLd = [
     <div class="rc-container rc-split-2">
       <div class="rc-card-soft rc-panel">
         <div class="rc-panel-head">
-          <h2 style="margin:0;font-size:1.25rem;">09 · 购买与服务档案 / 指南</h2>
-          <a href="/service-lifecycle/" style="color:var(--rc-purple);font-weight:800;font-size:0.88rem;">服务档案（19篇）→</a>
+          <h2 style="margin:0;font-size:1.25rem;">09 · 2027 最新专题文章（共 {KNOWLEDGE_ARTICLES.length} 篇）</h2>
+          <a href="/knowledge/" style="color:var(--rc-purple);font-weight:800;font-size:0.88rem;">查看全部文章 →</a>
         </div>
         <ul class="rc-clean-list">
-          {guideArticles.slice(0, 4).map((art) => (
+          {growthArticles.map((art) => (
             <li>
               <a href={`/knowledge/${art.slug}/`}>
                 <strong>{art.title}</strong>

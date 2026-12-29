@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandQuickAccess from '../../components/BrandQuickAccess.astro';
 import LifecycleTools from '../../components/LifecycleTools.astro';
 import { LIFECYCLE_ARTICLES, type LifecycleCluster } from '../../data/lifecycle';
 import { SITE } from '../../data/site';
@@ -59,4 +60,5 @@ const CLUSTERS: { id: LifecycleCluster; title: string; desc: string; tag: string
   </section>
 
   <LifecycleTools />
+  <BrandQuickAccess heading="12家核实机场官方注册入口" />
 </BaseLayout>

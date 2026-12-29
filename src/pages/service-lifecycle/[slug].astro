@@ -1,7 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandQuickAccess from '../../components/BrandQuickAccess.astro';
 import { LIFECYCLE_ARTICLES, getLifecycleBySlug } from '../../data/lifecycle';
+import { BRANDS } from '../../data/brands';
 import { SITE } from '../../data/site';
+
+const featured = BRANDS.find((b) => b.isFeatured)!;
 
 export function getStaticPaths() {
   return LIFECYCLE_ARTICLES.map((a) => ({ params: { slug: a.slug } }));
@@ -104,6 +108,8 @@ const ldPayload = [
           <a href="/year/2027/" class="rc-btn rc-btn-purple">2027 机场推荐专题</a>
           <a href="/knowledge/clash-guide/" class="rc-btn rc-btn-cream">Clash 客户端教程</a>
         </div>
+
+        <BrandQuickAccess compact={true} heading="正在更换或选新机场？12家官方入口直达" />
       </article>
 
       <aside class="rc-lc-aside">
@@ -124,8 +130,18 @@ const ldPayload = [
             <a href="/service-lifecycle/#lifecycle-tools" class="rc-btn rc-btn-purple" style="padding:0.5rem 0.9rem;font-size:0.84rem;">
               打开到期日计算器 / 工单模板
             </a>
-            <a href="/brands/edgenova/" class="rc-btn rc-btn-coral" style="padding:0.5rem 0.9rem;font-size:0.84rem;">
+            <a href="/brands/edgenova/" class="rc-btn rc-btn-purple" style="padding:0.5rem 0.9rem;font-size:0.84rem;">
               查看唯一主推：边缘节点
+            </a>
+            <a
+              href={featured.officialUrl}
+              data-random-urls={featured.officialUrls ? JSON.stringify(featured.officialUrls) : undefined}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
+              class="rc-btn rc-btn-coral"
+              style="padding:0.5rem 0.9rem;font-size:0.84rem;"
+            >
+              前往边缘节点官网注册 ↗
             </a>
             <a href="/plans/" class="rc-btn rc-btn-cream" style="padding:0.5rem 0.9rem;font-size:0.84rem;">
               对比 12 家套餐价格

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandQuickAccess from '../../components/BrandQuickAccess.astro';
 import { BRANDS } from '../../data/brands';
 import { PRICE_HISTORY_RECORDS, UPDATE_LOGS } from '../../data/updates';
 import { SITE } from '../../data/site';
@@ -100,4 +101,6 @@ const year2026Ld = {
       </article>
     </div>
   </section>
+
+  <BrandQuickAccess heading="12家机场最新官方直达入口" />
 </BaseLayout>

@@ -1,0 +1,173 @@
+---
+import { BRANDS } from '../data/brands';
+
+interface Props {
+  heading?: string;
+  compact?: boolean;
+}
+
+const {
+  heading = '热门机场官方直达入口（12家已核实品牌）',
+  compact = false,
+} = Astro.props;
+
+const featured = BRANDS.find((b) => b.isFeatured)!;
+const others = BRANDS.filter((b) => !b.isFeatured);
+---
+
+<section class={compact ? 'rc-bqa-wrap is-compact' : 'rc-section'} aria-label="机场官方购买直达入口">
+  <div class={compact ? '' : 'rc-container'}>
+    <div class="rc-card rc-bqa-box">
+      <div class="rc-bqa-head">
+        <div>
+          <span class="rc-tag rc-tag-coral">官方注册直达 · 均支持月付试错</span>
+          <h2 style="margin:0.45rem 0 0.25rem;font-size:1.25rem;">{heading}</h2>
+          <p style="margin:0;font-size:0.86rem;color:#4a4257;">
+            所有外部注册入口均已完成 HTTP 可达性巡检并规范标注 <code>sponsored</code>；商业主推不代表客观性能排名，建议首单月付体验。
+          </p>
+        </div>
+        <a href="/plans/" class="rc-btn rc-btn-cream" style="padding:0.45rem 0.9rem;font-size:0.82rem;">套餐价格筛选 →</a>
+      </div>
+
+      <!-- 主推品牌高亮转化条 -->
+      <div class="rc-bqa-featured">
+        <div class="rc-bqa-feat-info">
+          <img src={featured.logo} alt={featured.logoAlt} width="52" height="52" loading="lazy" class="rc-bqa-logo" />
+          <div>
+            <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+              <strong style="font-size:1.05rem;">{featured.zhName}（{featured.enName}）</strong>
+              <span class="rc-tag rc-tag-coral" style="font-size:0.72rem;">★ 全站唯一主推</span>
+            </div>
+            <p style="margin:0.2rem 0 0;font-size:0.85rem;color:#4a4257;">
+              {featured.shortTagline} · 标准月付 ¥22/120GB（优惠码 <strong>xk808</strong> 折后约 ¥17.6）· 体验小包 ¥15/50GB · 限时年付 ¥89/年
+            </p>
+          </div>
+        </div>
+        <div class="rc-bqa-feat-actions">
+          <a
+            href={featured.officialUrl}
+            data-random-urls={featured.officialUrls ? JSON.stringify(featured.officialUrls) : undefined}
+            target="_blank"
+            rel="nofollow sponsored noopener noreferrer"
+            class="rc-btn rc-btn-coral"
+            style="padding:0.5rem 1.05rem;font-size:0.86rem;"
+          >
+            立即前往官网注册 ↗
+          </a>
+          <a href={`/brands/${featured.slug}/`} class="rc-btn rc-btn-purple" style="padding:0.5rem 0.95rem;font-size:0.84rem;">
+            查看完整档案
+          </a>
+        </div>
+      </div>
+
+      <!-- 其余 11 家品牌直达入口网格 -->
+      <div class="rc-bqa-grid">
+        {others.map((b) => (
+          <div class="rc-bqa-item">
+            <div style="min-width:0;">
+              <div style="display:flex;align-items:center;gap:0.35rem;flex-wrap:wrap;">
+                <a href={`/brands/${b.slug}/`} style="font-weight:900;font-size:0.9rem;color:var(--rc-ink);">
+                  {b.zhName}
+                </a>
+                <span style="font-size:0.74rem;color:var(--rc-muted);">{b.lineType}</span>
+              </div>
+              <div class="rc-num" style="font-size:0.78rem;color:var(--rc-purple-deep);font-weight:700;margin-top:0.15rem;">
+                {b.monthlyPriceText}
+              </div>
+            </div>
+            <a
+              href={b.officialUrl}
+              data-random-urls={b.officialUrls ? JSON.stringify(b.officialUrls) : undefined}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
+              class="rc-bqa-go"
+            >
+              官网入口 ↗
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rc-bqa-wrap.is-compact {
+    margin-top: 1.8rem;
+  }
+  .rc-bqa-box {
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #ffffff 0%, #fffaf2 100%);
+  }
+  .rc-bqa-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .rc-bqa-featured {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.15rem;
+    border-radius: 18px;
+    background: linear-gradient(125deg, #fff6f3 0%, #fef7dc 100%);
+    border: 2px solid var(--rc-coral);
+    margin-bottom: 1rem;
+  }
+  .rc-bqa-feat-info {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex: 1;
+    min-width: 240px;
+  }
+  .rc-bqa-logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: #fff;
+    border: 2px solid var(--rc-ink);
+    padding: 4px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .rc-bqa-feat-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+  .rc-bqa-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+    gap: 0.65rem;
+  }
+  .rc-bqa-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1.5px solid var(--rc-border);
+  }
+  .rc-bqa-go {
+    padding: 0.34rem 0.68rem;
+    border-radius: 999px;
+    background: var(--rc-coral);
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .rc-bqa-go:hover {
+    background: var(--rc-coral-deep);
+    color: #ffffff;
+  }
+</style>

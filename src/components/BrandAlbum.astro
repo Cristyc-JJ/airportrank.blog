@@ -56,9 +56,21 @@ const others = BRANDS.slice(1);
               <span class="rc-num">套餐：{b.monthlyPriceText}</span>
             </div>
           </div>
-          <a href={`/brands/${b.slug}/`} class="rc-entry-go" aria-label={`查看 ${b.zhName} 档案`}>
-            档案 →
-          </a>
+          <div style="display:flex;flex-direction:column;gap:0.35rem;flex-shrink:0;">
+            <a href={`/brands/${b.slug}/`} class="rc-entry-go" aria-label={`查看 ${b.zhName} 档案`}>
+              档案 →
+            </a>
+            <a
+              href={b.officialUrl}
+              data-random-urls={b.officialUrls ? JSON.stringify(b.officialUrls) : undefined}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
+              class="rc-entry-go"
+              style="background:var(--rc-coral);color:#fff;"
+            >
+              官网 ↗
+            </a>
+          </div>
         </article>
       ))}
     </div>

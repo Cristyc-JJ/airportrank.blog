@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandQuickAccess from '../../components/BrandQuickAccess.astro';
 import { KNOWLEDGE_ARTICLES, getKnowledgeBySlug } from '../../data/knowledge';
 import { BRANDS } from '../../data/brands';
 import { SITE } from '../../data/site';
@@ -139,6 +140,8 @@ if (article.faqs?.length) {
           ))}
           <a href="/knowledge/" class="rc-btn rc-btn-cream">返回知识库</a>
         </div>
+
+        <BrandQuickAccess compact={true} heading="看完教程去哪买？12家机场官方直达入口" />
       </article>
 
       <!-- 侧边目录与关联品牌/文章 -->
@@ -156,12 +159,23 @@ if (article.faqs?.length) {
         </div>
 
         <div class="rc-card-soft" style="padding:1.25rem;">
-          <h2 style="margin:0 0 0.65rem;font-size:1rem;">相关品牌档案</h2>
-          <div style="display:grid;gap:0.45rem;font-size:0.88rem;">
+          <h2 style="margin:0 0 0.65rem;font-size:1rem;">热门机场官方直达</h2>
+          <div style="display:grid;gap:0.55rem;font-size:0.86rem;">
             {relatedBrands.map((b) => (
-              <a href={`/brands/${b.slug}/`} style="font-weight:800;color:var(--rc-ink);">
-                #{String(b.order).padStart(2, '0')} {b.zhName}（{b.enName}）{b.isFeatured ? ' ★' : ''} →
-              </a>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.4rem;">
+                <a href={`/brands/${b.slug}/`} style="font-weight:800;color:var(--rc-ink);">
+                  #{String(b.order).padStart(2, '0')} {b.zhName}{b.isFeatured ? ' ★' : ''}
+                </a>
+                <a
+                  href={b.officialUrl}
+                  data-random-urls={b.officialUrls ? JSON.stringify(b.officialUrls) : undefined}
+                  target="_blank"
+                  rel="nofollow sponsored noopener noreferrer"
+                  style="font-weight:800;color:var(--rc-coral-deep);white-space:nowrap;"
+                >
+                  官网入口 ↗
+                </a>
+              </div>
             ))}
           </div>
         </div>
