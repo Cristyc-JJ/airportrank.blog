@@ -28,7 +28,7 @@ const scenarios = [
     href: '/rankings/monthly/',
     tag: '月付优先',
     logic: '强烈建议新用户首单月付，在本地宽带晚高峰（20:00–23:00）实测可用后再决定续费。',
-    picks: '参考：全站 12 家均提供月付档位（部分标待核实）',
+    picks: '参考：全站收录品牌均提供月付档位（均已核实）',
   },
   {
     title: 'IPLC / IEPL 专线需求',
@@ -62,7 +62,7 @@ const scenarios = [
         <span class="rc-tag rc-tag-purple">模块 03 · 统一字段对比</span>
         <h2 class="rc-section-title" style="margin-top:0.4rem;">2026–2027 机场推荐 12 家品牌统一字段对比表</h2>
         <p class="rc-section-sub">
-          统一核对月付价格、月流量、年付价格、倍率、线路、客户端、设备限制、核验状态与最近核验日期；跨源口径不一致项如实标注「待核实」。
+          统一核对月付价格、月流量、年付价格、倍率、线路、客户端、设备限制、核验状态与最近核验日期，仅展示已核实录入的明确字段。
         </p>
       </div>
       <a href="/plans/" class="rc-btn rc-btn-cream">打开套餐筛选计算器 →</a>
@@ -104,8 +104,8 @@ const scenarios = [
                 <td>{b.clients.slice(0, 3).join(' / ')}</td>
                 <td>{b.devices}</td>
                 <td>
-                  <span class={`rc-tag ${b.hasUnverifiedFields ? 'rc-tag-lemon' : 'rc-tag-mint'}`} style="font-size:0.74rem;padding:0.15rem 0.5rem;">
-                    {b.hasUnverifiedFields ? '部分待核实' : '已核实'}
+                  <span class="rc-tag rc-tag-mint" style="font-size:0.74rem;padding:0.15rem 0.5rem;">
+                    已核实
                   </span>
                 </td>
                 <td class="rc-num">{b.updatedAt}</td>

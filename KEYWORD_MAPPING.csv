@@ -1,0 +1,57 @@
+URL,ProtectionLevel,PrimaryKeyword,SecondaryKeywords,SearchIntent,Cluster,Status
+/,L0,机场推荐,"机场排行榜,机场推荐排行榜,12家机场评测",导航/商业对比,年度与榜单中心,已上线-L0冻结
+/year/2027/,L0,2027机场推荐,"机场推荐2027,2027机场排行榜,2027机场评测",商业对比/年度选型,年度与榜单中心,已上线-L0重点承接
+/year/2026/,L1,2026机场推荐,"2026机场排行榜回顾,2026套餐归档",信息/历史归档,年度与榜单中心,已上线
+/rankings/,L0,机场排行榜,"机场排名,细分机场榜单",商业对比/分发,年度与榜单中心,已上线-L0冻结
+/rankings/comprehensive/,L1,综合机场排行榜,"2027综合机场排名,12家品牌总览",商业对比,年度与榜单中心,已上线
+/rankings/stable/,L1,稳定机场推荐,"哪家机场比较稳定,晚高峰不卡机场",商业选型,年度与榜单中心,已上线
+/rankings/value/,L1,高性价比机场,"机场哪家性价比高,高流量低单价机场",商业选型,年度与榜单中心,已上线
+/rankings/cheap/,L1,便宜机场推荐,"便宜好用的机场,15元月付机场",商业选型,年度与榜单中心,已上线
+/rankings/monthly/,L1,月付机场推荐,"月付试错机场,低风险首单机场",商业选型,年度与榜单中心,已上线
+/rankings/dedicated/,L1,IPLC机场,"IEPL机场,IPLC机场推荐,IEPL机场推荐",技术型商业选型,年度与榜单中心,已上线
+/rankings/clash/,L1,Clash机场推荐,"Clash订阅机场,Mihomo机场推荐",客户端型商业选型,年度与榜单中心,已上线
+/plans/,L1,机场套餐价格对比,"机场价格表,机场套餐筛选器",商业对比,品牌与套餐数据库,已上线
+/plans/monthly/,L2,机场月付套餐价格,"月付起价汇总,12家月付对比",商业对比,品牌与套餐数据库,已上线
+/plans/annual/,L2,年付机场推荐,"长期使用机场推荐,年付小包机场",商业选型,品牌与套餐数据库,已上线
+/plans/onetime/,L2,不限时流量机场,"一次性不限时流量包,备用机场流量包",商业选型,品牌与套餐数据库,已上线
+/brands/,L1,机场品牌目录,"12家机场品牌评测档案",商业导航,品牌与套餐数据库,已上线
+/brands/edgenova/,L1,边缘节点,"EdgeNova,边缘节点机场评测,边缘节点优惠码",品牌商业(唯一主推),品牌与套餐数据库,已上线-主推保护
+/brands/jilianyun/,L1,极连云,"JilianCloud,极连云机场评测,极连云套餐",品牌评测,品牌与套餐数据库,已上线
+/brands/lightyear/,L1,光年梯,"Lightyear,光年梯机场评测,光年梯套餐",品牌评测,品牌与套餐数据库,已上线
+/brands/speedworld/,L1,速界,"SpeedWorld,速界机场评测,速界套餐",品牌评测,品牌与套餐数据库,已上线
+/brands/kuaili/,L1,快狸,"KuaiLi,快狸机场评测,快狸月付",品牌评测,品牌与套餐数据库,已上线
+/brands/kosing/,L1,可信云,"Kosing Cloud,可信云机场评测",品牌评测,品牌与套餐数据库,已上线
+/brands/yunjiexian/,L1,云界线,"YunJieXian,云界线机场评测",品牌评测,品牌与套餐数据库,已上线
+/brands/dalaoyun/,L1,大佬云,"DaLaoYun,大佬云机场评测",品牌评测,品牌与套餐数据库,已上线
+/brands/huanqiuti/,L1,环球梯,"HuanQiuTi,环球梯机场评测",品牌评测,品牌与套餐数据库,已上线
+/brands/shandianshu/,L1,闪电鼠,"ShanDianShu,闪电鼠机场评测",品牌评测,品牌与套餐数据库,已上线
+/brands/liulianyun/,L1,榴莲云,"LiuLianYun,榴莲云机场评测",品牌评测,品牌与套餐数据库,已上线
+/brands/shenxing/,L1,神行加速,"ShenXing,神行加速机场评测",品牌评测,品牌与套餐数据库,已上线
+/guides/2026-2027-airport-guide/,L1,机场怎么选,"2027机场选购指南,机场避坑流程",信息/选购指导,年度与榜单中心,已上线
+/methodology/,L2,机场评测标准,"机场榜单核验方法论,机场评测方法",信息/信任背书,年度与榜单中心,已上线-已去内耗
+/faq/,L2,机场常见问题FAQ,"机场倍率线路客户端问答",问答/AEO,年度与榜单中心,已上线
+/about/,L2,机场榜Rank,"关于机场榜,机场资料站编辑原则",品牌信任,年度与榜单中心,已上线
+/sitemap/,L2,机场榜站点地图,"全站页面导航",导航,全站基建,已上线
+/knowledge/,L2,机场线路知识百科,"客户端教程与协议百科总览",信息聚合,线路与协议百科,已上线
+/knowledge/iplc-explained/,L2,IPLC是什么,"IPLC专线原理,IPLC机场特点",信息科普,线路与协议百科,已上线
+/knowledge/iepl-explained/,L2,IEPL是什么,"IEPL与IPLC区别,IEPL专线解析",信息科普,线路与协议百科,已上线
+/knowledge/traffic-multiplier-explained/,L2,机场流量倍率,"1x倍率是什么意思,机场流量扣费公式",信息科普,线路与协议百科,已上线
+/knowledge/vless-trojan-hysteria2-comparison/,L2,VLESS Trojan Hysteria2区别,"Shadowsocks协议对比,2027代理协议选型",技术对比,线路与协议百科,已上线
+/knowledge/clash-guide/,L2,Clash Verge Rev使用教程,"Mihomo内核配置,Clash订阅导入",操作教程,客户端与排障中心,已上线
+/knowledge/shadowrocket-guide/,L2,Shadowrocket订阅导入教程,"小火箭怎么用,iOS机场配置",操作教程,客户端与排障中心,已上线
+/knowledge/android-client-guide/,L2,安卓机场客户端推荐,"v2rayNG与Clash Meta区别,安卓配置教程",操作教程,客户端与排障中心,已上线
+/knowledge/sing-box-client-guide/,L2,sing-box使用指南,"sing-box订阅导入,全平台代理内核",操作教程,客户端与排障中心,已上线
+/knowledge/subscription-failed/,L2,机场订阅导入失败怎么办,"订阅更新报错排查,Clash订阅失效",排障教程,客户端与排障中心,已上线
+/knowledge/peak-hour-lag/,L2,晚高峰机场卡顿原因,"晚上8点到11点卡顿排查,晚高峰防卡",排障教程,线路与协议百科,已上线
+/knowledge/how-to-choose-nodes/,L2,机场节点怎么选,"香港日本新加坡美国节点分工",实操指南,线路与协议百科,已上线
+/knowledge/beginner-airport-guide/,L2,新手机场购买指南,"第一次买机场怎么选,新手避坑",新手指南,年度与榜单中心,已上线
+/knowledge/monthly-vs-annual-vs-onetime/,L2,月付机场和年付机场怎么选,"一次性不限时流量包值得买吗",价格对比,品牌与套餐数据库,已上线
+/knowledge/multi-device-router-guide/,L2,多设备软路由机场选择,"设备并发限制,合租风险",进阶教程,客户端与排障中心,已上线
+/knowledge/ai-tools-airport-guide/,L2,ChatGPT机场节点选择,"Claude Gemini网络兼容,AI防风控",AI与流媒体,AI与流媒体指南,已上线
+/knowledge/streaming-unlock-guide/,L2,流媒体解锁与原生IP,"Netflix Disney+解锁条件,原生IP与机房IP区别",AI与流媒体,AI与流媒体指南,已上线
+/knowledge/china-isp-airport-differences/,L2,移动电信联通使用机场区别,"不同宽带同一机场体验差异,三网跨网路由",稳定性科普,线路与协议百科,本轮新增
+/knowledge/v2rayn-vs-v2rayng-guide/,L2,v2rayN与v2rayNG区别,"Windows桌面代理客户端,安卓v2rayNG配置",操作教程,客户端与排障中心,本轮新增
+/knowledge/airport-cost-per-gb-guide/,L2,机场每GB真实成本计算,"100GB机场套餐够用吗,倍率折算单价",价格与套餐,品牌与套餐数据库,本轮新增
+/knowledge/native-ip-vs-datacenter-ip/,L2,原生IP和机房IP区别,"广播IP是什么意思,AI与流媒体原生IP解锁",AI与流媒体,AI与流媒体指南,本轮新增
+/service-lifecycle/,L2,机场购买续费与售后中心,"机场订单回调域名更换与工单指南",信息聚合,购买与售后中心,已上线
+/service-lifecycle/*(19篇),L2,机场购买续费售后长尾词簇,"付款未到账/重复扣款/退款材料/域名变更/改邮箱/工单模板等19篇",排障/售后,购买与售后中心,已上线(19篇全覆盖)

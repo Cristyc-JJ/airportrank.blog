@@ -2,6 +2,7 @@ node_modules/
 dist/
 .astro/
 backup_v2/
+backup_v4_20270102/
 .DS_Store
 desktop.ini
 dist-check.json

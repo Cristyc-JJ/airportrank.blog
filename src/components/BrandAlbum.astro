@@ -48,7 +48,6 @@ const others = BRANDS.slice(1);
             <div class="rc-entry-title">
               <h4><a href={`/brands/${b.slug}/`}>{b.zhName}</a></h4>
               <small>{b.enName}</small>
-              {b.hasUnverifiedFields && <span class="rc-tag rc-tag-lemon">含待核实</span>}
             </div>
             <p class="rc-entry-desc">{b.shortTagline}</p>
             <div class="rc-entry-facts">

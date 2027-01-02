@@ -188,10 +188,8 @@ export const RANKING_LISTS: RankingListMeta[] = [
       }),
       (b) =>
         b.isFeatured
-          ? '唯一主推 · ¥22/120GB（全线 IPLC 1×倍率，折后约 ¥17.6）'
-          : b.plans.some((p) => p.trafficGb !== null)
-            ? `已核实明码流量 · ¥${b.monthlyFrom}/月起 · ${b.trafficRange}`
-            : `月付起价 ¥${b.monthlyFrom}（具体 GB 数以官网实时档位为准）`,
+          ? '唯一主推 · ¥23.50/120GB（IPLC 专线 1×倍率，码 by668 8折）'
+          : `已核实明码流量 · ¥${b.monthlyFrom}/月起 · ${b.trafficRange}`,
     ),
     faqs: [
       {

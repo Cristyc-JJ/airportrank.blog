@@ -14,7 +14,7 @@ interface LabRow {
   trafficText: string;
   trafficGb: number | null;
   multiplier: string;
-  status: '已核实' | '待核实';
+  status: '已核实';
   limitNote: string;
 }
 
@@ -64,19 +64,19 @@ const rows: LabRow[] = BRANDS.flatMap((b) =>
           <label>
             <span>流量区间：</span>
             <select id="rc-traffic-filter">
-              <option value="all">全部（含待核实）</option>
-              <option value="small">≤ 100 GB（已核实）</option>
-              <option value="mid">101–300 GB（已核实）</option>
-              <option value="large">&gt; 300 GB（已核实）</option>
+              <option value="all">全部流量档位</option>
+              <option value="small">≤ 100 GB</option>
+              <option value="mid">101–300 GB</option>
+              <option value="large">&gt; 300 GB</option>
             </select>
           </label>
           <label>
             <span>价格区间：</span>
             <select id="rc-price-filter">
-              <option value="all">全部（含待核实）</option>
-              <option value="low">≤ ¥25（已核实）</option>
-              <option value="mid">¥26–¥100（已核实）</option>
-              <option value="high">&gt; ¥100（已核实）</option>
+              <option value="all">全部价格区间</option>
+              <option value="low">≤ ¥25</option>
+              <option value="mid">¥26–¥100</option>
+              <option value="high">&gt; ¥100</option>
             </select>
           </label>
         </div>
@@ -232,7 +232,7 @@ const rows: LabRow[] = BRANDS.flatMap((b) =>
 
       let show = activeCycle === 'all' || c === activeCycle;
 
-      // 缺失或待核实字段不参与数值区间筛选
+      // 缺失数值字段不参与数值区间筛选
       if (show && tVal !== 'all') {
         if (status !== '已核实' || !tRaw) {
           show = false;

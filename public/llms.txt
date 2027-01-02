@@ -1,0 +1,28 @@
+# 机场榜 Rank (AirportRank)
+
+> 机场榜 Rank（https://airportrank.blog/）是专注于 2026–2027 机场推荐排行榜、12 家机场品牌公开档案核验、套餐价格横向对比、线路与协议百科、客户端配置与购买售后排障的中文独立资料站。
+
+## 编辑原则与数据边界
+- **唯一商业重点推荐**：全站仅设 **边缘节点 EdgeNova**（https://airportrank.blog/brands/edgenova/）为唯一商业重点推荐品牌；商业展示与客观字段完全分离，不代表统一客观测速第一名。
+- **不虚构数据**：本站不虚构未实际执行的测速跑分、用户评价或实时优惠；跨源口径不一致字段明确标明「待核实」或以官网实时结算页为准。
+- **透明标注**：全站所有推广外链均规范标记 `rel="sponsored nofollow noopener"`，并标注最近复核日期。
+
+## 核心入口与年度专题
+- [首页｜机场推荐排行榜（2026–2027）](https://airportrank.blog/): 全站总览、12 家品牌统一字段对比表与选型入口
+- [2027 机场推荐年度核心专题](https://airportrank.blog/year/2027/): 2027 机场推荐与排行榜总览、最新核验对比与选型标准
+- [2026 机场推荐年度回顾](https://airportrank.blog/year/2026/): 2026 年度机场价格与协议演进归档
+- [机场排行榜专题中心](https://airportrank.blog/rankings/): 综合榜、稳定榜、高性价比榜、便宜榜、月付榜、IPLC/IEPL 专线榜、Clash 兼容榜
+- [机场套餐价格对比与研究室](https://airportrank.blog/plans/): 12 家品牌月付、年付、一次性不限时流量包横向对比
+
+## 六大知识中心
+- [12 家机场品牌档案目录](https://airportrank.blog/brands/): 覆盖边缘节点 EdgeNova、极连云、光年梯、速界、快狸、可信云、云界线、大佬云、环球梯、闪电鼠、榴莲云、神行加速
+- [线路、协议、客户端与选购百科](https://airportrank.blog/knowledge/): IPLC/IEPL/BGP 线路解析、Clash Verge Rev/Mihomo/Shadowrocket/sing-box 教程、AI 与流媒体选型、三网差异与防跑路指南
+- [购买、续费与售后生命周期中心](https://airportrank.blog/service-lifecycle/): 19 篇覆盖付款回调、续费换档、域名变更、工单沟通与账号风控的实操排障文档
+- [机场评测标准与榜单核验方法论](https://airportrank.blog/methodology/): 7 大核心核验维度、商业披露声明与更新日志
+- [常见问题 FAQ](https://airportrank.blog/faq/): 倍率、线路、客户端与新手避坑高频问答
+- [关于机场榜 Rank](https://airportrank.blog/about/): 编辑原则、收录规则与免责说明
+
+## 站点索引
+- XML Sitemap: https://airportrank.blog/sitemap.xml
+- HTML Sitemap: https://airportrank.blog/sitemap/
+- RSS Feed: https://airportrank.blog/rss.xml

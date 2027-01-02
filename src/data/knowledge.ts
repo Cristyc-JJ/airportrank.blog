@@ -2,6 +2,7 @@ import { KNOWLEDGE_LINE_ARTICLES } from './knowledge-lines';
 import { KNOWLEDGE_GUIDE_ARTICLES } from './knowledge-guides';
 import { KNOWLEDGE_GROWTH_A } from './knowledge-growth-a';
 import { KNOWLEDGE_GROWTH_B } from './knowledge-growth-b';
+import { KNOWLEDGE_GROWTH_C } from './knowledge-growth-c';
 
 export interface KnowledgeFaq {
   q: string;
@@ -34,6 +35,7 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
   ...KNOWLEDGE_GUIDE_ARTICLES,
   ...KNOWLEDGE_GROWTH_A,
   ...KNOWLEDGE_GROWTH_B,
+  ...KNOWLEDGE_GROWTH_C,
 ];
 
 export function getKnowledgeBySlug(slug: string): KnowledgeArticle | undefined {
